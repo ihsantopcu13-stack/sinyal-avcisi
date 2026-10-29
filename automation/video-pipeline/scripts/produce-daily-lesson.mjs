@@ -22,6 +22,19 @@ const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
 const FPS = 30;
+// Günlük ders paleti (Palet B "Lacivert Gece", 2026-10-29). Master dersler
+// MasterLessonReel.jsx'teki varsayılan paleti kullanmaya devam eder.
+const DAILY_PALETTE = {
+  bg: "#0b1326",
+  card: "#111c36",
+  cardBorder: "#2f4a7a",
+  option: "#dbe3ef",
+  text: "#f1f4f9",
+  signal: "#f5a623",
+  trap: "#f87171",
+  good: "#4ade80",
+  hookText: "#f6f1e7", // hook: krem yazı, kırmızı sadece ince kenar/ışıma
+};
 // SOURCE OF TRUTH AŞAMA 5: tek canonical kaynak.
 const SORULAR_PATH = path.join(__dirname, "..", "..", "..", "api", "data", "sorular.json");
 
@@ -121,6 +134,8 @@ export async function gunlukDersUret({ soruIndexOffset = 0 } = {}) {
     audioFolder: `daily/${id}`,
     audioFiles: ["l1_hook", "l2_kural", "l3_neden", "l4_tuzak", "l5_ornek", "l6_soru", "l7_cozum", "l8_avci"],
     hookEmoji: "⚠",
+    palette: DAILY_PALETTE,
+    endCta: true, // son 2 sn ReelEndCta (yalnız yeni üretilen videolar)
     sourceSoru: { ...soru, dogruHarf },
   };
 
@@ -153,7 +168,7 @@ export async function gunlukDersUret({ soruIndexOffset = 0 } = {}) {
   }
 
   const pad = 15;
-  const scene1 = 45;
+  const scene1 = Math.max(45, audioFrames.hook + pad); // hook sesi kesilmesin
   const scene2 = audioFrames.kural + pad;
   const scene3 = audioFrames.neden + pad;
   const scene4 = audioFrames.tuzak + pad;

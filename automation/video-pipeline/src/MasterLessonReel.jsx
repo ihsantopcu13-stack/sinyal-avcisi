@@ -9,6 +9,7 @@ import {
   getInputProps,
 } from "remotion";
 import { CaptionOverlay, computeChunkTimings } from "./captionUtils.jsx";
+import { ReelEndCta } from "./ReelEndCta.jsx";
 
 // ============================================================
 // SİNYAL AVCISI — MASTER VİDEO PAKETİ — genel/parametrik ders şablonu.
@@ -26,12 +27,35 @@ const FPS = 30;
 // kimlik: nötr koyu lacivert-antrasit zemin, kontrollü altın/kırmızı/yeşil
 // bilgi hiyerarşisi. Eski neon (#ff1744 pembe-kırmızı, #faff00 asit sarı,
 // #39ff14 neon yeşil) tonları KALDIRILDI.
-const BG = "#05070d";
-const RED = "#dc2626";
-const YELLOW = "#eab308";
-const GREEN = "#22c55e";
-const WHITE = "#f4f3ef";
-const COLORS = { plain: WHITE, verb: YELLOW, trap: RED, good: GREEN };
+// lesson.palette verilmezse (master dersler) bu varsayılanlar kullanılır.
+// Günlük dersler kendi paletini props ile verir (bkz. produce-daily-lesson.mjs).
+const DEFAULT_PALETTE = {
+  bg: "#05070d",
+  card: "#0a0a0a",
+  cardBorder: "#dc2626",
+  option: "#eab308",
+  text: "#f4f3ef",
+  signal: "#eab308",
+  trap: "#dc2626",
+  good: "#22c55e",
+};
+// Sahne bileşenleri bu modül değişkenlerini okur; MasterLessonReel her
+// render'da sahnelerden önce applyPalette ile ayarlar.
+let BG, CARD, CARD_BORDER, OPTION, RED, YELLOW, GREEN, WHITE, COLORS, HOOK_TEXT;
+function applyPalette(p) {
+  const pal = { ...DEFAULT_PALETTE, ...(p || {}) };
+  BG = pal.bg;
+  CARD = pal.card;
+  CARD_BORDER = pal.cardBorder;
+  OPTION = pal.option;
+  RED = pal.trap;
+  YELLOW = pal.signal;
+  GREEN = pal.good;
+  WHITE = pal.text;
+  HOOK_TEXT = pal.hookText;
+  COLORS = { plain: WHITE, verb: YELLOW, trap: RED, good: GREEN };
+}
+applyPalette();
 
 function pop(frame, delay = 0, damping = 12) {
   const f = Math.max(0, frame - delay);
@@ -84,17 +108,18 @@ function Scene1({ frame, lesson }) {
   const flash = interpolate(frame, [0, 3, 8], [1, 0.15, 0], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: BG, justifyContent: "center", alignItems: "center", padding: "0 40px" }}>
-      <AbsoluteFill style={{ background: RED, opacity: flash * 0.5 }} />
+      <AbsoluteFill style={{ background: RED, opacity: flash * (HOOK_TEXT ? 0.15 : 0.5) }} />
       <div
         style={{
           fontFamily: "sans-serif",
           fontWeight: 900,
           fontSize: 78,
-          color: RED,
+          color: HOOK_TEXT || RED,
           letterSpacing: 1,
           textAlign: "center",
           transform: `translateX(${shake}px) scale(${0.6 + 0.4 * scale})`,
-          textShadow: `0 0 40px ${RED}, 0 0 80px ${RED}88`,
+          textShadow: HOOK_TEXT ? `0 0 16px ${RED}55, 0 4px 18px rgba(0,0,0,.8)` : `0 0 40px ${RED}, 0 0 80px ${RED}88`,
+          ...(HOOK_TEXT ? { border: `3px solid ${RED}`, borderRadius: 20, padding: "28px 36px", background: CARD, boxShadow: `0 0 24px ${RED}33` } : {}),
         }}
       >
         {lesson.hookEmoji || "⚠"} {lesson.hookTitle}
@@ -274,8 +299,8 @@ function Scene6({ frame, lesson, countdownStart }) {
         style={{
           opacity: cardIn,
           transform: `scale(${0.85 + 0.15 * cardIn})`,
-          background: "#0a0a0a",
-          border: `${borderPulse}px solid ${RED}`,
+          background: CARD,
+          border: `${borderPulse}px solid ${CARD_BORDER}`,
           borderRadius: 18,
           padding: "36px 34px",
           width: 970,
@@ -283,13 +308,13 @@ function Scene6({ frame, lesson, countdownStart }) {
           flexDirection: "column",
           gap: 24,
           marginTop: 14,
-          boxShadow: `0 0 40px ${RED}55`,
+          boxShadow: `0 0 40px ${CARD_BORDER}55`,
         }}
       >
         <div style={{ fontFamily: "sans-serif", fontWeight: 800, fontSize: 40, lineHeight: 1.3, color: WHITE, textAlign: "center" }}>
           {lesson.question.sentence}
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 14, fontFamily: "sans-serif", fontWeight: 700, fontSize: 38, color: YELLOW }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14, fontFamily: "sans-serif", fontWeight: 700, fontSize: 38, color: OPTION }}>
           {lesson.question.options.map((o, i) => (
             <div key={i}>{o}</div>
           ))}
@@ -496,6 +521,7 @@ export function totalFramesFor(lesson) {
 export const MasterLessonReel = (props) => {
   const frame = useCurrentFrame();
   const lesson = props?.lesson || getInputProps().lesson;
+  applyPalette(lesson.palette);
   const SCENE_FRAMES = lesson.sceneFrames;
   const STARTS = computeStarts(SCENE_FRAMES);
   const af = (name) => staticFile(`${lesson.audioFolder}/${name}.mp3`);
@@ -611,6 +637,10 @@ export const MasterLessonReel = (props) => {
           <CaptionOverlay frame={frame - STARTS[7] - 4} text={lesson.narration.avci} durationFrames={lesson.audioFrames.avci} accentColor={RED} top={150} />
         </>
       )}
+
+      {/* Son 2 sn takip CTA'sı — yalnız endCta işaretli (yeni üretilen)
+          derslerde; eski lesson props'ları aynı şekilde render olur. */}
+      {lesson.endCta && <ReelEndCta totalFrames={totalFramesFor(lesson)} palette={lesson.palette} />}
     </AbsoluteFill>
   );
 };
