@@ -100,7 +100,9 @@ async function dersIcerigiUret(soru) {
   return parseJsonFromModelText(data.text);
 }
 
-export async function gunlukDersUret({ soruIndexOffset = 0 } = {}) {
+// hook: verilirse AI kancasının yerine geçer (ekran + seslendirme), örn.
+// "X mı Y mi? 3 saniyede seçebilir misin?" formatı için.
+export async function gunlukDersUret({ soruIndexOffset = 0, hook } = {}) {
   const sorularHam = JSON.parse(await readFile(SORULAR_PATH, "utf-8"));
   const sorular = sorularStableSirali(sorularHam);
   const soru = sorular[(gunSayisi() + soruIndexOffset) % sorular.length];
@@ -109,6 +111,10 @@ export async function gunlukDersUret({ soruIndexOffset = 0 } = {}) {
   console.log("Sinyal:", soru.sinyal);
 
   const content = await dersIcerigiUret(soru);
+  if (hook) {
+    content.hookTitle = hook;
+    content.narration = { ...content.narration, hook };
+  }
   console.log("Ders içeriği üretildi:", content.hookTitle);
 
   const id = slugify(soru.sinyal || content.hookTitle || `gun-${gunSayisi()}`);
