@@ -21,5 +21,5 @@ if (olcumCsv) {
 const kuyruk = kuyrukOlustur(dosyalar, olcum);
 const olcusuz = kuyruk.filter((o) => o.sure == null).length;
 const hedef = path.join(path.dirname(fileURLToPath(import.meta.url)), "data", "ders-kuyruk.json");
-await writeFile(hedef, JSON.stringify({ release: "ders-videolari-v1", ogeler: kuyruk }, null, 2) + "\n");
+await writeFile(hedef, JSON.stringify({ release: "ders-videolari-v2", ogeler: kuyruk }, null, 2) + "\n");
 console.log(`${kuyruk.length} ders yazıldı → ${hedef}${dosyalar.length - kuyruk.length ? ` (${dosyalar.length - kuyruk.length} ad kalıba uymadı)` : ""}${olcusuz ? ` · ${olcusuz} dersin süresi yok` : ""}`);
