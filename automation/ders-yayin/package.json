@@ -1,0 +1,13 @@
+{
+  "name": "ders-yayin",
+  "private": true,
+  "type": "module",
+  "description": "197 ders videosunu YouTube Shorts (günde N) ve Instagram/Facebook/Threads'e (Buffer, günde 1) mevcut Reels hattından bağımsız yayınlar",
+  "scripts": {
+    "deneme": "node ders-yayin.mjs",
+    "test": "node test/ders.test.mjs"
+  },
+  "dependencies": {
+    "googleapis": "^144.0.0"
+  }
+}
