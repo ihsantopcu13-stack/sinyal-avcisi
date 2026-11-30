@@ -190,8 +190,12 @@ if (env.YOUTUBE_REFRESH_TOKEN) {
   try {
     const { client } = await youtubeAuth();
     const { token } = await client.getAccessToken();
+    // getTokenInfo() izinleri "scopes" dizisi olarak döndürür (ham tokeninfo'daki "scope" değil)
     const info = await client.getTokenInfo(token);
-    kontrol.youtube = String(info.scope || "").includes("youtube.upload") ? "✔ token geçerli, youtube.upload izni var" : `✗ youtube.upload izni yok`;
+    const kapsam = [...(info.scopes ?? []), info.scope ?? ""].join(" ");
+    // youtube.upload veya tam "youtube" izni yüklemeye yeter
+    const yetkili = /youtube\.upload|auth\/youtube(\s|$)/.test(kapsam);
+    kontrol.youtube = yetkili ? "✔ token geçerli, yükleme izni var" : `✗ yükleme izni yok (izinler: ${kapsam.trim() || "boş"})`;
   } catch (e) { kontrol.youtube = `✗ ${e.message}`; }
 } else kontrol.youtube = "? kontrol edilmedi (YOUTUBE_* anahtarı yok)";
 if (env.BUFFER_ACCESS_TOKEN) {
