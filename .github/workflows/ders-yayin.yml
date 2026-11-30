@@ -1,0 +1,77 @@
+name: Ders Videoları — YouTube Shorts + Instagram, Facebook, Threads (Buffer)
+
+# Mevcut Reels hattından (reels-yayin.yml) bağımsızdır; kendi kuyruğu ve durumu vardır.
+# Günde bir kez çalışır ve bugünün kalanı + yarının saatlerini doldurur:
+#   YouTube: DERS_YOUTUBE_GUNLUK video (varsayılan 5), 09:00–21:00 arası; "private + publishAt"
+#            ile yüklenir, YouTube o saatte kendisi açar.
+#   Instagram/Facebook/Threads: günde 1, DERS_SOSYAL_SAAT (varsayılan 15:30); Buffer o saatte paylaşır.
+#   Facebook'ta 90 sn'yi aşan dersler Reel değil normal video olarak gider (Meta Reels sınırı).
+# GÜVENLİK KİLİDİ: zamanlanmış çalışma repo değişkeni DERS_YAYIN=acik olmadıkça yalnız DENEME yapar.
+# Sosyal ayak ayrıca DERS_SOSYAL=acik ister.
+
+on:
+  schedule:
+    - cron: "0 8 * * *" # 11:00 TR; GitHub gecikse de bugünün kalanı + yarının saatleri doldurulur
+  # PR'da yalnız DENEME çalışır (aşağıdaki DERS_MOD ifadesi pull_request'te her zaman deneme verir)
+  pull_request:
+    paths:
+      - "automation/ders-yayin/**"
+      - ".github/workflows/ders-yayin.yml"
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "deneme = hiçbir şey paylaşmadan test et · yayinla = gerçekten paylaş"
+        type: choice
+        options: [deneme, yayinla]
+        default: deneme
+      yt_sinir:
+        description: "Bu çalışmada en fazla kaç YouTube yüklemesi (boş = plan kadar; ilk gerçek yayında 1)"
+        type: string
+        default: "1"
+
+concurrency:
+  group: ders-yayin
+  cancel-in-progress: false
+
+jobs:
+  ders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write # data/ders-durum.json commit'i için
+    defaults:
+      run:
+        working-directory: automation/ders-yayin
+    env:
+      DERS_MOD: ${{ github.event_name == 'pull_request' && 'deneme' || (github.event_name == 'workflow_dispatch' && inputs.mod || (vars.DERS_YAYIN == 'acik' && 'yayinla' || 'deneme')) }}
+      DERS_YOUTUBE_GUNLUK: ${{ vars.DERS_YOUTUBE_GUNLUK }}
+      DERS_SOSYAL_SAAT: ${{ vars.DERS_SOSYAL_SAAT }}
+      DERS_SOSYAL: ${{ vars.DERS_SOSYAL }}
+      DERS_YZ_ETIKETI: ${{ vars.DERS_YZ_ETIKETI }}
+      # Elle çalıştırmada formdaki değer; zamanlanmış çalışmada repo değişkeni (boş = sınırsız)
+      DERS_YT_SINIR: ${{ github.event_name == 'workflow_dispatch' && inputs.yt_sinir || vars.DERS_YT_SINIR }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Bağımlılıkları kur
+        run: npm install --no-audit --no-fund
+      - name: Testler
+        run: node test/ders.test.mjs
+      - name: "Ders yayını (${{ env.DERS_MOD }})"
+        run: node ders-yayin.mjs
+        env:
+          BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: İlerlemeyi commit'le
+        if: always() && env.DERS_MOD == 'yayinla'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ders-durum.json
+          git diff --staged --quiet || git commit -m "chore: ders yayın ilerlemesi [skip ci]"
+          git pull --rebase --autostash && git push
