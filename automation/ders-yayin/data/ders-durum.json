@@ -1,5 +1,14 @@
 {
-  "youtube": {},
+  "youtube": {
+    "02_Sinyal_Avcisi_Sebep_Because_Of.mp4": {
+      "slot": "2026-11-30T06:00:00.000Z",
+      "durum": "zamanlandi",
+      "deneme": 1,
+      "id": "pfvj1YSIAxo",
+      "link": "https://youtube.com/shorts/pfvj1YSIAxo",
+      "gonderildi": "2026-11-30T04:40:18.930Z"
+    }
+  },
   "instagram": {},
   "facebook": {},
   "threads": {}
