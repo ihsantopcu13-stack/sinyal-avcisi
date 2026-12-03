@@ -48,6 +48,7 @@
     { "source": "/sinyal-kartlari", "destination": "/sinyal-kartlari.html" },
     { "source": "/zitlik-baglaclari", "destination": "/zitlik-baglaclari.html" },
     { "source": "/kelime-kartlari", "destination": "/kelime-kartlari.html" },
+    { "source": "/hafiza", "destination": "/hafiza.html" },
     { "source": "/yds-cikmis-sorular", "destination": "/yds-cikmis-sorular.html" },
     { "source": "/yokdil-sinyal-kelimeler", "destination": "/yokdil-sinyal-kelimeler.html" },
     { "source": "/yds-sinav-teknikleri", "destination": "/yds-sinav-teknikleri.html" },
