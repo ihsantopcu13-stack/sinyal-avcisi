@@ -82,6 +82,8 @@ kontrol("vercel rewrite", (vercel.rewrites || []).some((r) => r.source === "/haf
 kontrol("sitemap", sitemap.includes("https://sinyal-avcisi.com/hafiza</loc>"));
 kontrol("ana menüde bağlantı", /<div class="nav-links">[\s\S]*?href="\/hafiza"[\s\S]*?<\/div>/.test(index));
 kontrol("mobil menüde bağlantı", /<div class="mmenu" id="mmenu">[\s\S]*?href="\/hafiza"/.test(index));
+kontrol("çalışma alanı Çalış grubunda Hafıza kısayolu", /data-grup="calis">[\s\S]*?location\.href='\/hafiza'[\s\S]*?<\/div>/.test(index));
+kontrol("çalışma alanı ana kartında Hafıza kısayolu", /class="dash-main">[\s\S]*?<a href="\/hafiza" class="hafiza-kisayol"/.test(index));
 kontrol("footer Rehberler'de bağlantı", /aria-label="Rehberler"[\s\S]*?href="\/hafiza"[\s\S]*?<\/nav>/.test(index));
 kontrol("sayfa veri ve çiziciyi yüklüyor", html.includes("/assets/data/hafiza.js") && html.includes("/assets/modules/hafiza.js"));
 
