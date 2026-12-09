@@ -100,6 +100,8 @@ function ortam(ekstra) {
   kontrol("İlk Adım: yanlışta kutu 1 kez, doğru şık ve açıklama ile", o.cagrilar.length === 1 && o.cagrilar[0].dogruIdx === 1 && o.cagrilar[0].secilenIdx === 0 && o.cagrilar[0].aciklama === "Neden");
   o = calistir(1);
   kontrol("İlk Adım: doğru cevapta kutu çağrılmaz", o.cagrilar.length === 0);
+  o = calistir(-1);
+  kontrol("İlk Adım: 'Bilmiyorum' (-1) kutuyu secilenIdx<0 ve doğru şıkla çağırır", o.cagrilar.length === 1 && o.cagrilar[0].secilenIdx === -1 && o.cagrilar[0].dogruIdx === 1);
   kontrol("İlk Adım: otomatik ağ çağrısı yok", o.fetchSayisi() === 0);
 }
 
@@ -134,6 +136,37 @@ for (const [ad, veriAdi, sonucId, dizi, aciklamaAlani] of [
   const o = ortam({ ycSikEtiketi: (m, i) => String.fromCharCode(65 + i) + ") " + m, ycKacis: (x) => String(x), klodAciklamaKartiAc() {}, yanlisCevapKlodaSor() {} });
   vm.runInContext(kaynak + `; yanlisCevapKutusu({hedef:__h,soru:'S',secenekler:['a','b'],dogruIdx:0,secilenIdx:1,aciklama:'x',butonlar:[],soruId:'q001'});`, Object.assign(o.ctx, { __h: h }));
   kontrol("Kutu açılırken ağ çağrısı yok (buton onclick atanır, çağrılmaz)", o.fetchSayisi() === 0 && typeof btnKlod.onclick === "function");
+}
+
+// ---------- "Bilmiyorum" (secilenIdx<0): boş "Senin cevabın" satırı yok, doğru şık yeşil ----------
+{
+  const kutuKaynak = fonksiyonKaynagi("yanlisCevapKutusu");
+  const calistirKutu = (secilenIdx) => {
+    const siniflar = [[], [], []];
+    const butonlar = [0, 1, 2].map((i) => ({ classList: { add: (c) => siniflar[i].push(c) } }));
+    const h = { classList: { add() {} }, style: {}, dataset: {}, innerHTML: "", querySelector: () => ({}) };
+    const o = ortam({ ycSikEtiketi: (m, i) => String.fromCharCode(65 + i) + ") " + m, ycKacis: (x) => String(x), klodAciklamaKartiAc() {}, yanlisCevapKlodaSor() {} });
+    vm.runInContext(kutuKaynak + `; yanlisCevapKutusu({hedef:__h,soru:'S',secenekler:['a','b','c'],dogruIdx:1,secilenIdx:${secilenIdx},aciklama:'x',butonlar:__b});`, Object.assign(o.ctx, { __h: h, __b: butonlar }));
+    return { html: h.innerHTML, siniflar };
+  };
+  let r = calistirKutu(-1);
+  kontrol("Bilmiyorum: 'Senin cevabın' satırı yok", !r.html.includes("Senin cevabın") && !r.html.includes("yc-senin"));
+  kontrol("Bilmiyorum: başlık '🤷 Sorun değil', 'Yanlış cevap' değil", r.html.includes("🤷 Sorun değil") && !r.html.includes("Yanlış cevap"));
+  kontrol("Bilmiyorum: doğru cevap satırı (B) b) ve KLOD düğmesi var", r.html.includes("B) b") && r.html.includes("KLOD'la açıkla"));
+  kontrol("Bilmiyorum: doğru şık yeşil (yc-dogru), hiçbir şık kırmızı (yc-yanlis) değil", r.siniflar[1].includes("yc-dogru") && r.siniflar.every((s) => !s.includes("yc-yanlis")));
+  r = calistirKutu(0);
+  kontrol("Normal yanlış: 'Senin cevabın' ve 'Yanlış cevap' korunur, seçilen kırmızı", r.html.includes("Senin cevabın") && r.html.includes("Yanlış cevap") && r.siniflar[0].includes("yc-yanlis"));
+
+  const sohbetKaynak = fonksiyonKaynagi("yanlisCevapKlodaSor");
+  const sohbet = (secilenIdx) => {
+    let komut = "";
+    const o = ortam({ ycDuzMetin: (x) => String(x), klodDonusGorunumuSakla() {}, avciKomutGonder: (t) => { komut = t; }, klodTamOtomatik() {} });
+    vm.runInContext(sohbetKaynak + `; yanlisCevapKlodaSor({soru:'S',secenekler:['A) a','B) b'],dogruIdx:1,secilenIdx:${secilenIdx}});`, o.ctx);
+    return komut;
+  };
+  const bk = sohbet(-1), yk = sohbet(0);
+  kontrol("Bilmiyorum: KLOD sohbet metni 'yanlış cevap verdim/Benim cevabım' demez", bk.includes("bilemedim") && !bk.includes("Benim cevabım") && !bk.includes("yanlış cevap verdim"));
+  kontrol("Normal yanlış: KLOD sohbet metni eskisi gibi", yk.includes("yanlış cevap verdim") && yk.includes("Benim cevabım: A) a"));
 }
 
 console.log(`\nTOPLAM: ${toplam} test, ${basarisiz} başarısız.`);
