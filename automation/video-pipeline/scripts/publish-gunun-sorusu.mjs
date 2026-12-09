@@ -256,6 +256,8 @@ export async function yayinla() {
     "image/png"
   );
   console.log("Kart herkese açık URL:", imageUrl);
+  // Telegram (gunun-sorusu-telegram.yml) soru metnini ve cevabı bu asset'ten okur; hedef gün release'inde durur.
+  await uploadReleaseAsset(release, path.join(OUT_DIR, "gunun-sorusu-meta.json"), "gunun-sorusu-meta.json", "application/json");
 
   const igCaption = instagramCaptionOlustur(soru, dogruHarf);
   const fbCaption = facebookCaptionOlustur(soru, dogruHarf);
