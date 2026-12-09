@@ -106,7 +106,8 @@ export function tekKonuSec(konuGirdi, kuyruk, reelsDurum, tg, simdi) {
 // Telegram kanalında yorum yok → "yoruma yaz" çağrısı düşünme çağrısına çevrilir.
 // Düz metin gönderilir (parse_mode yok) — kaçış hatası riski olmasın.
 export function reelsAciklamasi(aciklama) {
-  const ham = String(aciklama ?? "");
+  // Kanalın kendisine "Telegram: t.me/..." tanıtımı gereksiz: Instagram şablonundaki satır çıkarılır.
+  const ham = String(aciklama ?? "").replace(/^Telegram: t\.me\/sinyalavcisiyds[ \t]*\r?\n/gm, "");
   // Emojisiz şablon (konu 75+): Telegram metni de emojisiz kalır. İlk satır konudan konuya değişir,
   // bu yüzden şablonun emojisiz takip satırı da tanınır; "yoruma yaz" çağrısı cümle içinde küçük harfle de gelebilir.
   const sade = /[Cc]evabını yoruma yaz\./.test(ham) || /^Yarın yeni bir tuzak\. Kaçırmamak için takip et\.$/m.test(ham);

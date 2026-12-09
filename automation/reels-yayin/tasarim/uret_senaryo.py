@@ -37,7 +37,7 @@ def kareler(v):
 
 
 def kuyruk_kaydi(v):
-    ig = f"{v['metin']}\n\nHer gün yeni YDS/YÖKDİL tuzağı için takip et.\nÜcretsiz çalışma planı. Link biyografide.\n\n{AI}\n\n{v['etiket']}"
+    ig = f"{v['metin']}\n\nHer gün yeni YDS/YÖKDİL tuzağı için takip et.\nÜcretsiz çalışma planı. Link biyografide.\nTelegram: t.me/sinyalavcisiyds\n\n{AI}\n\n{v['etiket']}"
     yt = f"{v['metin']}\n\nHer gün yeni YDS/YÖKDİL tuzağı için abone ol.\nÜcretsiz çalışma planı: sinyal-avcisi.com\n\n{AI}\n\n{v['etiket']}\n\n#Shorts"
     return {"konu": v["konu"], "baslik": v["baslik"], "video": f"konu{v['konu']}.mp4", "senaryo": True,
             "aciklama": ig, "ilk_yorum": v["ilk_yorum"],
