@@ -21,7 +21,7 @@ vm.runInContext(readFileSync(path.join(ROOT, "assets/modules/avci-motor.js"), "u
 const M = ctx.AvciMotor;
 const bosluk = JSON.parse(readFileSync(path.join(ROOT, "api/data/avci-bosluk-sorular.json"), "utf-8"));
 const anlam = JSON.parse(readFileSync(path.join(ROOT, "api/data/sorular.json"), "utf-8"));
-const html = readFileSync(path.join(ROOT, "index.html"), "utf-8");
+const html = readFileSync(path.join(ROOT, "index.html"), "utf-8").replace(/\r\n/g, "\n"); // CRLF checkout (Windows) ile CI (LF) aynı sonucu versin
 const fe = (s) => ({ id: s.id, tip: s.tip, en: s.soru_en, sent: s.soru_en, q: s.soru_tr, opts: s.secenekler_tr, ans: s.dogru_index, tr: s.ceviri_tr, sinyal: s.sinyal });
 
 // ---- referans soru: than previously thought ----

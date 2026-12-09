@@ -17,7 +17,7 @@ function kontrol(ad, sonuc, detay) {
   console.log(`[${sonuc ? "PASS" : "FAIL"}] ${ad}${detay !== undefined ? " — " + detay : ""}`);
 }
 
-const indexHtml = readFileSync(path.join(ROOT, "index.html"), "utf-8");
+const indexHtml = readFileSync(path.join(ROOT, "index.html"), "utf-8").replace(/\r\n/g, "\n"); // CRLF checkout (Windows) ile CI (LF) aynı sonucu versin
 const vercel = JSON.parse(readFileSync(path.join(ROOT, "vercel.json"), "utf-8"));
 const cron = readFileSync(path.join(ROOT, "api/cron-streak-risk.mjs"), "utf-8");
 

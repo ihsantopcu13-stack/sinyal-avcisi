@@ -10,8 +10,8 @@ let gecen = 0, kalan = 0;
 function kontrol(ad, kosul, ek) { if (kosul) { gecen++; } else { kalan++; console.error("HATA:", ad, ek || ""); } }
 
 const { sayfa, pdf } = uret();
-const disk = readFileSync(path.join(ROOT, "zitlik-baglaclari.html"), "utf-8");
-kontrol("sayfa üretilmiş haliyle aynı (node scripts/generate-sinyal-rehber.mjs çalıştır)", disk === sayfa);
+const disk = readFileSync(path.join(ROOT, "zitlik-baglaclari.html"), "utf-8").replace(/\r\n/g, "\n"); // CRLF checkout (Windows) ile CI (LF) aynı sonucu versin
+kontrol("sayfa üretilmiş haliyle aynı (node scripts/generate-sinyal-rehber.mjs çalıştır)", disk === sayfa.replace(/\r\n/g, "\n"));
 kontrol("10 bağlaç", ZITLIK_10.length === 10);
 for (const [w] of ZITLIK_10) kontrol("sayfada " + w, disk.includes(`>${w}</h2>`), w);
 kontrol("şablon yer tutucusu kalmadı", !/\{\{[A-Z_]+\}\}/.test(disk) && !/\{\{[A-Z_]+\}\}/.test(pdf));

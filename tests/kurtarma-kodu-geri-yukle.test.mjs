@@ -9,7 +9,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const html = readFileSync(path.join(__dirname, "..", "index.html"), "utf-8");
+const html = readFileSync(path.join(__dirname, "..", "index.html"), "utf-8").replace(/\r\n/g, "\n"); // CRLF checkout (Windows) ile CI (LF) aynı sonucu versin
 
 let toplam = 0;
 let basarisiz = 0;
