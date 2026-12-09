@@ -12598,8 +12598,9 @@ function yanlisCevapKutusu(o){
   h.classList.add('yc-kutu');
   h.style.display='block';
   const aciklama=o.aciklama?String(o.aciklama).trim():'';
-  h.innerHTML='<div class="yc-baslik">Yanlış cevap</div>'
-    +'<div class="yc-satir yc-senin"><span>Senin cevabın</span><b>'+ycKacis(sec[o.secilenIdx]||'')+'</b></div>'
+  const bilmiyor=o.secilenIdx<0; // "Bilmiyorum": seçilen şık yok → boş "Senin cevabın" satırı gösterilmez
+  h.innerHTML='<div class="yc-baslik">'+(bilmiyor?'🤷 Sorun değil':'Yanlış cevap')+'</div>'
+    +(bilmiyor?'':'<div class="yc-satir yc-senin"><span>Senin cevabın</span><b>'+ycKacis(sec[o.secilenIdx]||'')+'</b></div>')
     +'<div class="yc-satir yc-dogru-satir"><span>Doğru cevap</span><b>'+ycKacis(sec[o.dogruIdx]||'')+'</b></div>'
     +(aciklama?'<div class="yc-aciklama">'+(typeof _safeHTML==='function'?_safeHTML(aciklama):ycKacis(aciklama))+'</div>':'')
     +'<button type="button" class="yc-klod-btn">KLOD\'la açıkla</button>';
@@ -12679,12 +12680,13 @@ function klodAciklamaKartHtml(a,secilenIdx){
 }
 function yanlisCevapKlodaSor(v){
   // KLOD'un giriş kutusu tek satırlık: satır sonu yerine ' | ' ile ayrılır
+  const bilmiyor=v.secilenIdx<0;
   const parcalar=[
-    'Bu soruda yanlış cevap verdim, açıklar mısın?',
+    bilmiyor?'Bu soruyu bilemedim, açıklar mısın?':'Bu soruda yanlış cevap verdim, açıklar mısın?',
     v.bolum?'Bölüm: '+v.bolum:'',
     'Soru: '+ycDuzMetin(v.soru).slice(0,3000),
     'Şıklar: '+v.secenekler.join(' / '),
-    'Benim cevabım: '+(v.secenekler[v.secilenIdx]||''),
+    bilmiyor?'':'Benim cevabım: '+(v.secenekler[v.secilenIdx]||''),
     'Doğru cevap: '+(v.secenekler[v.dogruIdx]||''),
     'Neden yanlış olduğunu, doğru kuralı ve diğer şıkların tuzağını kısa anlat.'
   ].filter(Boolean);
