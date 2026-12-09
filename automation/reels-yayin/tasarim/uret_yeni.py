@@ -269,7 +269,7 @@ def kuyruk_kaydi(k):
              f"Bu, serinin {n}. konusu. Her gün 08:30, 13:00 ve 17:30'da yeni konu.\n\n")
     ai = "Anlatıcımız KLOD yapay zekâ ile oluşturulmuştur."
     ig = govde + ("Yarın yeni bir tuzak. Kaçırmamak için takip et.\nKaydet, YDS'ye çalışan arkadaşına gönder.\n\n"
-                  f"Ücretsiz çalışma planı. Link biyografide.\n\n{ai}\n\n{k['etiket']}")
+                  f"Ücretsiz çalışma planı. Link biyografide.\nTelegram: t.me/sinyalavcisiyds\n\n{ai}\n\n{k['etiket']}")
     yt = govde + ("Yarın yeni bir tuzak. Kaçırmamak için abone ol.\nKaydet, sınav sabahı tekrar et.\n"
                   f"Ücretsiz çalışma planı: sinyal-avcisi.com\n\n{ai}\n\n{k['etiket']}\n\n#Shorts")
     yt_baslik = f"{k['kanca']} | {k['baslik']} | YDS YÖKDİL"

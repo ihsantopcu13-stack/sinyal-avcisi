@@ -115,7 +115,7 @@ def video_uret(v, son_ses, cikti, sessiz=False, kare_listesi=None):
 def kuyruk_kaydi(v):
     cagri = ("Hepsi ücretsiz. Yoruma PLAN yaz, linki DM'den göndereyim.\n"
              "Her gün yeni YDS/YÖKDİL tuzağı için takip et.\n\n")
-    ig = (f"{v['metin']}\n\n{cagri}Sayfa: {v['adres']}\nKayıt gerekmez. Link biyografide.\n\n"
+    ig = (f"{v['metin']}\n\n{cagri}Sayfa: {v['adres']}\nKayıt gerekmez. Link biyografide.\nTelegram: t.me/sinyalavcisiyds\n\n"
           f"{AI}\n\n{v['etiket']}")
     yt = (f"{v['metin']}\n\nHepsi ücretsiz, kayıt gerekmez: {v['adres']}\n\n{AI}\n\n{v['etiket']}\n\n#Shorts")
     return {"konu": v["konu"], "baslik": v["baslik"], "video": f"konu{v['konu']}.mp4", "tanitim": True,
