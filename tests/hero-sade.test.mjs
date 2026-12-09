@@ -19,7 +19,7 @@ function kontrol(ad, sonuc, detay) {
   console.log(`[${sonuc ? "PASS" : "FAIL"}] ${ad}${detay !== undefined ? " — " + detay : ""}`);
 }
 
-const indexHtml = readFileSync(path.join(ROOT, "index.html"), "utf-8");
+const indexHtml = readFileSync(path.join(ROOT, "index.html"), "utf-8").replace(/\r\n/g, "\n"); // CRLF checkout (Windows) ile CI (LF) aynı sonucu versin
 const hero = (indexHtml.match(/<section id="hero"[\s\S]*?<\/section>/) || [""])[0];
 kontrol("hero bölümü bulundu", hero.length > 0);
 
@@ -33,10 +33,11 @@ const izinli = [
   /id="demo-dinle"/, // demo kartı: Dinle
   /class="dopt"/, // demo kartı: şıklar
   /id="dnext"/, // demo kartı: Sonraki alan
+  /data-landing-cta="hero_sifirdan"/, // "İngilizceye sıfırdan başlıyorum" (#214)
 ];
 const izinsiz = dugmeler.filter((d) => !izinli.some((r) => r.test(d)));
 kontrol("hero'daki her düğme izin verilenlerden (birincil, Yöntemi Gör, demo kartı)", izinsiz.length === 0, izinsiz.join(" "));
-kontrol("hero'da 2 yol düğmesi + 6 demo düğmesi = 8", dugmeler.length === 8, String(dugmeler.length));
+kontrol("hero'da 3 yol düğmesi (birincil, Yöntemi Gör, sıfırdan) + 6 demo düğmesi = 9", dugmeler.length === 9, String(dugmeler.length));
 for (const metin of ["Derslere git", "Günün denemesi · 5 soru", "Hedef Programını kur", "Hedef Puan Rotanı çıkar", "Gün gün 50 puan programı", "Zor, sınava benzeyen soruları çöz"]) {
   kontrol(`hero'da "${metin}" yok`, !hero.includes(metin));
 }
@@ -51,7 +52,7 @@ kontrol("sınav geçince geri sayım kutusu da gizleniyor (boş çizgili kutu ka
 
 // ---- Kaldırılan hedefler başka yerden erişilebilir ----
 const footer = (indexHtml.match(/<footer>[\s\S]*?<\/footer>/) || [""])[0];
-const rehber = (footer.match(/<nav aria-label="Rehberler"[\s\S]*?<\/nav>/) || [""])[0];
+const rehber = (footer.match(/<nav[^>]*aria-label="Rehberler"[\s\S]*?<\/nav>/) || [""])[0];
 for (const ad of ["hedef-rota", "50-puan-programi", "puan-hedefi"]) {
   const a = rehber.match(new RegExp(`<a href="/${ad}"[^>]*>([^<]+)</a>`));
   kontrol(`/${ad} altbilgideki Rehberler'de gerçek <a href> bağlantısı`, !!a && !/onclick|javascript:/i.test(a[0]), a && a[1]);
