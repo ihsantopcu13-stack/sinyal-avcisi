@@ -17146,8 +17146,11 @@ function okumaQuizCevap(di,si,btn){
       okumaKurallariRender();
     }
   }else{
+    if(typeof yanlisCevapKutusu==='function'){sonuc.style.color='';yanlisCevapKutusu({hedef:sonuc,soru:d.quiz.soru,secenekler:d.quiz.secenekler,dogruIdx:d.quiz.cevap,secilenIdx:si,aciklama:d.ipucu,butonlar:[...wrap.children],bolum:'Okuma — '+d.harfler});}
+    else{
     sonuc.innerHTML='Tekrar dene — doğru cevap: <b>'+d.quiz.secenekler[d.quiz.cevap]+'</b>';
     sonuc.style.color='#B91C1C';
+    }
   }
 }
 
@@ -17259,8 +17262,11 @@ function fonetikQuizCevap(si_harf,si,btn){
       fonetikKurallariRender();
     }
   }else{
+    if(typeof yanlisCevapKutusu==='function'){sonuc.style.color='';yanlisCevapKutusu({hedef:sonuc,soru:s.quiz.soru,secenekler:s.quiz.secenekler,dogruIdx:s.quiz.cevap,secilenIdx:si,aciklama:s.aciklama,butonlar:[...wrap.children],bolum:'Fonetik — '+s.harf});}
+    else{
     sonuc.innerHTML='Tekrar dene — doğru cevap: <b>'+s.quiz.secenekler[s.quiz.cevap]+'</b>';
     sonuc.style.color='#B91C1C';
+    }
   }
 }
 
@@ -17777,6 +17783,7 @@ function iaCevap(i){
   document.getElementById('ia-fb-alan').innerHTML=`
     <div class="ia-fb">${dogru?'✅ Doğru! ':'❌ Doğru cevap: <b>'+'ABCDE'[q.ans]+'</b>. '}${q.exp}</div>
     <button class="ia-btn" onclick="iaSonraki()">${son?'Sonucumu Gör →':'Sonraki Soru →'}</button>`;
+  if(!dogru&&typeof yanlisCevapKutusu==='function'){const h=document.querySelector('#ia-fb-alan .ia-fb');if(h)yanlisCevapKutusu({hedef:h,soru:q.soru,secenekler:q.opts,dogruIdx:q.ans,secilenIdx:i,aciklama:q.exp,butonlar:Array.from(btnlar),bolum:'İlk Adım — '+q.konu});}
 }
 function iaSonraki(){
   if(iaDurum.idx<IA_SORULAR.length-1){iaDurum.idx++;iaSoruRender();return;}
@@ -20028,6 +20035,8 @@ function aoyMiniTestCevap(secilen, dogru){
     fb.className='aoy-fb '+(isCorrect?'ok':'err');
     const aciklama=soru.aciklama_tr||soru.fb||'';
     fb.innerHTML=`<b>${isCorrect?'Doğru!':'Yanlış.'}</b> ${aciklama?'<br><span style="color:var(--muted)">'+aciklama+'</span>':''}`;
+    // Yanlışta ortak kutu: doğru/yanlış şık işareti + açıklama + "KLOD'la açıkla" (tıklamayla; soruId = canonical soru)
+    if(!isCorrect&&typeof yanlisCevapKutusu==='function')yanlisCevapKutusu({hedef:fb,soru:_aoySoruMetni(soru),secenekler:(soru.secenekler_tr||soru.opts||[]),dogruIdx:dogru,secilenIdx:secilen,aciklama,butonlar:Array.from(opts),soruId:/^q\d{3,4}$/.test(String(soru.id||''))?soru.id:undefined,bolum:'Mini Test'});
   }
 
   const nextBtn=el.querySelector('#aoy-mt-next');
