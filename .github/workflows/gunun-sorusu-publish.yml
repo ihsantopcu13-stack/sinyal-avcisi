@@ -2,9 +2,17 @@ name: Günün Sorusu — Günlük Kart Yayını
 
 on:
   schedule:
-    # Her gün 09:00 UTC = 12:00 Türkiye (DST yok).
-    - cron: "0 9 * * *"
+    # Her gün 21:00 UTC (00:00 TR): ERTESİ günün 12:00 TR (09:00 UTC) yayını için hazırlanır.
+    # Gönderim saati çalışma anına değil hedef güne bağlıdır (scripts/_gunun-sorusu-hedef.mjs);
+    # GitHub cron gecikmesi (saatlerce) yayın saatini etkilemez.
+    - cron: "0 21 * * *"
   workflow_dispatch: {}
+
+# Aynı anda iki çalışma olmasın (aynı hedef güne iki Buffer postu / release asset çakışması).
+# Bekleyen çalışma iptal edilmez, sıraya girer.
+concurrency:
+  group: gunun-sorusu-publish
+  cancel-in-progress: false
 
 jobs:
   generate-and-publish:
@@ -45,8 +53,10 @@ jobs:
       # Telegram, Buffer yayınından SONRA ve ondan bağımsız çalışır: Buffer başarısız olsa da
       # kart üretildiyse gönderilir; Telegram hatası işi kırmızıya çevirmez (uyarı olarak görünür).
       # TELEGRAM_YAYIN=acik olmadıkça yalnız deneme yapar (hiçbir şey göndermez).
+      # GEÇİCİ KAPALI: kart akşamdan üretildiği için Telegram'a ertesi günün sorusu ~15 saat erken düşerdi.
+      # Telegram zamanlaması ayrı bir madde; çözülene kadar repo değişkeni GUNUN_SORUSU_TELEGRAM=acik olmalı.
       - name: Kartı Telegram kanalına gönder
-        if: always() && steps.uret.outcome == 'success'
+        if: always() && steps.uret.outcome == 'success' && vars.GUNUN_SORUSU_TELEGRAM == 'acik'
         continue-on-error: true
         working-directory: automation/telegram-yayin
         run: node gunun-sorusu-telegram.mjs
