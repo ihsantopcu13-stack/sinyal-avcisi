@@ -7031,6 +7031,7 @@ html.yeni-ziyaretci .mobile-bottom-nav{display:none!important}
 <script src="assets/modules/attribution.js"></script>
 <script src="assets/modules/hedef-program.js?v=20261028" defer></script>
 <script src="assets/modules/avci-motor.js?v=20261026" defer></script>
+<script src="assets/modules/klod-komutlar.js?v=20261209" defer></script>
 <script src="assets/modules/avci-cozum.js?v=20261114" defer></script>
 <script>
 var SUPABASE_URL='https://scqczkyiyshmczzmlshl.supabase.co';
@@ -8401,6 +8402,23 @@ async function dnavChat(){
     uyari.className='msg k';
     uyari.innerHTML='Konuşma uzadı. <button onclick="dnavHistory=[];this.parentElement.remove()" style="color:var(--signal);background:none;border:none;cursor:pointer;font-weight:700">Yeni sohbet başlat</button>';
     body.appendChild(uyari);
+  }
+
+  // KLOD ÖĞRENCİ KOMUTLARI (/basit /örnek /quiz /kart /tuzak): yalnız soru bankasından çözülür,
+  // model/ağ çağrısı YOK. Aktif soru yoksa ya da banka sorusu değilse kısa yönlendirme mesajı.
+  // Yalnız KLOD ekranında (hedef yok); komut olmayan metin etkilenmez.
+  if(!hedef&&typeof KlodKomutlar!=='undefined'&&KlodKomutlar.coz(val)){
+    const kk=KlodKomutlar.coz(val);
+    dnavHistory.push({role:'user',content:val});
+    const sonuc=KlodKomutlar.yanit(kk,_aktifSoruModulu==='sinyal_lab'?slCurrentSoru:null,typeof SL_HAVUZ!=='undefined'?SL_HAVUZ:[]);
+    let km;
+    if(sonuc.tip==='quiz'){km=KlodKomutlar.kartCiz(document,sonuc.kart);}
+    else{km=document.createElement('div');km.className='msg k';km.style.whiteSpace='pre-line';km.textContent=sonuc.metin;}
+    body.appendChild(km);body.scrollTop=body.scrollHeight;
+    dnavHistory.push({role:'assistant',content:sonuc.tip==='quiz'?'Mini quiz kartı gösterildi.':sonuc.metin});
+    inp.disabled=false;inp.focus();
+    dnavTurnState='IDLE';
+    return;
   }
 
   // KATMAN 5H-B — AÇIK SORU YOKKEN "SORU GETİR" (2026-11-11): 5H listesindeki
