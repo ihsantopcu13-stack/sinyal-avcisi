@@ -17146,8 +17146,11 @@ function okumaQuizCevap(di,si,btn){
       okumaKurallariRender();
     }
   }else{
+    if(typeof yanlisCevapKutusu==='function'){sonuc.style.color='';yanlisCevapKutusu({hedef:sonuc,soru:d.quiz.soru,secenekler:d.quiz.secenekler,dogruIdx:d.quiz.cevap,secilenIdx:si,aciklama:d.ipucu,butonlar:[...wrap.children],bolum:'Okuma — '+d.harfler});}
+    else{
     sonuc.innerHTML='Tekrar dene — doğru cevap: <b>'+d.quiz.secenekler[d.quiz.cevap]+'</b>';
     sonuc.style.color='#B91C1C';
+    }
   }
 }
 
