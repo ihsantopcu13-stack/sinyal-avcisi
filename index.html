@@ -17777,6 +17777,7 @@ function iaCevap(i){
   document.getElementById('ia-fb-alan').innerHTML=`
     <div class="ia-fb">${dogru?'✅ Doğru! ':'❌ Doğru cevap: <b>'+'ABCDE'[q.ans]+'</b>. '}${q.exp}</div>
     <button class="ia-btn" onclick="iaSonraki()">${son?'Sonucumu Gör →':'Sonraki Soru →'}</button>`;
+  if(!dogru&&typeof yanlisCevapKutusu==='function'){const h=document.querySelector('#ia-fb-alan .ia-fb');if(h)yanlisCevapKutusu({hedef:h,soru:q.soru,secenekler:q.opts,dogruIdx:q.ans,secilenIdx:i,aciklama:q.exp,butonlar:Array.from(btnlar),bolum:'İlk Adım — '+q.konu});}
 }
 function iaSonraki(){
   if(iaDurum.idx<IA_SORULAR.length-1){iaDurum.idx++;iaSoruRender();return;}
