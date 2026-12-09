@@ -1,0 +1,1778 @@
+{
+  "release": "ders-videolari-v2",
+  "ogeler": [
+    {
+      "no": 2,
+      "dosya": "02_Sinyal_Avcisi_Sebep_Because_Of.mp4",
+      "konu": "Because Of",
+      "kategori": "Sebep",
+      "sure": 83.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 3,
+      "dosya": "03_Sinyal_Avcisi_Sonuc_Therefore.mp4",
+      "konu": "Therefore",
+      "kategori": "Sonuç",
+      "sure": 87.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 4,
+      "dosya": "04_Sinyal_Avcisi_Sart_Unless.mp4",
+      "konu": "Unless",
+      "kategori": "Şart",
+      "sure": 78.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 5,
+      "dosya": "05_Sinyal_Avcisi_Amac_In_Order_To.mp4",
+      "konu": "In Order To",
+      "kategori": "Amaç",
+      "sure": 87.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 6,
+      "dosya": "06_Sinyal_Avcisi_Zaman_When.mp4",
+      "konu": "When",
+      "kategori": "Zaman",
+      "sure": 84.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 7,
+      "dosya": "07_Sinyal_Avcisi_Zaman_While.mp4",
+      "konu": "While",
+      "kategori": "Zaman",
+      "sure": 90.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 8,
+      "dosya": "08_Sinyal_Avcisi_Zaman_After.mp4",
+      "konu": "After",
+      "kategori": "Zaman",
+      "sure": 86.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 9,
+      "dosya": "09_Sinyal_Avcisi_Zaman_Before.mp4",
+      "konu": "Before",
+      "kategori": "Zaman",
+      "sure": 83.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 10,
+      "dosya": "10_Sinyal_Avcisi_Zaman_By_The_Time.mp4",
+      "konu": "By The Time",
+      "kategori": "Zaman",
+      "sure": 92.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 11,
+      "dosya": "11_Sinyal_Avcisi_Zaman_Until.mp4",
+      "konu": "Until",
+      "kategori": "Zaman",
+      "sure": 89.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 12,
+      "dosya": "12_Sinyal_Avcisi_Zaman_As_Soon_As.mp4",
+      "konu": "As Soon As",
+      "kategori": "Zaman",
+      "sure": 92.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 13,
+      "dosya": "13_Sinyal_Avcisi_Zaman_Once.mp4",
+      "konu": "Once",
+      "kategori": "Zaman",
+      "sure": 88.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 14,
+      "dosya": "14_Sinyal_Avcisi_Zaman_Whenever.mp4",
+      "konu": "Whenever",
+      "kategori": "Zaman",
+      "sure": 96.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 15,
+      "dosya": "15_Sinyal_Avcisi_Zaman_Since.mp4",
+      "konu": "Since",
+      "kategori": "Zaman",
+      "sure": 92.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 16,
+      "dosya": "16_Sinyal_Avcisi_Zitlik_However.mp4",
+      "konu": "However",
+      "kategori": "Zıtlık",
+      "sure": 96.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 17,
+      "dosya": "17_Sinyal_Avcisi_Zitlik_Nevertheless.mp4",
+      "konu": "Nevertheless",
+      "kategori": "Zıtlık",
+      "sure": 103.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 18,
+      "dosya": "18_Sinyal_Avcisi_Zitlik_Whereas.mp4",
+      "konu": "Whereas",
+      "kategori": "Zıtlık",
+      "sure": 98.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 19,
+      "dosya": "19_Sinyal_Avcisi_Zitlik_Despite.mp4",
+      "konu": "Despite",
+      "kategori": "Zıtlık",
+      "sure": 96.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 20,
+      "dosya": "20_Sinyal_Avcisi_Zitlik_In_Spite_Of.mp4",
+      "konu": "In Spite Of",
+      "kategori": "Zıtlık",
+      "sure": 94.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 21,
+      "dosya": "21_Sinyal_Avcisi_Sebep_Because.mp4",
+      "konu": "Because",
+      "kategori": "Sebep",
+      "sure": 95.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 22,
+      "dosya": "22_Sinyal_Avcisi_Sebep_Since.mp4",
+      "konu": "Since",
+      "kategori": "Sebep",
+      "sure": 92.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 23,
+      "dosya": "23_Sinyal_Avcisi_Sebep_As.mp4",
+      "konu": "As",
+      "kategori": "Sebep",
+      "sure": 95.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 24,
+      "dosya": "24_Sinyal_Avcisi_Sebep_Due_To.mp4",
+      "konu": "Due To",
+      "kategori": "Sebep",
+      "sure": 87.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 25,
+      "dosya": "25_Sinyal_Avcisi_Sebep_Owing_To.mp4",
+      "konu": "Owing To",
+      "kategori": "Sebep",
+      "sure": 87.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 26,
+      "dosya": "26_Sinyal_Avcisi_Sonuc_Consequently.mp4",
+      "konu": "Consequently",
+      "kategori": "Sonuç",
+      "sure": 95.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 27,
+      "dosya": "27_Sinyal_Avcisi_Sonuc_As_A_Result.mp4",
+      "konu": "As A Result",
+      "kategori": "Sonuç",
+      "sure": 89.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 28,
+      "dosya": "28_Sinyal_Avcisi_Sonuc_Thus.mp4",
+      "konu": "Thus",
+      "kategori": "Sonuç",
+      "sure": 93.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 29,
+      "dosya": "29_Sinyal_Avcisi_Sonuc_Hence.mp4",
+      "konu": "Hence",
+      "kategori": "Sonuç",
+      "sure": 88.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 30,
+      "dosya": "30_Sinyal_Avcisi_Sonuc_So.mp4",
+      "konu": "So",
+      "kategori": "Sonuç",
+      "sure": 88.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 31,
+      "dosya": "31_Sinyal_Avcisi_Sart_If.mp4",
+      "konu": "If",
+      "kategori": "Şart",
+      "sure": 94.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 32,
+      "dosya": "32_Sinyal_Avcisi_Sart_Provided_That.mp4",
+      "konu": "Provided That",
+      "kategori": "Şart",
+      "sure": 93.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 33,
+      "dosya": "33_Sinyal_Avcisi_Sart_As_Long_As.mp4",
+      "konu": "As Long As",
+      "kategori": "Şart",
+      "sure": 90.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 34,
+      "dosya": "34_Sinyal_Avcisi_Sart_In_Case.mp4",
+      "konu": "In Case",
+      "kategori": "Şart",
+      "sure": 92.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 35,
+      "dosya": "35_Sinyal_Avcisi_Sart_Otherwise.mp4",
+      "konu": "Otherwise",
+      "kategori": "Şart",
+      "sure": 95.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 36,
+      "dosya": "36_Sinyal_Avcisi_Amac_To_V1.mp4",
+      "konu": "To V1",
+      "kategori": "Amaç",
+      "sure": 91.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 37,
+      "dosya": "37_Sinyal_Avcisi_Amac_So_That.mp4",
+      "konu": "So That",
+      "kategori": "Amaç",
+      "sure": 94,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 38,
+      "dosya": "38_Sinyal_Avcisi_Amac_In_Order_That.mp4",
+      "konu": "In Order That",
+      "kategori": "Amaç",
+      "sure": 93.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 39,
+      "dosya": "39_Sinyal_Avcisi_Amac_So_As_To.mp4",
+      "konu": "So As To",
+      "kategori": "Amaç",
+      "sure": 93.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 40,
+      "dosya": "40_Sinyal_Avcisi_Amac_Lest.mp4",
+      "konu": "Lest",
+      "kategori": "Amaç",
+      "sure": 96.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 42,
+      "dosya": "42_Sinyal_Avcisi_Relative_Which.mp4",
+      "konu": "Relative Which",
+      "kategori": null,
+      "sure": 88.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 43,
+      "dosya": "43_Sinyal_Avcisi_Relative_That.mp4",
+      "konu": "Relative That",
+      "kategori": null,
+      "sure": 92.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 44,
+      "dosya": "44_Sinyal_Avcisi_Relative_Whose.mp4",
+      "konu": "Relative Whose",
+      "kategori": null,
+      "sure": 89.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 45,
+      "dosya": "45_Sinyal_Avcisi_Relative_Where.mp4",
+      "konu": "Relative Where",
+      "kategori": null,
+      "sure": 90.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 46,
+      "dosya": "46_Sinyal_Avcisi_Relative_Whom.mp4",
+      "konu": "Relative Whom",
+      "kategori": null,
+      "sure": 88.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 47,
+      "dosya": "47_Sinyal_Avcisi_Relative_When.mp4",
+      "konu": "Relative When",
+      "kategori": null,
+      "sure": 88.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 48,
+      "dosya": "48_Sinyal_Avcisi_Relative_Why.mp4",
+      "konu": "Relative Why",
+      "kategori": null,
+      "sure": 87.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 49,
+      "dosya": "49_Sinyal_Avcisi_Relative_Preposition_Which.mp4",
+      "konu": "Relative Preposition Which",
+      "kategori": null,
+      "sure": 91.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 50,
+      "dosya": "50_Sinyal_Avcisi_Relative_Reduction_V3.mp4",
+      "konu": "Relative Reduction V3",
+      "kategori": null,
+      "sure": 96.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 51,
+      "dosya": "51_Sinyal_Avcisi_Noun_Clause_That.mp4",
+      "konu": "Noun Clause That",
+      "kategori": null,
+      "sure": 92.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 52,
+      "dosya": "52_Sinyal_Avcisi_Noun_Clause_Whether.mp4",
+      "konu": "Noun Clause Whether",
+      "kategori": null,
+      "sure": 97.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 53,
+      "dosya": "53_Sinyal_Avcisi_Noun_Clause_If.mp4",
+      "konu": "Noun Clause If",
+      "kategori": null,
+      "sure": 91.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 54,
+      "dosya": "54_Sinyal_Avcisi_Noun_Clause_What.mp4",
+      "konu": "Noun Clause What",
+      "kategori": null,
+      "sure": 93.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 55,
+      "dosya": "55_Sinyal_Avcisi_Noun_Clause_How.mp4",
+      "konu": "Noun Clause How",
+      "kategori": null,
+      "sure": 91.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 56,
+      "dosya": "56_Sinyal_Avcisi_Noun_Clause_Who.mp4",
+      "konu": "Noun Clause Who",
+      "kategori": null,
+      "sure": 94.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 57,
+      "dosya": "57_Sinyal_Avcisi_Noun_Clause_Where.mp4",
+      "konu": "Noun Clause Where",
+      "kategori": null,
+      "sure": 100.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 58,
+      "dosya": "58_Sinyal_Avcisi_Noun_Clause_When.mp4",
+      "konu": "Noun Clause When",
+      "kategori": null,
+      "sure": 100.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 59,
+      "dosya": "59_Sinyal_Avcisi_Noun_Clause_Why.mp4",
+      "konu": "Noun Clause Why",
+      "kategori": null,
+      "sure": 105.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 60,
+      "dosya": "60_Sinyal_Avcisi_Noun_Clause_Whose.mp4",
+      "konu": "Noun Clause Whose",
+      "kategori": null,
+      "sure": 101.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 61,
+      "dosya": "61_Sinyal_Avcisi_Gerund_Infinitive_Avoid.mp4",
+      "konu": "Gerund Infinitive Avoid",
+      "kategori": null,
+      "sure": 105.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 62,
+      "dosya": "62_Sinyal_Avcisi_Gerund_Infinitive_Decide.mp4",
+      "konu": "Gerund Infinitive Decide",
+      "kategori": null,
+      "sure": 106.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 63,
+      "dosya": "63_Sinyal_Avcisi_Gerund_Infinitive_Stop.mp4",
+      "konu": "Gerund Infinitive Stop",
+      "kategori": null,
+      "sure": 108.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 64,
+      "dosya": "64_Sinyal_Avcisi_Gerund_Infinitive_Remember.mp4",
+      "konu": "Gerund Infinitive Remember",
+      "kategori": null,
+      "sure": 110.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 65,
+      "dosya": "65_Sinyal_Avcisi_Gerund_Infinitive_Forget.mp4",
+      "konu": "Gerund Infinitive Forget",
+      "kategori": null,
+      "sure": 109.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 66,
+      "dosya": "66_Sinyal_Avcisi_Gerund_Infinitive_Try.mp4",
+      "konu": "Gerund Infinitive Try",
+      "kategori": null,
+      "sure": 113.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 67,
+      "dosya": "67_Sinyal_Avcisi_Gerund_Infinitive_Regret.mp4",
+      "konu": "Gerund Infinitive Regret",
+      "kategori": null,
+      "sure": 110.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 68,
+      "dosya": "68_Sinyal_Avcisi_Gerund_Infinitive_Mean.mp4",
+      "konu": "Gerund Infinitive Mean",
+      "kategori": null,
+      "sure": 108.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 69,
+      "dosya": "69_Sinyal_Avcisi_Gerund_Infinitive_Go_On.mp4",
+      "konu": "Gerund Infinitive Go On",
+      "kategori": null,
+      "sure": 114.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 70,
+      "dosya": "70_Sinyal_Avcisi_Gerund_Infinitive_Need.mp4",
+      "konu": "Gerund Infinitive Need",
+      "kategori": null,
+      "sure": 119.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 71,
+      "dosya": "71_Sinyal_Avcisi_Gerund_Infinitive_Prefer.mp4",
+      "konu": "Gerund Infinitive Prefer",
+      "kategori": null,
+      "sure": 113.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 72,
+      "dosya": "72_Sinyal_Avcisi_Would_Rather_vs_Would_Prefer.mp4",
+      "konu": "Would Rather vs Would Prefer",
+      "kategori": null,
+      "sure": 105,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 73,
+      "dosya": "73_Sinyal_Avcisi_Had_Better.mp4",
+      "konu": "Had Better",
+      "kategori": null,
+      "sure": 101.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 74,
+      "dosya": "74_Sinyal_Avcisi_Used_To_vs_Be_Used_To.mp4",
+      "konu": "Used To vs Be Used To",
+      "kategori": null,
+      "sure": 111.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 75,
+      "dosya": "75_Sinyal_Avcisi_Get_Used_To.mp4",
+      "konu": "Get Used To",
+      "kategori": null,
+      "sure": 107.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 76,
+      "dosya": "76_Sinyal_Avcisi_Look_Forward_To.mp4",
+      "konu": "Look Forward To",
+      "kategori": null,
+      "sure": 108.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 77,
+      "dosya": "77_Sinyal_Avcisi_Object_To.mp4",
+      "konu": "Object To",
+      "kategori": null,
+      "sure": 107.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 78,
+      "dosya": "78_Sinyal_Avcisi_Be_Committed_To.mp4",
+      "konu": "Be Committed To",
+      "kategori": null,
+      "sure": 106.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 80,
+      "dosya": "80_Sinyal_Avcisi_Lead_To.mp4",
+      "konu": "Lead To",
+      "kategori": null,
+      "sure": 105.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 81,
+      "dosya": "81_Sinyal_Avcisi_Be_Opposed_To.mp4",
+      "konu": "Be Opposed To",
+      "kategori": null,
+      "sure": 110.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 82,
+      "dosya": "82_Sinyal_Avcisi_Be_Devoted_To.mp4",
+      "konu": "Be Devoted To",
+      "kategori": null,
+      "sure": 113.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 83,
+      "dosya": "83_Sinyal_Avcisi_Admit_To.mp4",
+      "konu": "Admit To",
+      "kategori": null,
+      "sure": 111.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 84,
+      "dosya": "84_Sinyal_Avcisi_Confess_To.mp4",
+      "konu": "Confess To",
+      "kategori": null,
+      "sure": 111.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 85,
+      "dosya": "85_Sinyal_Avcisi_Resort_To.mp4",
+      "konu": "Resort To",
+      "kategori": null,
+      "sure": 117.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 86,
+      "dosya": "86_Sinyal_Avcisi_Adapt_Adjust_To.mp4",
+      "konu": "Adapt/Adjust To",
+      "kategori": null,
+      "sure": 114.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 87,
+      "dosya": "87_Sinyal_Avcisi_Get_Around_To.mp4",
+      "konu": "Get Around To",
+      "kategori": null,
+      "sure": 114.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 88,
+      "dosya": "88_Sinyal_Avcisi_With_A_View_To.mp4",
+      "konu": "With A View To",
+      "kategori": null,
+      "sure": 120.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 89,
+      "dosya": "89_Sinyal_Avcisi_In_Addition_To.mp4",
+      "konu": "In Addition To",
+      "kategori": null,
+      "sure": 120.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 90,
+      "dosya": "90_Sinyal_Avcisi_Prior_To.mp4",
+      "konu": "Prior To",
+      "kategori": null,
+      "sure": 115.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 91,
+      "dosya": "91_Sinyal_Avcisi_Subsequent_To.mp4",
+      "konu": "Subsequent To",
+      "kategori": null,
+      "sure": 120.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 92,
+      "dosya": "92_Sinyal_Avcisi_Be_Accustomed_To.mp4",
+      "konu": "Be Accustomed To",
+      "kategori": null,
+      "sure": 114.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 93,
+      "dosya": "93_Sinyal_Avcisi_As_Opposed_To.mp4",
+      "konu": "As Opposed To",
+      "kategori": null,
+      "sure": 105.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 94,
+      "dosya": "94_Sinyal_Avcisi_In_Response_To.mp4",
+      "konu": "In Response To",
+      "kategori": null,
+      "sure": 114.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 95,
+      "dosya": "95_Sinyal_Avcisi_Be_Prone_To.mp4",
+      "konu": "Be Prone To",
+      "kategori": null,
+      "sure": 106.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 96,
+      "dosya": "96_Sinyal_Avcisi_Be_Subject_To.mp4",
+      "konu": "Be Subject To",
+      "kategori": null,
+      "sure": 105.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 97,
+      "dosya": "97_Sinyal_Avcisi_Be_Limited_To.mp4",
+      "konu": "Be Limited To",
+      "kategori": null,
+      "sure": 105.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 98,
+      "dosya": "98_Sinyal_Avcisi_Be_Reduced_To.mp4",
+      "konu": "Be Reduced To",
+      "kategori": null,
+      "sure": 104.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 99,
+      "dosya": "99_Sinyal_Avcisi_Be_Dedicated_To.mp4",
+      "konu": "Be Dedicated To",
+      "kategori": null,
+      "sure": 105.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 100,
+      "dosya": "100_Sinyal_Avcisi_Be_Addicted_To.mp4",
+      "konu": "Be Addicted To",
+      "kategori": null,
+      "sure": 101.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 101,
+      "dosya": "101_Sinyal_Avcisi_Be_Sensitive_To.mp4",
+      "konu": "Be Sensitive To",
+      "kategori": null,
+      "sure": 89.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 102,
+      "dosya": "102_Sinyal_Avcisi_Be_Resistant_To.mp4",
+      "konu": "Be Resistant To",
+      "kategori": null,
+      "sure": 93.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 103,
+      "dosya": "103_Sinyal_Avcisi_Be_Vulnerable_To.mp4",
+      "konu": "Be Vulnerable To",
+      "kategori": null,
+      "sure": 89.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 104,
+      "dosya": "104_Sinyal_Avcisi_Be_Susceptible_To.mp4",
+      "konu": "Be Susceptible To",
+      "kategori": null,
+      "sure": 89.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 105,
+      "dosya": "105_Sinyal_Avcisi_Be_Exposed_To.mp4",
+      "konu": "Be Exposed To",
+      "kategori": null,
+      "sure": 85.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 106,
+      "dosya": "106_Sinyal_Avcisi_Be_Relevant_To.mp4",
+      "konu": "Be Relevant To",
+      "kategori": null,
+      "sure": 89.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 107,
+      "dosya": "107_Sinyal_Avcisi_Be_Related_To.mp4",
+      "konu": "Be Related To",
+      "kategori": null,
+      "sure": 85.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 108,
+      "dosya": "108_Sinyal_Avcisi_Be_Confined_To.mp4",
+      "konu": "Be Confined To",
+      "kategori": null,
+      "sure": 86.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 109,
+      "dosya": "109_Sinyal_Avcisi_Be_Restricted_To.mp4",
+      "konu": "Be Restricted To",
+      "kategori": null,
+      "sure": 86.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 110,
+      "dosya": "110_Sinyal_Avcisi_Be_Averse_To.mp4",
+      "konu": "Be Averse To",
+      "kategori": null,
+      "sure": 85.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 111,
+      "dosya": "111_Sinyal_Avcisi_Be_Indifferent_To.mp4",
+      "konu": "Be Indifferent To",
+      "kategori": null,
+      "sure": 88.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 112,
+      "dosya": "112_Sinyal_Avcisi_Be_Similar_To.mp4",
+      "konu": "Be Similar To",
+      "kategori": null,
+      "sure": 85.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 113,
+      "dosya": "113_Sinyal_Avcisi_In_Contrast_To.mp4",
+      "konu": "In Contrast To",
+      "kategori": null,
+      "sure": 87.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 114,
+      "dosya": "114_Sinyal_Avcisi_With_Regard_To.mp4",
+      "konu": "With Regard To",
+      "kategori": null,
+      "sure": 87.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 115,
+      "dosya": "115_Sinyal_Avcisi_Be_Conducive_To.mp4",
+      "konu": "Be Conducive To",
+      "kategori": null,
+      "sure": 89.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 116,
+      "dosya": "116_Sinyal_Avcisi_Essential_To_Ving_vs_To_V1.mp4",
+      "konu": "Essential To V-ing vs To V1",
+      "kategori": null,
+      "sure": 95.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 117,
+      "dosya": "117_Sinyal_Avcisi_Crucial_To_Ving_vs_To_V1.mp4",
+      "konu": "Crucial To V-ing vs To V1",
+      "kategori": null,
+      "sure": 93,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 118,
+      "dosya": "118_Sinyal_Avcisi_Be_Key_To.mp4",
+      "konu": "Be Key To",
+      "kategori": null,
+      "sure": 87.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 119,
+      "dosya": "119_Sinyal_Avcisi_Be_Central_To.mp4",
+      "konu": "Be Central To",
+      "kategori": null,
+      "sure": 87.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 120,
+      "dosya": "120_Sinyal_Avcisi_Be_Preferable_To.mp4",
+      "konu": "Be Preferable To",
+      "kategori": null,
+      "sure": 87.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 121,
+      "dosya": "121_Sinyal_Avcisi_Can_vs_Be_Able_To.mp4",
+      "konu": "Can vs Be Able To",
+      "kategori": null,
+      "sure": 87.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 122,
+      "dosya": "122_Sinyal_Avcisi_Could_vs_Was_Able_To.mp4",
+      "konu": "Could vs Was Able To",
+      "kategori": null,
+      "sure": 94.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 123,
+      "dosya": "123_Sinyal_Avcisi_May_vs_Might.mp4",
+      "konu": "May vs Might",
+      "kategori": null,
+      "sure": 80,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 124,
+      "dosya": "124_Sinyal_Avcisi_Must_Strong_Deduction.mp4",
+      "konu": "Must Strong Deduction",
+      "kategori": null,
+      "sure": 83.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 125,
+      "dosya": "125_Sinyal_Avcisi_Cant_Negative_Deduction.mp4",
+      "konu": "Can't Negative Deduction",
+      "kategori": null,
+      "sure": 83,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 126,
+      "dosya": "126_Sinyal_Avcisi_Must_Have_V3.mp4",
+      "konu": "Must Have V3",
+      "kategori": null,
+      "sure": 83,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 127,
+      "dosya": "127_Sinyal_Avcisi_May_Might_Have_V3.mp4",
+      "konu": "May/Might Have V3",
+      "kategori": null,
+      "sure": 84.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 128,
+      "dosya": "128_Sinyal_Avcisi_Could_Have_V3.mp4",
+      "konu": "Could Have V3",
+      "kategori": null,
+      "sure": 86.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 129,
+      "dosya": "129_Sinyal_Avcisi_Cant_Have_V3.mp4",
+      "konu": "Can't Have V3",
+      "kategori": null,
+      "sure": 82.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 130,
+      "dosya": "130_Sinyal_Avcisi_Should_Have_V3.mp4",
+      "konu": "Should Have V3",
+      "kategori": null,
+      "sure": 84.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 131,
+      "dosya": "131_Sinyal_Avcisi_Shouldnt_Have_V3.mp4",
+      "konu": "Shouldn't Have V3",
+      "kategori": null,
+      "sure": 83.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 132,
+      "dosya": "132_Sinyal_Avcisi_Neednt_Have_V3.mp4",
+      "konu": "Needn't Have V3",
+      "kategori": null,
+      "sure": 84.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 133,
+      "dosya": "133_Sinyal_Avcisi_Didnt_Need_To_vs_Neednt_Have.mp4",
+      "konu": "Didn't Need To vs Needn't Have",
+      "kategori": null,
+      "sure": 95.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 134,
+      "dosya": "134_Sinyal_Avcisi_Would_Have_V3.mp4",
+      "konu": "Would Have V3",
+      "kategori": null,
+      "sure": 90.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 135,
+      "dosya": "135_Sinyal_Avcisi_May_Might_Be_Ving.mp4",
+      "konu": "May/Might Be V-ing",
+      "kategori": null,
+      "sure": 85,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 136,
+      "dosya": "136_Sinyal_Avcisi_Must_Be_Ving.mp4",
+      "konu": "Must Be V-ing",
+      "kategori": null,
+      "sure": 84.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 137,
+      "dosya": "137_Sinyal_Avcisi_Modal_Passive.mp4",
+      "konu": "Modal Passive",
+      "kategori": null,
+      "sure": 84.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 138,
+      "dosya": "138_Sinyal_Avcisi_Modal_Perfect_Passive.mp4",
+      "konu": "Modal Perfect Passive",
+      "kategori": null,
+      "sure": 88.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 139,
+      "dosya": "139_Sinyal_Avcisi_Be_Supposed_To.mp4",
+      "konu": "Be Supposed To",
+      "kategori": null,
+      "sure": 84.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 140,
+      "dosya": "140_Sinyal_Avcisi_Had_To_vs_Must.mp4",
+      "konu": "Had To vs Must",
+      "kategori": null,
+      "sure": 89.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 141,
+      "dosya": "141_Sinyal_Avcisi_Present_Simple.mp4",
+      "konu": "Present Simple",
+      "kategori": null,
+      "sure": 84.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 142,
+      "dosya": "142_Sinyal_Avcisi_Present_Continuous.mp4",
+      "konu": "Present Continuous",
+      "kategori": null,
+      "sure": 82.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 143,
+      "dosya": "143_Sinyal_Avcisi_Past_Simple.mp4",
+      "konu": "Past Simple",
+      "kategori": null,
+      "sure": 81.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 144,
+      "dosya": "144_Sinyal_Avcisi_Past_Continuous.mp4",
+      "konu": "Past Continuous",
+      "kategori": null,
+      "sure": 87.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 145,
+      "dosya": "145_Sinyal_Avcisi_Present_Perfect.mp4",
+      "konu": "Present Perfect",
+      "kategori": null,
+      "sure": 90.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 146,
+      "dosya": "146_Sinyal_Avcisi_Present_Perfect_Continuous.mp4",
+      "konu": "Present Perfect Continuous",
+      "kategori": null,
+      "sure": 91.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 147,
+      "dosya": "147_Sinyal_Avcisi_Past_Perfect.mp4",
+      "konu": "Past Perfect",
+      "kategori": null,
+      "sure": 85.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 148,
+      "dosya": "148_Sinyal_Avcisi_Past_Perfect_Continuous.mp4",
+      "konu": "Past Perfect Continuous",
+      "kategori": null,
+      "sure": 89.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 149,
+      "dosya": "149_Sinyal_Avcisi_Future_Will.mp4",
+      "konu": "Future Will",
+      "kategori": null,
+      "sure": 83.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 150,
+      "dosya": "150_Sinyal_Avcisi_Be_Going_To.mp4",
+      "konu": "Be Going To",
+      "kategori": null,
+      "sure": 85.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 151,
+      "dosya": "151_Sinyal_Avcisi_Future_Continuous.mp4",
+      "konu": "Future Continuous",
+      "kategori": null,
+      "sure": 86.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 152,
+      "dosya": "152_Sinyal_Avcisi_Future_Perfect.mp4",
+      "konu": "Future Perfect",
+      "kategori": null,
+      "sure": 85.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 153,
+      "dosya": "153_Sinyal_Avcisi_Future_Perfect_Continuous.mp4",
+      "konu": "Future Perfect Continuous",
+      "kategori": null,
+      "sure": 89.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 154,
+      "dosya": "154_Sinyal_Avcisi_Present_Simple_vs_Continuous.mp4",
+      "konu": "Present Simple vs Continuous",
+      "kategori": null,
+      "sure": 86.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 155,
+      "dosya": "155_Sinyal_Avcisi_Past_Simple_vs_Present_Perfect.mp4",
+      "konu": "Past Simple vs Present Perfect",
+      "kategori": null,
+      "sure": 94.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 156,
+      "dosya": "156_Sinyal_Avcisi_Past_Simple_vs_Past_Continuous.mp4",
+      "konu": "Past Simple vs Past Continuous",
+      "kategori": null,
+      "sure": 88,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 157,
+      "dosya": "157_Sinyal_Avcisi_Past_Simple_vs_Past_Perfect.mp4",
+      "konu": "Past Simple vs Past Perfect",
+      "kategori": null,
+      "sure": 85.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 158,
+      "dosya": "158_Sinyal_Avcisi_Present_Perfect_vs_Continuous.mp4",
+      "konu": "Present Perfect vs Continuous",
+      "kategori": null,
+      "sure": 95.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 159,
+      "dosya": "159_Sinyal_Avcisi_State_Verbs.mp4",
+      "konu": "State Verbs",
+      "kategori": null,
+      "sure": 84,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 160,
+      "dosya": "160_Sinyal_Avcisi_Future_Time_Clauses.mp4",
+      "konu": "Future Time Clauses",
+      "kategori": null,
+      "sure": 86.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 161,
+      "dosya": "161_Sinyal_Avcisi_Present_Simple_Passive.mp4",
+      "konu": "Present Simple Passive",
+      "kategori": null,
+      "sure": 87.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 162,
+      "dosya": "162_Sinyal_Avcisi_Past_Simple_Passive.mp4",
+      "konu": "Past Simple Passive",
+      "kategori": null,
+      "sure": 86.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 163,
+      "dosya": "163_Sinyal_Avcisi_Present_Continuous_Passive.mp4",
+      "konu": "Present Continuous Passive",
+      "kategori": null,
+      "sure": 86.7,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 164,
+      "dosya": "164_Sinyal_Avcisi_Past_Continuous_Passive.mp4",
+      "konu": "Past Continuous Passive",
+      "kategori": null,
+      "sure": 90,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 165,
+      "dosya": "165_Sinyal_Avcisi_Present_Perfect_Passive.mp4",
+      "konu": "Present Perfect Passive",
+      "kategori": null,
+      "sure": 88.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 166,
+      "dosya": "166_Sinyal_Avcisi_Past_Perfect_Passive.mp4",
+      "konu": "Past Perfect Passive",
+      "kategori": null,
+      "sure": 88.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 167,
+      "dosya": "167_Sinyal_Avcisi_Future_Passive.mp4",
+      "konu": "Future Passive",
+      "kategori": null,
+      "sure": 82,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 168,
+      "dosya": "168_Sinyal_Avcisi_Be_Going_To_Passive.mp4",
+      "konu": "Be Going To Passive",
+      "kategori": null,
+      "sure": 86.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 169,
+      "dosya": "169_Sinyal_Avcisi_Passive_Infinitive.mp4",
+      "konu": "Passive Infinitive",
+      "kategori": null,
+      "sure": 83.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 170,
+      "dosya": "170_Sinyal_Avcisi_Passive_Gerund.mp4",
+      "konu": "Passive Gerund",
+      "kategori": null,
+      "sure": 82.1,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 171,
+      "dosya": "171_Sinyal_Avcisi_Perfect_Passive_Infinitive.mp4",
+      "konu": "Perfect Passive Infinitive",
+      "kategori": null,
+      "sure": 92.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 172,
+      "dosya": "172_Sinyal_Avcisi_Double_Object_Passive.mp4",
+      "konu": "Double Object Passive",
+      "kategori": null,
+      "sure": 85,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 173,
+      "dosya": "173_Sinyal_Avcisi_By_vs_With.mp4",
+      "konu": "By vs With",
+      "kategori": null,
+      "sure": 87.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 174,
+      "dosya": "174_Sinyal_Avcisi_Agentless_Passive.mp4",
+      "konu": "Agentless Passive",
+      "kategori": null,
+      "sure": 83.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 175,
+      "dosya": "175_Sinyal_Avcisi_Impersonal_Passive.mp4",
+      "konu": "Impersonal Passive",
+      "kategori": null,
+      "sure": 81.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 176,
+      "dosya": "176_Sinyal_Avcisi_Personal_Passive_To_V1.mp4",
+      "konu": "Personal Passive To V1",
+      "kategori": null,
+      "sure": 83.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 177,
+      "dosya": "177_Sinyal_Avcisi_Personal_Passive_To_Have_V3.mp4",
+      "konu": "Personal Passive To Have V3",
+      "kategori": null,
+      "sure": 88.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 178,
+      "dosya": "178_Sinyal_Avcisi_Get_Passive.mp4",
+      "konu": "Get Passive",
+      "kategori": null,
+      "sure": 87.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 179,
+      "dosya": "179_Sinyal_Avcisi_Have_Get_Something_Done.mp4",
+      "konu": "Have/Get Something Done",
+      "kategori": null,
+      "sure": 84.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 180,
+      "dosya": "180_Sinyal_Avcisi_Make_vs_Be_Made_To.mp4",
+      "konu": "Make vs Be Made To",
+      "kategori": null,
+      "sure": 83.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 181,
+      "dosya": "181_Sinyal_Avcisi_Who_Subject_People.mp4",
+      "konu": "Who Subject People",
+      "kategori": null,
+      "sure": 83.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 182,
+      "dosya": "182_Sinyal_Avcisi_Whom_Object_People.mp4",
+      "konu": "Whom Object People",
+      "kategori": null,
+      "sure": 86.3,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 183,
+      "dosya": "183_Sinyal_Avcisi_Which_Things.mp4",
+      "konu": "Which Things",
+      "kategori": null,
+      "sure": 80.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 184,
+      "dosya": "184_Sinyal_Avcisi_That_Defining.mp4",
+      "konu": "That Defining",
+      "kategori": null,
+      "sure": 82.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 185,
+      "dosya": "185_Sinyal_Avcisi_Whose_Possession.mp4",
+      "konu": "Whose Possession",
+      "kategori": null,
+      "sure": 83.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 186,
+      "dosya": "186_Sinyal_Avcisi_Where_Place.mp4",
+      "konu": "Where Place",
+      "kategori": null,
+      "sure": 77.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 187,
+      "dosya": "187_Sinyal_Avcisi_When_Time.mp4",
+      "konu": "When Time",
+      "kategori": null,
+      "sure": 77.5,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 188,
+      "dosya": "188_Sinyal_Avcisi_Why_Reason.mp4",
+      "konu": "Why Reason",
+      "kategori": null,
+      "sure": 83.9,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 189,
+      "dosya": "189_Sinyal_Avcisi_Defining_Relative_Clauses.mp4",
+      "konu": "Defining Relative Clauses",
+      "kategori": null,
+      "sure": 90.6,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 190,
+      "dosya": "190_Sinyal_Avcisi_Non_Defining_Relative_Clauses.mp4",
+      "konu": "Non Defining Relative Clauses",
+      "kategori": null,
+      "sure": 85.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 191,
+      "dosya": "191_Sinyal_Avcisi_Object_Relative_Pronoun_Omission.mp4",
+      "konu": "Object Relative Pronoun Omission",
+      "kategori": null,
+      "sure": 86.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 192,
+      "dosya": "192_Sinyal_Avcisi_Subject_Relative_No_Omission.mp4",
+      "konu": "Subject Relative No Omission",
+      "kategori": null,
+      "sure": 84.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 193,
+      "dosya": "193_Sinyal_Avcisi_Preposition_Plus_Whom.mp4",
+      "konu": "Preposition + Whom",
+      "kategori": null,
+      "sure": 79.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 194,
+      "dosya": "194_Sinyal_Avcisi_Preposition_Plus_Which.mp4",
+      "konu": "Preposition + Which",
+      "kategori": null,
+      "sure": 81.8,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 195,
+      "dosya": "195_Sinyal_Avcisi_Quantifier_Plus_Whom.mp4",
+      "konu": "Quantifier + Whom",
+      "kategori": null,
+      "sure": 84,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 196,
+      "dosya": "196_Sinyal_Avcisi_Quantifier_Plus_Which.mp4",
+      "konu": "Quantifier + Which",
+      "kategori": null,
+      "sure": 85.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 197,
+      "dosya": "197_Sinyal_Avcisi_Where_vs_In_Which.mp4",
+      "konu": "Where vs In Which",
+      "kategori": null,
+      "sure": 83.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 198,
+      "dosya": "198_Sinyal_Avcisi_Active_Relative_Reduction.mp4",
+      "konu": "Active Relative Reduction",
+      "kategori": null,
+      "sure": 86.2,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 199,
+      "dosya": "199_Sinyal_Avcisi_Passive_Relative_Reduction.mp4",
+      "konu": "Passive Relative Reduction",
+      "kategori": null,
+      "sure": 84.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    },
+    {
+      "no": 200,
+      "dosya": "200_Sinyal_Avcisi_Relative_Reduction_To_Infinitive.mp4",
+      "konu": "Relative Reduction To Infinitive",
+      "kategori": null,
+      "sure": 87.4,
+      "genislik": 1080,
+      "yukseklik": 1920
+    }
+  ]
+}

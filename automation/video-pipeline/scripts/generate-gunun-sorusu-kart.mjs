@@ -16,6 +16,8 @@ import path from "node:path";
 import puppeteer from "puppeteer";
 import { nicheHashtag } from "./_seo.mjs";
 
+import { hedefBelirle } from "./_gunun-sorusu-hedef.mjs";
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
 const OUT_DIR = path.join(ROOT, "out");
@@ -34,9 +36,10 @@ function sorularStableSirali(sorular) {
   return [...sorular].sort((a, b) => (a.id || "").localeCompare(b.id || ""));
 }
 
-export function gununSorusunuSec(sorular) {
+// gunSayisiDegeri verilmezse (eski çağrılar/testler) çalıştığı günün numarası kullanılır.
+export function gununSorusunuSec(sorular, gunSayisiDegeri = gunSayisi()) {
   const sirali = sorularStableSirali(sorular);
-  return sirali[(gunSayisi() + GUNUN_SORUSU_OFFSET) % sirali.length];
+  return sirali[(gunSayisiDegeri + GUNUN_SORUSU_OFFSET) % sirali.length];
 }
 
 // soru_en içindeki sinyal kelimeyi (despite, however, must have...) amber
@@ -143,7 +146,9 @@ export function kartHtmlUret(soru) {
 
 export async function kartUret() {
   const sorular = JSON.parse(await readFile(SORULAR_PATH, "utf-8"));
-  const soru = gununSorusunuSec(sorular);
+  // Soru, çalışma anına değil HEDEF YAYIN GÜNÜne göre seçilir (bkz. _gunun-sorusu-hedef.mjs).
+  const hedef = hedefBelirle(Date.now());
+  const soru = gununSorusunuSec(sorular, hedef.gunSayisi);
 
   await mkdir(OUT_DIR, { recursive: true });
 
@@ -169,6 +174,7 @@ export async function kartUret() {
       dogruHarf,
       niceHashtag: nicheHashtag(soru.sinyal),
       pngPath,
+      hedef: { gunSayisi: hedef.gunSayisi, hedefMs: hedef.hedefMs, hedefIso: new Date(hedef.hedefMs).toISOString() },
     };
     await writeFile(
       path.join(OUT_DIR, "gunun-sorusu-meta.json"),

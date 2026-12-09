@@ -43,6 +43,10 @@ await test("seçim: durum dosyası boş/bozuksa çökmez", () => {
   assert.deepEqual(reelsSec(kuyruk, {}, tgDurumHazirla(null), simdi), []);
 });
 
+await test("Reels açıklaması: Instagram şablonundaki Telegram satırı kanalda çıkarılır", () => {
+  assert.equal(reelsAciklamasi("Ücretsiz. Link biyografide.\nTelegram: t.me/sinyalavcisiyds\n\n#x"), "Ücretsiz. 👉 sinyal-avcisi.com\n\n#x");
+});
+
 await test("Reels açıklaması: biyografi yerine site, sınır içinde", () => {
   assert.equal(reelsAciklamasi("Ücretsiz. Link biyografide."), "Ücretsiz. 👉 sinyal-avcisi.com");
   assert.ok(reelsAciklamasi("a".repeat(2000)).length <= CAPTION_SINIR);

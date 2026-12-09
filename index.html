@@ -1857,6 +1857,7 @@ html.yeni-ziyaretci .mobile-bottom-nav{display:none!important}
   <div class="nav-links">
     <span onclick="goTo('dersler')" role="button" tabindex="0">Dersler</span>
     <a href="/soru-lab/" style="text-decoration:none"><span>Soru Lab</span></a>
+    <a href="/hafiza" style="text-decoration:none"><span>Hafıza</span></a>
     <span onclick="goTo('klod')" role="button" tabindex="0">Yapay Zekâ</span>
     <span onclick="goTo('calisma-plani')" role="button" tabindex="0">Çalışma Planı</span>
     <span onclick="goTo('rehberler')" role="button" tabindex="0">Rehberler</span>
@@ -1928,6 +1929,7 @@ html.yeni-ziyaretci .mobile-bottom-nav{display:none!important}
 <div class="mmenu" id="mmenu">
   <a onclick="closeMenuGoTo('dersler')">Dersler</a>
   <a href="/soru-lab/" style="text-decoration:none">Soru Lab</a>
+  <a href="/hafiza" style="text-decoration:none">Hafıza (ezber tabloları)</a>
   <a onclick="closeMenuGoTo('klod')">Yapay Zekâ (KLOD)</a>
   <a onclick="closeMenuGoTo('calisma-plani')">Çalışma Planı</a>
   <a onclick="closeMenuGoTo('rehberler')">Rehberler</a>
@@ -2125,7 +2127,7 @@ html.yeni-ziyaretci .mobile-bottom-nav{display:none!important}
         <a class="ad-btn-cizgi" href="/kelime-kartlari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Kelime kartlarına git</a>
       </div>
     </div>
-    <p class="ad-not">Hızlı tekrar için <button type="button" class="ad-metin-link" onclick="if(typeof ahkGit==='function')ahkGit()">AHA Kartları</button> da hazır.</p>
+    <p class="ad-not">Hızlı tekrar için <button type="button" class="ad-metin-link" onclick="if(typeof ahkGit==='function')ahkGit()">AHA Kartları</button> da hazır. Ezber tabloları için <a class="ad-metin-link" href="/hafiza">HAFIZA</a> sayfasına bak.</p>
   </div>
 </section>
 <section id="soru-lab-tanitim" class="ad-bolum ad-tonlu">
@@ -2333,6 +2335,7 @@ html.yeni-ziyaretci .mobile-bottom-nav{display:none!important}
           <!-- BÖLÜM 2: ÇALIŞ -->
           <div class="dn-group" data-grup="calis">
             <div class="dn-group-baslik">Çalış</div>
+            <div class="dn-item dn-vurgu dn-kutu" onclick="location.href='/hafiza'" role="link" tabindex="0" onkeydown="if(event.key==='Enter')location.href='/hafiza'"><svg class="ik" aria-hidden="true"><use href="#ik-kitap"/></svg> Hafıza <span class="dn-yeni">YENİ</span></div>
             <div class="dn-item" onclick="dnav(this)" role="button" tabindex="0"><svg class="ik" aria-hidden="true"><use href="#ik-lab"/></svg> Sinyal Lab</div>
             <div class="dn-item" onclick="dnav(this)" role="button" tabindex="0"><svg class="ik" aria-hidden="true"><use href="#ik-tuzak"/></svg> Günlük Tuzak</div>
             <div class="dn-item" onclick="dnav(this)" role="button" tabindex="0"><svg class="ik" aria-hidden="true"><use href="#ik-hiz"/></svg> SAT Metodu</div>
@@ -2377,6 +2380,7 @@ html.yeni-ziyaretci .mobile-bottom-nav{display:none!important}
       </div>
       <div class="dash-main">
         <div class="dash-welcome">Günaydın — <b>Bugünün sinyal rotası hazır</b></div>
+        <a href="/hafiza" class="hafiza-kisayol" style="display:flex;align-items:center;gap:14px;margin:0 0 10px;padding:16px 16px;border:2px solid var(--ad-koyu,#365C4B);border-radius:14px;background:var(--ad-acik,#DCE8DE);color:var(--ink);text-decoration:none"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:var(--ad-koyu,#365C4B);color:#fff;display:inline-flex;align-items:center;justify-content:center"><svg class="ik" aria-hidden="true" style="width:24px;height:24px;color:#fff"><use href="#ik-kitap"/></svg></span><span style="flex:1;min-width:0"><b style="display:block;font-size:20px;letter-spacing:.02em">HAFIZA</b><span style="display:block;font-size:16px;line-height:1.4">Ezber tabloları, tuzaklar ve sınav öncesi tek sayfa</span></span><span style="flex:none;font-size:22px;font-weight:700;color:var(--ad-koyu,#365C4B)" aria-hidden="true">→</span></a>
         <div class="bugun-kart" id="bugun-kart"></div>
         <div class="sabah-kart" id="sabah-kart" aria-live="polite"></div>
         <div class="pt-kart" id="pt-kart"></div>
@@ -6940,6 +6944,7 @@ html.yeni-ziyaretci .mobile-bottom-nav{display:none!important}
     <a href="/sinyal-kartlari" style="color:rgba(220,227,236,.62);text-decoration:none">Sinyal kelime kartları</a>
     <a href="/zitlik-baglaclari" style="color:rgba(220,227,236,.62);text-decoration:none">10 zıtlık bağlacı</a>
     <a href="/kelime-kartlari" style="color:rgba(220,227,236,.62);text-decoration:none">Kategorili kelime kartları</a>
+    <a href="/hafiza" style="color:rgba(220,227,236,.62);text-decoration:none">HAFIZA ezber tabloları</a>
     <a href="/yok-denklik-yds-yokdil-60-puan-rehberi" style="color:rgba(220,227,236,.62);text-decoration:none">YÖK denklik için 60 puan rehberi</a>
   </nav>
   <div class="footer-copy">
@@ -17145,8 +17150,11 @@ function okumaQuizCevap(di,si,btn){
       okumaKurallariRender();
     }
   }else{
+    if(typeof yanlisCevapKutusu==='function'){sonuc.style.color='';yanlisCevapKutusu({hedef:sonuc,soru:d.quiz.soru,secenekler:d.quiz.secenekler,dogruIdx:d.quiz.cevap,secilenIdx:si,aciklama:d.ipucu,butonlar:[...wrap.children],bolum:'Okuma — '+d.harfler});}
+    else{
     sonuc.innerHTML='Tekrar dene — doğru cevap: <b>'+d.quiz.secenekler[d.quiz.cevap]+'</b>';
     sonuc.style.color='#B91C1C';
+    }
   }
 }
 
@@ -17258,8 +17266,11 @@ function fonetikQuizCevap(si_harf,si,btn){
       fonetikKurallariRender();
     }
   }else{
+    if(typeof yanlisCevapKutusu==='function'){sonuc.style.color='';yanlisCevapKutusu({hedef:sonuc,soru:s.quiz.soru,secenekler:s.quiz.secenekler,dogruIdx:s.quiz.cevap,secilenIdx:si,aciklama:s.aciklama,butonlar:[...wrap.children],bolum:'Fonetik — '+s.harf});}
+    else{
     sonuc.innerHTML='Tekrar dene — doğru cevap: <b>'+s.quiz.secenekler[s.quiz.cevap]+'</b>';
     sonuc.style.color='#B91C1C';
+    }
   }
 }
 
@@ -17800,6 +17811,7 @@ function iaCevap(i){
   document.getElementById('ia-fb-alan').innerHTML=`
     <div class="ia-fb">${fbBas}${q.exp}</div>
     <button class="ia-btn" onclick="iaSonraki()">${son?'Sonucumu Gör →':'Sonraki Soru →'}</button>`;
+  if(!dogru&&typeof yanlisCevapKutusu==='function'){const h=document.querySelector('#ia-fb-alan .ia-fb');if(h)yanlisCevapKutusu({hedef:h,soru:q.soru,secenekler:q.opts,dogruIdx:q.ans,secilenIdx:i,aciklama:q.exp,butonlar:Array.from(btnlar),bolum:'İlk Adım — '+q.konu});}
 }
 function iaSonraki(){
   if(iaDurum.idx<IA_SORULAR.length-1){iaDurum.idx++;iaSoruRender();return;}
@@ -20055,6 +20067,8 @@ function aoyMiniTestCevap(secilen, dogru){
     fb.className='aoy-fb '+(isCorrect?'ok':'err');
     const aciklama=soru.aciklama_tr||soru.fb||'';
     fb.innerHTML=`<b>${isCorrect?'Doğru!':'Yanlış.'}</b> ${aciklama?'<br><span style="color:var(--muted)">'+aciklama+'</span>':''}`;
+    // Yanlışta ortak kutu: doğru/yanlış şık işareti + açıklama + "KLOD'la açıkla" (tıklamayla; soruId = canonical soru)
+    if(!isCorrect&&typeof yanlisCevapKutusu==='function')yanlisCevapKutusu({hedef:fb,soru:_aoySoruMetni(soru),secenekler:(soru.secenekler_tr||soru.opts||[]),dogruIdx:dogru,secilenIdx:secilen,aciklama,butonlar:Array.from(opts),soruId:/^q\d{3,4}$/.test(String(soru.id||''))?soru.id:undefined,bolum:'Mini Test'});
   }
 
   const nextBtn=el.querySelector('#aoy-mt-next');

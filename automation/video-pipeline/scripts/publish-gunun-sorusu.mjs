@@ -24,6 +24,8 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { nicheHashtag } from "./_seo.mjs";
 
+import { hedefBelirle, dueAtBelirle, hedefTarih } from "./_gunun-sorusu-hedef.mjs";
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
 const OUT_DIR = path.join(ROOT, "out");
@@ -113,8 +115,11 @@ async function findBufferChannel(service) {
   return null;
 }
 
+// Zamanlama: hedef yayın günü 12:00 TR (09:00 UTC). generate adımı hedefi meta'ya yazar
+// (iki adım arasında 21:00 UTC geçilirse sapma olmasın); meta'da yoksa şimdiden hesaplanır.
+let DUE_AT = null; // yayinla() başında belirlenir; iki platform aynı saati kullanır
 function dueAtIso() {
-  return new Date(Date.now() + 60_000).toISOString();
+  return new Date(DUE_AT.dueAtMs).toISOString();
 }
 
 function ortakGovde(soru) {
@@ -238,7 +243,11 @@ export async function yayinla() {
   const meta = JSON.parse(await readFile(path.join(OUT_DIR, "gunun-sorusu-meta.json"), "utf-8"));
   const { soru, dogruHarf } = meta;
 
-  const dateTag = `${RELEASE_TAG_PREFIX}-${new Date().toISOString().slice(0, 10)}`;
+  const hedefMs = meta.hedef?.hedefMs ?? hedefBelirle(Date.now()).hedefMs;
+  DUE_AT = dueAtBelirle(hedefMs, Date.now());
+  console.log(`Hedef yayın: ${new Date(hedefMs).toISOString()} → dueAt ${new Date(DUE_AT.dueAtMs).toISOString()}${DUE_AT.gecikti ? " (hedef kaçırıldı: hemen yayınlanıyor)" : ""}`);
+  // Release etiketi hedef güne bağlı: akşamdan zamanlanan görsel, ertesi akşamki çalışmanın asset'ini ezmez.
+  const dateTag = `${RELEASE_TAG_PREFIX}-${hedefTarih(hedefMs)}`;
   const release = await getOrCreateRelease(dateTag);
   const imageUrl = await uploadReleaseAsset(
     release,
@@ -247,6 +256,8 @@ export async function yayinla() {
     "image/png"
   );
   console.log("Kart herkese açık URL:", imageUrl);
+  // Telegram (gunun-sorusu-telegram.yml) soru metnini ve cevabı bu asset'ten okur; hedef gün release'inde durur.
+  await uploadReleaseAsset(release, path.join(OUT_DIR, "gunun-sorusu-meta.json"), "gunun-sorusu-meta.json", "application/json");
 
   const igCaption = instagramCaptionOlustur(soru, dogruHarf);
   const fbCaption = facebookCaptionOlustur(soru, dogruHarf);
