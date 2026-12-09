@@ -6,7 +6,12 @@ on:
     # Gönderim saati çalışma anına değil hedef güne bağlıdır (scripts/_gunun-sorusu-hedef.mjs);
     # GitHub cron gecikmesi (saatlerce) yayın saatini etkilemez.
     - cron: "0 21 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      zorla:
+        description: "true = 'zamanlandı' işaretini yok say, iki platforma yeniden gönder ve işaretleri yeniden yaz (cron'da her zaman false). Aynı hedef güne ikinci post açar!"
+        type: boolean
+        default: false
 
 # Aynı anda iki çalışma olmasın (aynı hedef güne iki Buffer postu / release asset çakışması).
 # Bekleyen çalışma iptal edilmez, sıraya girer.
@@ -49,6 +54,7 @@ jobs:
         env:
           BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ZORLA: ${{ github.event_name == 'workflow_dispatch' && inputs.zorla && 'true' || 'false' }}
 
       # Telegram, Buffer yayınından SONRA ve ondan bağımsız çalışır: Buffer başarısız olsa da
       # kart üretildiyse gönderilir; Telegram hatası işi kırmızıya çevirmez (uyarı olarak görünür).
