@@ -20028,6 +20028,8 @@ function aoyMiniTestCevap(secilen, dogru){
     fb.className='aoy-fb '+(isCorrect?'ok':'err');
     const aciklama=soru.aciklama_tr||soru.fb||'';
     fb.innerHTML=`<b>${isCorrect?'Doğru!':'Yanlış.'}</b> ${aciklama?'<br><span style="color:var(--muted)">'+aciklama+'</span>':''}`;
+    // Yanlışta ortak kutu: doğru/yanlış şık işareti + açıklama + "KLOD'la açıkla" (tıklamayla; soruId = canonical soru)
+    if(!isCorrect&&typeof yanlisCevapKutusu==='function')yanlisCevapKutusu({hedef:fb,soru:_aoySoruMetni(soru),secenekler:(soru.secenekler_tr||soru.opts||[]),dogruIdx:dogru,secilenIdx:secilen,aciklama,butonlar:Array.from(opts),soruId:/^q\d{3,4}$/.test(String(soru.id||''))?soru.id:undefined,bolum:'Mini Test'});
   }
 
   const nextBtn=el.querySelector('#aoy-mt-next');
