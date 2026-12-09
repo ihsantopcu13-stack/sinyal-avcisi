@@ -17262,8 +17262,11 @@ function fonetikQuizCevap(si_harf,si,btn){
       fonetikKurallariRender();
     }
   }else{
+    if(typeof yanlisCevapKutusu==='function'){sonuc.style.color='';yanlisCevapKutusu({hedef:sonuc,soru:s.quiz.soru,secenekler:s.quiz.secenekler,dogruIdx:s.quiz.cevap,secilenIdx:si,aciklama:s.aciklama,butonlar:[...wrap.children],bolum:'Fonetik — '+s.harf});}
+    else{
     sonuc.innerHTML='Tekrar dene — doğru cevap: <b>'+s.quiz.secenekler[s.quiz.cevap]+'</b>';
     sonuc.style.color='#B91C1C';
+    }
   }
 }
 
