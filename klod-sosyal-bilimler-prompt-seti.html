@@ -228,11 +228,23 @@ function showPhase(id, btn) {
 }
 function copyPrompt(btn) {
   const body = btn.closest('.prompt-card').querySelector('.prompt-body');
-  navigator.clipboard.writeText(body.textContent.trim()).then(() => {
+  const metin = body.textContent.trim();
+  const tamam = () => {
     btn.textContent = 'Kopyalandi';
     btn.classList.add('copied');
     setTimeout(() => { btn.textContent = 'Kopyala'; btn.classList.remove('copied'); }, 2000);
-  });
+  };
+  // Pano izni olmayan tarayıcılarda (uygulama içi tarayıcılar, http) eski yönteme düş
+  const yedek = () => {
+    const ta = document.createElement('textarea');
+    ta.value = metin; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    if (ok) tamam(); else { btn.textContent = 'Kopyalanamadi'; setTimeout(() => { btn.textContent = 'Kopyala'; }, 2000); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(metin).then(tamam, yedek);
+  else yedek();
 }
 </script>
 </body>

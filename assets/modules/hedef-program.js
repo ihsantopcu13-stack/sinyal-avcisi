@@ -719,7 +719,7 @@ function haritaHTML(v){
 }
 
 // ----- program (takvim) -----
-const GUN_RENK={normal:'#38bdf8',deneme:'#38bdf8',tekrar:'#34d399',son:'#a78bfa'};
+const GUN_RENK={normal:'#38bdf8',deneme:'#2563eb',tekrar:'#34d399',son:'#a78bfa'}; // deneme günü normal günden ayırt edilsin (koyu mavi)
 function planHTML(v,p){
   const bugunNo=Math.min(v.gunNo,v.toplamGun);
   let html=`<div class="hp-kart"><div class="hp-eyebrow">${v.toplamGun} günlük program</div><div class="hp-h">${tarihYaz(p.baslangic)} → ${tarihYaz(p.tarih)} (sınav)</div>
