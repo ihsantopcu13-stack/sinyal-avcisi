@@ -61,14 +61,10 @@
   <header>
     <div class="badge">SİNYAL AVCISI × KLOD</div>
     <h1>Sosyal Bilimler Öğrencisi<br>KLOD Prompt Seti</h1>
-    <p class="subtitle">YDS/2 Kasım 2026 — 10 Haftalık Çalışma Rehberi</p>
+    <p class="subtitle">10 Haftalık Çalışma Rehberi</p>
   </header>
   <div class="score-bar">
-    <div class="score-item danger"><div class="num">21</div><div class="label">Mevcut puan</div></div>
-    <div class="divider"></div>
     <div class="score-item target"><div class="num">60</div><div class="label">Hedef puan</div></div>
-    <div class="divider"></div>
-    <div class="score-item now"><div class="num">10</div><div class="label">Hafta kaldı</div></div>
     <div class="divider"></div>
     <div class="score-item"><div class="num">48</div><div class="label">Hedef doğru</div></div>
   </div>
@@ -80,143 +76,143 @@
     <button class="week-btn" onclick="showPhase('p5', this)">Hafta 9-10</button>
   </div>
   <div class="phase active" id="p1">
-    <div class="phase-label">Faz 1 / Temel Sinyal Egitimi</div>
-    <h2>Baglac Avciligi ve Sinyal Okuma</h2>
-    <p class="desc">63 yanlisin buyuk bolumu buradan geliyor. Kelime kelime okumayi birakip sinyal avlamayi ogren.</p>
-    <div class="tip-box warn"><strong>Neden buradan basliyoruz?</strong> 63 yanlis = strateji eksikligi. Her soruyu okumaya calisiyorsun, ama OSYM zaten okumana gerek olmadigi sekilde kuruyor soruyu. Sinyal avciligini bunu tersine cevirir.</div>
+    <div class="phase-label">Faz 1 / Temel Sinyal Eğitimi</div>
+    <h2>Bağlaç Avcılığı ve Sinyal Okuma</h2>
+    <p class="desc">Yanlışların büyük bölümü buradan gelir. Kelime kelime okumayı bırakıp sinyal avlamayı öğren.</p>
+    <div class="tip-box warn"><strong>Neden buradan başlıyoruz?</strong> Çok yanlış çoğu zaman strateji eksikliğidir. Her soruyu okumaya çalışıyorsun, ama ÖSYM zaten okumana gerek olmadığı şekilde kuruyor soruyu. Sinyal avcılığı bunu tersine çevirir.</div>
     <div class="prompt-card">
       <div class="prompt-card-header">
-        <div><div class="prompt-type sinyal">SINYAL OKUMA</div><div class="prompt-title">Baglac tespiti pratigi</div></div>
+        <div><div class="prompt-type sinyal">SİNYAL OKUMA</div><div class="prompt-title">Bağlaç tespiti pratiği</div></div>
         <button class="copy-btn" onclick="copyPrompt(this)">Kopyala</button>
       </div>
-      <div class="prompt-body">Bana sosyal bilimler konularinda (tarih, sosyoloji, psikoloji, siyaset) bir YDS paragrafi ver. Ben sana once sadece baglaclar ve sinyal kelimeleri isaretleyeyim, sonra cevabi acikla. Turkce acikla. Birden fazla baglac varsa hangisinin "ana sinyal" oldugunu sor bana.</div>
+      <div class="prompt-body">Bana sosyal bilimler konularında (tarih, sosyoloji, psikoloji, siyaset) bir YDS paragrafı ver. Ben sana önce sadece bağlaçlar ve sinyal kelimeleri işaretleyeyim, sonra cevabı açıkla. Türkçe açıkla. Birden fazla bağlaç varsa hangisinin "ana sinyal" olduğunu sor bana.</div>
     </div>
     <div class="prompt-card">
       <div class="prompt-card-header">
-        <div><div class="prompt-type sinyal">SINYAL OKUMA</div><div class="prompt-title">Zitlik sinyalleri (however / although / despite)</div></div>
+        <div><div class="prompt-type sinyal">SİNYAL OKUMA</div><div class="prompt-title">Zıtlık sinyalleri (however / although / despite)</div></div>
         <button class="copy-btn" onclick="copyPrompt(this)">Kopyala</button>
       </div>
-      <div class="prompt-body">Sosyal bilimler metninde "zitlik" sinyali iceren (however, although, despite, even though, yet, while) 3 cumle yaz. Her cumlede bana sunu sor: "Bu cumlede yazar ne bekliyorduk, ne verdi?" Turkce anlat.</div>
+      <div class="prompt-body">Sosyal bilimler metninde "zıtlık" sinyali içeren (however, although, despite, even though, yet, while) 3 cümle yaz. Her cümlede bana şunu sor: "Bu cümlede yazar ne bekliyorduk, ne verdi?" Türkçe anlat.</div>
     </div>
     <div class="prompt-card">
       <div class="prompt-card-header">
         <div><div class="prompt-type tuzak">TUZAK</div><div class="prompt-title">Hidden negative tespiti</div></div>
         <button class="copy-btn" onclick="copyPrompt(this)">Kopyala</button>
       </div>
-      <div class="prompt-body">Bana YDS tarzı "gizli olumsuzluk" iceren 3 cumle yaz. (hardly, rarely, seldom, neither...nor, fail to, lack of gibi). Cumleleri ver, ben olumsuzlugu bulayim, sonra dogrula. Neden tuzak oldugunu Turkce acikla.</div>
+      <div class="prompt-body">Bana YDS tarzı "gizli olumsuzluk" içeren 3 cümle yaz. (hardly, rarely, seldom, neither...nor, fail to, lack of gibi). Cümleleri ver, ben olumsuzluğu bulayım, sonra doğrula. Neden tuzak olduğunu Türkçe açıkla.</div>
     </div>
   </div>
   <div class="phase" id="p2">
-    <div class="phase-label">Faz 2 / Kelime Savasi</div>
-    <h2>Akademik Kelime Kazanimi</h2>
-    <p class="desc">Sosyal bilimler metinleri akademik kelime agirlikli. Gunde 15 kelime, spaced repetition ile.</p>
-    <div class="tip-box success"><strong>Hedef:</strong> 2 haftada 140 yeni kelime. KLOD'a kelime sorularken sadece anlam degil, "sinavda nasil tuzak yapilir?" diye sor.</div>
+    <div class="phase-label">Faz 2 / Kelime Savaşı</div>
+    <h2>Akademik Kelime Kazanımı</h2>
+    <p class="desc">Sosyal bilimler metinleri akademik kelime ağırlıklı. Günde 15 kelime, spaced repetition ile.</p>
+    <div class="tip-box success"><strong>Hedef:</strong> 2 haftada 140 yeni kelime. KLOD'a kelime sorularken sadece anlam değil, "sınavda nasıl tuzak yapılır?" diye sor.</div>
     <div class="prompt-card">
       <div class="prompt-card-header">
-        <div><div class="prompt-type kelime">KELIME</div><div class="prompt-title">Sosyal bilimler kelime seti</div></div>
+        <div><div class="prompt-type kelime">KELİME</div><div class="prompt-title">Sosyal bilimler kelime seti</div></div>
         <button class="copy-btn" onclick="copyPrompt(this)">Kopyala</button>
       </div>
-      <div class="prompt-body">Bana sosyal bilimler YDS metinlerinde sik gecen 10 akademik kelime ver. Her kelime icin: 1) Turkce anlami, 2) Bir cumlede kullanim, 3) OSYM'nin bu kelimeyle nasil tuzak kurdugu. Tablo formatinda yaz.</div>
+      <div class="prompt-body">Bana sosyal bilimler YDS metinlerinde sık geçen 10 akademik kelime ver. Her kelime için: 1) Türkçe anlamı, 2) Bir cümlede kullanım, 3) ÖSYM'nin bu kelimeyle nasıl tuzak kurduğu. Tablo formatında yaz.</div>
     </div>
     <div class="prompt-card">
       <div class="prompt-card-header">
-        <div><div class="prompt-type kelime">KELIME</div><div class="prompt-title">Karistirilan kelimeler testi</div></div>
+        <div><div class="prompt-type kelime">KELİME</div><div class="prompt-title">Karıştırılan kelimeler testi</div></div>
         <button class="copy-btn" onclick="copyPrompt(this)">Kopyala</button>
       </div>
-      <div class="prompt-body">Sosyal bilimlerde sik karistirilan kelime ciftleri ver (ornek: affect/effect, adapt/adopt, imply/infer). Her cift icin ikisini ayni anda cumlede kullan ve farki bir hafiza hilesiyle anlat. Turkce.</div>
+      <div class="prompt-body">Sosyal bilimlerde sık karıştırılan kelime çiftleri ver (örnek: affect/effect, adapt/adopt, imply/infer). Her çift için ikisini aynı anda cümlede kullan ve farkı bir hafıza hilesiyle anlat. Türkçe.</div>
     </div>
     <div class="prompt-card">
       <div class="prompt-card-header">
-        <div><div class="prompt-type kelime">KELIME</div><div class="prompt-title">Closest in meaning antrenman</div></div>
+        <div><div class="prompt-type kelime">KELİME</div><div class="prompt-title">Closest in meaning antrenman</div></div>
         <button class="copy-btn" onclick="copyPrompt(this)">Kopyala</button>
       </div>
-      <div class="prompt-body">YDS'deki "closest in meaning" soru tipini pratik etmek istiyorum. Sosyal bilimler metninden alti cizili bir kelime ver, 4 secenek sun. Ben seceyim, neden yanlis/dogru oldugunu acikla. 5 soru yap, her seferinde bir tane.</div>
+      <div class="prompt-body">YDS'deki "closest in meaning" soru tipini pratik etmek istiyorum. Sosyal bilimler metninden altı çizili bir kelime ver, 4 seçenek sun. Ben seçeyim, neden yanlış/doğru olduğunu açıkla. 5 soru yap, her seferde bir tane.</div>
     </div>
   </div>
   <div class="phase" id="p3">
-    <div class="phase-label">Faz 3 / Soru Tipi Kirimi</div>
-    <h2>Zayif Nokta Tespiti ve Onarimi</h2>
-    <p class="desc">Artik yanlislari kategoriye gore analiz edip o tipe ozel antrenman yapma zamani.</p>
-    <div class="tip-box info"><strong>Once Mini Exam coz,</strong> Smart Report Card'i al, en cok yanlis yaptigin soru tipini buraya yaz. Sonra o tipe ozel KLOD prompt'unu kullan.</div>
+    <div class="phase-label">Faz 3 / Soru Tipi Kırımı</div>
+    <h2>Zayıf Nokta Tespiti ve Onarımı</h2>
+    <p class="desc">Artık yanlışları kategoriye göre analiz edip o tipe özel antrenman yapma zamanı.</p>
+    <div class="tip-box info"><strong>Önce Mini Exam çöz,</strong> Smart Report Card'i al, en çok yanlış yaptığın soru tipini buraya yaz. Sonra o tipe özel KLOD prompt'unu kullan.</div>
     <div class="prompt-card">
       <div class="prompt-card-header">
-        <div><div class="prompt-type analiz">ANALIZ</div><div class="prompt-title">Paragraf tamamlama stratejisi</div></div>
+        <div><div class="prompt-type analiz">ANALİZ</div><div class="prompt-title">Paragraf tamamlama stratejisi</div></div>
         <button class="copy-btn" onclick="copyPrompt(this)">Kopyala</button>
       </div>
-      <div class="prompt-body">YDS paragraf tamamlama sorularinda cok yanlis yapiyorum. Sosyal bilimler konusunda bir paragraf ver, sonu bos biraksin. Ben doldurayim. Sonra: dogru cevabin neden dogru, yanlis seceneklerin neden yanlis oldugunu "sinyal kelime" bazinda acikla.</div>
+      <div class="prompt-body">YDS paragraf tamamlama sorularında çok yanlış yapıyorum. Sosyal bilimler konusunda bir paragraf ver, sonu boş bıraksın. Ben doldurayım. Sonra: doğru cevabın neden doğru, yanlış seçeneklerin neden yanlış olduğunu "sinyal kelime" bazında açıkla.</div>
     </div>
     <div class="prompt-card">
       <div class="prompt-card-header">
-        <div><div class="prompt-type analiz">ANALIZ</div><div class="prompt-title">Anlam butunlugu bozulan cumle</div></div>
+        <div><div class="prompt-type analiz">ANALİZ</div><div class="prompt-title">Anlam bütünlüğü bozulan cümle</div></div>
         <button class="copy-btn" onclick="copyPrompt(this)">Kopyala</button>
       </div>
-      <div class="prompt-body">YDS'de "anlam bakimindan ilgisiz cumleyi bul" sorusu icin antrenman yap benimle. Sosyal bilimler konusunda 5 cumleli bir paragraf ver, biri yabanci. Ben bulayim. Neden o cumlenin yabanci oldugunu sinyal kelimeleriyle acikla.</div>
+      <div class="prompt-body">YDS'de "anlam bakımından ilgisiz cümleyi bul" sorusu için antrenman yap benimle. Sosyal bilimler konusunda 5 cümleli bir paragraf ver, biri yabancı. Ben bulayım. Neden o cümlenin yabancı olduğunu sinyal kelimeleriyle açıkla.</div>
     </div>
     <div class="prompt-card">
       <div class="prompt-card-header">
-        <div><div class="prompt-type tuzak">TUZAK</div><div class="prompt-title">OSYM tuzak analizi (yanlislarim uzerinden)</div></div>
+        <div><div class="prompt-type tuzak">TUZAK</div><div class="prompt-title">ÖSYM tuzak analizi (yanlışlarım üzerinden)</div></div>
         <button class="copy-btn" onclick="copyPrompt(this)">Kopyala</button>
       </div>
-      <div class="prompt-body">Sana bir YDS sorusu ve yanlis isaretledigim secenegi soyliyecegim. Sen sunu analiz et: 1) Ben neden o secenegi sectim (OSYM beni nasil yaniltti), 2) Dogru cevaba giden sinyal neydi, 3) Bir dahaki seferinde bu tuzagi nasil fark ederim. Turkce, kisa ve net.</div>
+      <div class="prompt-body">Sana bir YDS sorusu ve yanlış işaretlediğim seçeneği söyleyeceğim. Sen şunu analiz et: 1) Ben neden o seçeneği seçtim (ÖSYM beni nasıl yanılttı), 2) Doğru cevaba giden sinyal neydi, 3) bir dahaki seferinde bu tuzağı nasıl fark ederim. Türkçe, kısa ve net.</div>
     </div>
   </div>
   <div class="phase" id="p4">
     <div class="phase-label">Faz 4 / Tam Strateji</div>
-    <h2>Sinav Psikolojisi ve Zaman Yonetimi</h2>
-    <p class="desc">Artik bilgi var, strateji eksik. Hangi sorulari atlayacaksin, hangilerine giriseceksin?</p>
-    <div class="tip-box warn"><strong>Kritik kural:</strong> 63 yanlis - her 4 yanlis 1 dogruyu siliyor. Bilmiyorsan bos birak. Bu tek kural 5-8 puan kazandirir.</div>
+    <h2>Sınav Psikolojisi ve Zaman Yönetimi</h2>
+    <p class="desc">Artık bilgi var, strateji eksik. Hangi soruları atlayacaksın, hangilerine girişeceksin?</p>
+    <div class="tip-box warn"><strong>Kritik kural:</strong> YDS'de yanlışlar doğruları götürmez. Hiçbir soruyu boş bırakma, emin olmadığında da bir seçenek işaretle.</div>
     <div class="prompt-card">
       <div class="prompt-card-header">
-        <div><div class="prompt-type strateji">STRATEJI</div><div class="prompt-title">Atlama ve devam etme karari</div></div>
+        <div><div class="prompt-type strateji">STRATEJİ</div><div class="prompt-title">Atlama ve devam etme kararı</div></div>
         <button class="copy-btn" onclick="copyPrompt(this)">Kopyala</button>
       </div>
-      <div class="prompt-body">YDS sinavinda hangi sorulari atlayip hangilerine girmeliyim? Sosyal bilimler ogrencisi olarak bana soru tiplerine gore "gir / atla / bos birak" karari icin bir karar agaci cikar. Turkce, tablo formatinda.</div>
+      <div class="prompt-body">YDS sınavında hangi soruları atlayıp hangilerine girmeliyim? Sosyal bilimler öğrencisi olarak bana soru tiplerine göre "hemen çöz / sona bırak / tahmin et" kararı için bir karar ağacı çıkar. Türkçe, tablo formatında.</div>
     </div>
     <div class="prompt-card">
       <div class="prompt-card-header">
-        <div><div class="prompt-type strateji">STRATEJI</div><div class="prompt-title">3 saati planlama</div></div>
+        <div><div class="prompt-type strateji">STRATEJİ</div><div class="prompt-title">3 saati planlama</div></div>
         <button class="copy-btn" onclick="copyPrompt(this)">Kopyala</button>
       </div>
-      <div class="prompt-body">YDS'de 3 saat 80 sorum var. Sosyal bilimler ogrencisi icin soru tiplerine gore ideal zaman dagilimi nasil olmali? (Kelime, ceviri, paragraf, tamamlama, diyalog) Her tipe kac dakika ayirmaliyim? Neden? Turkce acikla.</div>
+      <div class="prompt-body">YDS'de 3 saatte 80 soru var. Sosyal bilimler öğrencisi için soru tiplerine göre ideal zaman dağılımı nasıl olmalı? (Kelime, çeviri, paragraf, tamamlama, diyalog) Her tipe kaç dakika ayırmalıyım? Neden? Türkçe açıkla.</div>
     </div>
     <div class="prompt-card">
       <div class="prompt-card-header">
-        <div><div class="prompt-type strateji">STRATEJI</div><div class="prompt-title">60 puana ulasma hesabi</div></div>
+        <div><div class="prompt-type strateji">STRATEJİ</div><div class="prompt-title">60 puana ulaşma hesabı</div></div>
         <button class="copy-btn" onclick="copyPrompt(this)">Kopyala</button>
       </div>
-      <div class="prompt-body">YDS'de 60 puan almak icin kac dogru kac yanlis yapabilirim? Farkli senaryolar goster: (orn. 50 dogru 0 yanlis vs. 48 dogru 10 yanlis). Hangi soru tiplerine odaklanırsam en garantili sekilde 60'a ulasırim? Turkce hesapla.</div>
+      <div class="prompt-body">YDS'de 60 puan almak için kaç doğru yapmam gerekir? Yanlışlar doğruları götürmüyor. Soru tiplerine göre farklı doğru dağılımı senaryoları göster. Hangi soru tiplerine odaklanırsam en garantili şekilde 60'a ulaşırım? Türkçe hesapla.</div>
     </div>
   </div>
   <div class="phase" id="p5">
-    <div class="phase-label">Faz 5 / Son Duzluk</div>
+    <div class="phase-label">Faz 5 / Son Düzlük</div>
     <h2>Deneme ve Hata Temizleme</h2>
-    <p class="desc">Yeni ogrenme yok. Sadece yanlislari sil, refleksleri pekistir.</p>
-    <div class="tip-box success"><strong>Bu haftalar calisma degil, tarama haftaları.</strong> Ogrendigin her seyi sinav kosullarinda test et. Yeni konu ekleme.</div>
+    <p class="desc">Yeni öğrenme yok. Sadece yanlışları sil, refleksleri pekiştir.</p>
+    <div class="tip-box success"><strong>Bu haftalar çalışma değil, tarama haftaları.</strong> Öğrendiğin her şeyi sınav koşullarında test et. Yeni konu ekleme.</div>
     <div class="prompt-card">
       <div class="prompt-card-header">
-        <div><div class="prompt-type analiz">ANALIZ</div><div class="prompt-title">Son deneme analizi</div></div>
+        <div><div class="prompt-type analiz">ANALİZ</div><div class="prompt-title">Son deneme analizi</div></div>
         <button class="copy-btn" onclick="copyPrompt(this)">Kopyala</button>
       </div>
-      <div class="prompt-body">Bugün tam deneme cozdum. Sonuclarim: [DOGRU] dogru, [YANLIS] yanlis. Yanlislarim su soru tiplerinde yogunlasiyyor: [TIP YAZ]. Bana bu tiplere ozel 10 dakikalik bir "son hafta tarama egzersizi" yap. Turkce.</div>
+      <div class="prompt-body">Bugün tam deneme çözdüm. Sonuçlarım: [DOĞRU] doğru, [YANLIŞ] yanlış. Yanlışlarım şu soru tiplerinde yoğunlaşıyor: [TİP YAZ]. Bana bu tiplere özel 10 dakikalık bir "son hafta tarama egzersizi" yap. Türkçe.</div>
     </div>
     <div class="prompt-card">
       <div class="prompt-card-header">
-        <div><div class="prompt-type tuzak">TUZAK</div><div class="prompt-title">Karisan kelimeler - son tarama</div></div>
+        <div><div class="prompt-type tuzak">TUZAK</div><div class="prompt-title">Karışan kelimeler - son tarama</div></div>
         <button class="copy-btn" onclick="copyPrompt(this)">Kopyala</button>
       </div>
-      <div class="prompt-body">Sosyal bilimlerde hala karistirdigim kelimeler var. Bana hizli bir kelime savasi yap: 20 kelime, sadece Turkce anlamini soyle, ben Ingilizce karsiligini yazayim. Sonra yanlislarimi listele ve "sinavda nasil gelir?" diye goster.</div>
+      <div class="prompt-body">Sosyal bilimlerde hâlâ karıştırdığım kelimeler var. Bana hızlı bir kelime savaşı yap: 20 kelime, sadece Türkçe anlamını söyle, ben İngilizce karşılığını yazayım. Sonra yanlışlarımı listele ve "sınavda nasıl gelir?" diye göster.</div>
     </div>
     <div class="prompt-card">
       <div class="prompt-card-header">
-        <div><div class="prompt-type strateji">STRATEJI</div><div class="prompt-title">Sinav gunu checklist</div></div>
+        <div><div class="prompt-type strateji">STRATEJİ</div><div class="prompt-title">Sınav günü checklist</div></div>
         <button class="copy-btn" onclick="copyPrompt(this)">Kopyala</button>
       </div>
-      <div class="prompt-body">YDS sinav gunu sabagindan salon cikisina kadar yapacaklarimin listesini cikar. Psikolojik hazirlik, ilk 10 dakika stratejisi, panikleyince ne yapacagim, kacinci soruda molaya ihtiyac duyarim. Kisa ve pratik. Turkce.</div>
+      <div class="prompt-body">YDS sınav günü sabahından salon çıkışına kadar yapacaklarımın listesini çıkar. Psikolojik hazırlık, ilk 10 dakika stratejisi, panikleyince ne yapacağım, kaçıncı soruda molaya ihtiyaç duyarım. Kısa ve pratik. Türkçe.</div>
     </div>
   </div>
   <footer>
     <span>sinyal-avcisi.com</span>
-    <span>YDS/2 - Kasim 2026</span>
+    <span>YDS Çalışma Rehberi</span>
   </footer>
 </div>
 <script>
@@ -230,7 +226,7 @@ function copyPrompt(btn) {
   const body = btn.closest('.prompt-card').querySelector('.prompt-body');
   const metin = body.textContent.trim();
   const tamam = () => {
-    btn.textContent = 'Kopyalandi';
+    btn.textContent = 'Kopyalandı';
     btn.classList.add('copied');
     setTimeout(() => { btn.textContent = 'Kopyala'; btn.classList.remove('copied'); }, 2000);
   };
