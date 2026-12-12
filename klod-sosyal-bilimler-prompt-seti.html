@@ -241,7 +241,7 @@ function copyPrompt(btn) {
     document.body.appendChild(ta); ta.select();
     let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
     ta.remove();
-    if (ok) tamam(); else { btn.textContent = 'Kopyalanamadi'; setTimeout(() => { btn.textContent = 'Kopyala'; }, 2000); }
+    if (ok) tamam(); else { btn.textContent = 'Kopyalanamadı'; setTimeout(() => { btn.textContent = 'Kopyala'; }, 2000); }
   };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(metin).then(tamam, yedek);
   else yedek();
