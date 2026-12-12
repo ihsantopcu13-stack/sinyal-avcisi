@@ -1162,6 +1162,15 @@ window.HAFIZA = {
               okunus: 'şi vud hev ıtendid dı miitin if şi hed nown ıbaut it örliyır'
             },
             {
+              no: 13, soru: '___ the fact that he was inexperienced, he managed the project successfully.',
+              siklar: ['Because', 'Despite', 'Due to', 'Unless'], dogru: 1,
+              ek: 'Deneyimsiz olmasına rağmen projeyi başarıyla yönetti.',
+              mantik: ['Deneyimsiz ama başardı → zıtlık.', 'Boşluktan sonra "the fact that" geliyor → isim yapısı ister.', 'Zıtlık + isim yapısı = Despite (the fact that).'],
+              daraltma: ['Because ve Due to → sebep, zıtlık değil.', 'Unless → koşul, anlam tutmaz.', 'Although olsaydı "the fact that" olmadan cümle alırdı: Although he was inexperienced.'],
+              civi: 'Despite + the fact that + cümle = Although + cümle',
+              okunus: 'dispayt dı fekt det hi voz inıkspiriyınst, hi menıcd dı procekt səksesfıli'
+            },
+            {
               no: 14, soru: 'The application ___ by Friday, otherwise it will be rejected.',
               siklar: ['submits', 'must submit', 'must be submitted', 'has submitted'], dogru: 2,
               mantik: ['by Friday + kural / şart → zorunluluk.', 'application işi yapmıyor → Passive.', 'Yapı: must + be + V3.'],
