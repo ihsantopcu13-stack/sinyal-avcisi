@@ -24,9 +24,12 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { nicheHashtag } from "./_seo.mjs";
 
+import { hedefBelirle, dueAtBelirle, hedefTarih } from "./_gunun-sorusu-hedef.mjs";
+import { platformKarari, ASSET_ISARET_IG, ASSET_ISARET_FB } from "./_zamanlama-karar.mjs";
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
-const OUT_DIR = path.join(ROOT, "out");
+const OUT_DIR = process.env.GUNUN_SORUSU_OUT || path.join(ROOT, "out");
 const RELEASE_TAG_PREFIX = "gunun-sorusu";
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
@@ -113,8 +116,11 @@ async function findBufferChannel(service) {
   return null;
 }
 
+// Zamanlama: hedef yayın günü 12:00 TR (09:00 UTC). generate adımı hedefi meta'ya yazar
+// (iki adım arasında 21:00 UTC geçilirse sapma olmasın); meta'da yoksa şimdiden hesaplanır.
+let DUE_AT = null; // yayinla() başında belirlenir; iki platform aynı saati kullanır
 function dueAtIso() {
-  return new Date(Date.now() + 60_000).toISOString();
+  return new Date(DUE_AT.dueAtMs).toISOString();
 }
 
 function ortakGovde(soru) {
@@ -230,6 +236,20 @@ async function publishFacebook(item, imageUrl, caption) {
   return result.post;
 }
 
+// Buffer createPost başarılı olunca hedef gün release'ine platform işareti yazar. İşaret yazılamazsa post
+// zaten zamanlanmıştır: hatayı yutmayıp uyarı olarak bildiririz (aksi halde başarılı yayın kırmızıya döner).
+async function zamanlaVeIsaretle(ad, isaretAdi, release, gonder) {
+  const post = await gonder();
+  try {
+    const dosya = path.join(OUT_DIR, isaretAdi);
+    await writeFile(dosya, JSON.stringify({ platform: ad, postId: post?.id ?? null, dueAt: post?.dueAt ?? null, yazildi: new Date().toISOString() }));
+    await uploadReleaseAsset(release, dosya, isaretAdi, "text/plain");
+  } catch (e) {
+    console.log(`::warning title=${ad} zamanlandı ama işaret yazılamadı::${e.message}`);
+  }
+  return post;
+}
+
 export async function yayinla() {
   if (!BUFFER_ACCESS_TOKEN) throw new Error("BUFFER_ACCESS_TOKEN env değişkeni tanımlı değil");
   if (!GITHUB_TOKEN) throw new Error("GITHUB_TOKEN env değişkeni tanımlı değil");
@@ -238,22 +258,43 @@ export async function yayinla() {
   const meta = JSON.parse(await readFile(path.join(OUT_DIR, "gunun-sorusu-meta.json"), "utf-8"));
   const { soru, dogruHarf } = meta;
 
-  const dateTag = `${RELEASE_TAG_PREFIX}-${new Date().toISOString().slice(0, 10)}`;
+  const hedefMs = meta.hedef?.hedefMs ?? hedefBelirle(Date.now()).hedefMs;
+  DUE_AT = dueAtBelirle(hedefMs, Date.now());
+  console.log(`Hedef yayın: ${new Date(hedefMs).toISOString()} → dueAt ${new Date(DUE_AT.dueAtMs).toISOString()}${DUE_AT.gecikti ? " (hedef kaçırıldı: hemen yayınlanıyor)" : ""}`);
+  // Release etiketi hedef güne bağlı: akşamdan zamanlanan görsel, ertesi akşamki çalışmanın asset'ini ezmez.
+  const dateTag = `${RELEASE_TAG_PREFIX}-${hedefTarih(hedefMs)}`;
   const release = await getOrCreateRelease(dateTag);
-  const imageUrl = await uploadReleaseAsset(
-    release,
-    path.join(OUT_DIR, "gunun-sorusu.png"),
-    "gunun-sorusu.png",
-    "image/png"
-  );
+  // Aynı hedef gün için ikinci çalışma ikinci post açmasın (bkz. _zamanlama-karar.mjs).
+  // zorla yalnız elle tetiklemede (workflow_dispatch "zorla" girdisi) true olur; cron'da her zaman false.
+  const zorla = process.env.ZORLA === "true";
+  const assetler = (release.assets || []).map((a) => a.name);
+  const karar = platformKarari(assetler, { zorla });
+  console.log(`Zamanlama kararı (${dateTag}): ${karar.instagram.gonder ? "Instagram GÖNDER" : "Instagram ATLA"} (${karar.instagram.neden}) · ${karar.facebook.gonder ? "Facebook GÖNDER" : "Facebook ATLA"} (${karar.facebook.neden})`);
+  if (!karar.instagram.gonder && !karar.facebook.gonder) {
+    console.log("Hedef gün için iki platform da zaten zamanlanmış: hiçbir şey yüklenmedi/gönderilmedi.");
+    return { atlandi: true, hedef: dateTag };
+  }
+  // Kart ve meta zaten release'teyse (kısmi yeniden deneme) yeniden yüklenmez: ilk postun görseli ezilmez.
+  const mevcutKart = !zorla && assetler.includes("gunun-sorusu.png") && assetler.includes("gunun-sorusu-meta.json")
+    ? (release.assets || []).find((a) => a.name === "gunun-sorusu.png") : null;
+  const imageUrl = mevcutKart
+    ? mevcutKart.browser_download_url
+    : await uploadReleaseAsset(release, path.join(OUT_DIR, "gunun-sorusu.png"), "gunun-sorusu.png", "image/png");
   console.log("Kart herkese açık URL:", imageUrl);
+  // Telegram (gunun-sorusu-telegram.yml) soru metnini ve cevabı bu asset'ten okur; hedef gün release'inde durur.
+  if (!mevcutKart) await uploadReleaseAsset(release, path.join(OUT_DIR, "gunun-sorusu-meta.json"), "gunun-sorusu-meta.json", "application/json");
 
   const igCaption = instagramCaptionOlustur(soru, dogruHarf);
   const fbCaption = facebookCaptionOlustur(soru, dogruHarf);
 
+  const atlandi = (neden) => Promise.resolve({ atlandi: true, neden });
   const [igResult, fbResult] = await Promise.allSettled([
-    publishInstagram(soru, imageUrl, igCaption),
-    publishFacebook(soru, imageUrl, fbCaption),
+    karar.instagram.gonder
+      ? zamanlaVeIsaretle("Instagram", ASSET_ISARET_IG, release, () => publishInstagram(soru, imageUrl, igCaption))
+      : atlandi(karar.instagram.neden),
+    karar.facebook.gonder
+      ? zamanlaVeIsaretle("Facebook", ASSET_ISARET_FB, release, () => publishFacebook(soru, imageUrl, fbCaption))
+      : atlandi(karar.facebook.neden),
   ]);
 
   const sonuc = {

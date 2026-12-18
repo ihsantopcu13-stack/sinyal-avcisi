@@ -18,13 +18,13 @@ function kontrol(ad, sonuc, detay) {
   console.log(`[${sonuc ? "PASS" : "FAIL"}] ${ad}${detay !== undefined ? " — " + detay : ""}`);
 }
 
-const REHBERLER = ["yds-cikmis-sorular", "yokdil-sinyal-kelimeler", "yds-sinav-teknikleri", "ucretsiz-rehber", "hedef-rota"];
+const REHBERLER = ["yds-cikmis-sorular", "yokdil-sinyal-kelimeler", "yds-sinav-teknikleri", "ucretsiz-rehber", "hedef-rota", "50-puan-programi", "puan-hedefi"];
 const indexHtml = readFileSync(path.join(ROOT, "index.html"), "utf-8");
 const footerler = indexHtml.match(/<footer>[\s\S]*?<\/footer>/g) || [];
 const footer = footerler[0] || "";
 
 kontrol("index.html'de tek <footer> var", footerler.length === 1, `${footerler.length} adet`);
-kontrol("footer'da Rehberler nav'ı var", /<nav aria-label="Rehberler"/.test(footer));
+kontrol("footer'da Rehberler nav'ı var", /<nav[^>]*aria-label="Rehberler"/.test(footer));
 
 for (const ad of REHBERLER) {
   const etiket = footer.match(new RegExp(`<a href="/${ad}"[^>]*>([^<]+)</a>`));
@@ -39,7 +39,7 @@ for (const ad of REHBERLER) {
   const donusler = [...footer.matchAll(/onmouseout="this\.style\.color='([^']+)'"/g)].map((m) => m[1]);
   kontrol(
     "footer: onmouseout rengi başlangıç rengiyle aynı",
-    donusler.length > 0 && donusler.every((r) => r === "rgba(236,231,218,.62)"),
+    donusler.length > 0 && donusler.every((r) => r === "rgba(220,227,236,.62)"),
     donusler.join(", ")
   );
 }

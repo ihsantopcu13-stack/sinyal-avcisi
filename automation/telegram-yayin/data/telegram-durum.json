@@ -251,6 +251,1366 @@
       "tamam": true,
       "slot": "2026-10-17T17:30:00+03:00",
       "zaman": "2026-10-17T17:17:26.295Z"
+    },
+    "38": {
+      "deneme": 1,
+      "mesaj_id": 71,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-18T08:30:00+03:00",
+      "zaman": "2026-10-18T09:42:11.988Z"
+    },
+    "39": {
+      "deneme": 1,
+      "mesaj_id": 73,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-18T13:00:00+03:00",
+      "zaman": "2026-10-18T14:03:14.001Z"
+    },
+    "40": {
+      "deneme": 1,
+      "mesaj_id": 74,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-18T17:30:00+03:00",
+      "zaman": "2026-10-18T17:25:51.441Z"
+    },
+    "41": {
+      "deneme": 1,
+      "mesaj_id": 75,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-19T08:30:00+03:00",
+      "zaman": "2026-10-19T10:54:11.281Z"
+    },
+    "42": {
+      "deneme": 1,
+      "mesaj_id": 76,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-19T13:00:00+03:00",
+      "zaman": "2026-10-19T10:54:12.946Z"
+    },
+    "43": {
+      "deneme": 1,
+      "mesaj_id": 78,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-19T17:30:00+03:00",
+      "zaman": "2026-10-19T17:34:10.769Z"
+    },
+    "44": {
+      "deneme": 1,
+      "mesaj_id": 79,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-20T08:30:00+03:00",
+      "zaman": "2026-10-20T10:09:42.128Z"
+    },
+    "45": {
+      "deneme": 1,
+      "mesaj_id": 80,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-20T13:00:00+03:00",
+      "zaman": "2026-10-20T10:09:43.224Z"
+    },
+    "46": {
+      "deneme": 1,
+      "mesaj_id": 82,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-20T17:30:00+03:00",
+      "zaman": "2026-10-20T15:10:47.800Z"
+    },
+    "47": {
+      "deneme": 1,
+      "mesaj_id": 83,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-21T08:30:00+03:00",
+      "zaman": "2026-10-21T10:17:07.319Z"
+    },
+    "48": {
+      "deneme": 1,
+      "mesaj_id": 84,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-21T13:00:00+03:00",
+      "zaman": "2026-10-21T10:17:08.404Z"
+    },
+    "49": {
+      "deneme": 1,
+      "mesaj_id": 86,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-21T17:30:00+03:00",
+      "zaman": "2026-10-21T15:22:25.091Z"
+    },
+    "50": {
+      "deneme": 1,
+      "mesaj_id": 87,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-22T08:30:00+03:00",
+      "zaman": "2026-10-22T10:18:09.969Z"
+    },
+    "51": {
+      "deneme": 1,
+      "mesaj_id": 88,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-22T13:00:00+03:00",
+      "zaman": "2026-10-22T10:18:10.944Z"
+    },
+    "52": {
+      "deneme": 1,
+      "mesaj_id": 90,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-22T17:30:00+03:00",
+      "zaman": "2026-10-22T15:23:48.379Z"
+    },
+    "53": {
+      "deneme": 1,
+      "mesaj_id": 91,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-23T08:30:00+03:00",
+      "zaman": "2026-10-23T10:11:46.047Z"
+    },
+    "54": {
+      "deneme": 1,
+      "mesaj_id": 92,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-23T13:00:00+03:00",
+      "zaman": "2026-10-23T10:11:47.250Z"
+    },
+    "55": {
+      "deneme": 1,
+      "mesaj_id": 94,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-23T17:30:00+03:00",
+      "zaman": "2026-10-23T15:11:13.571Z"
+    },
+    "56": {
+      "deneme": 1,
+      "mesaj_id": 174,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-09T13:00:00+03:00",
+      "zaman": "2026-11-09T14:00:38.404Z"
+    },
+    "57": {
+      "deneme": 1,
+      "mesaj_id": 176,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-09T17:30:00+03:00",
+      "zaman": "2026-11-09T23:28:05.741Z"
+    },
+    "58": {
+      "deneme": 1,
+      "mesaj_id": 95,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-24T08:30:00+03:00",
+      "zaman": "2026-10-24T09:37:07.279Z"
+    },
+    "59": {
+      "deneme": 1,
+      "mesaj_id": 177,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-10T08:30:00+03:00",
+      "zaman": "2026-11-10T13:34:59.385Z"
+    },
+    "60": {
+      "deneme": 1,
+      "mesaj_id": 178,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-10T13:00:00+03:00",
+      "zaman": "2026-11-10T13:35:00.369Z"
+    },
+    "61": {
+      "deneme": 1,
+      "mesaj_id": 180,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-10T17:30:00+03:00",
+      "zaman": "2026-11-10T20:53:30.014Z"
+    },
+    "62": {
+      "deneme": 1,
+      "mesaj_id": 181,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-11T08:30:00+03:00",
+      "zaman": "2026-11-11T12:48:15.520Z"
+    },
+    "63": {
+      "deneme": 1,
+      "mesaj_id": 182,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-11T13:00:00+03:00",
+      "zaman": "2026-11-11T12:48:18.921Z"
+    },
+    "64": {
+      "deneme": 1,
+      "mesaj_id": 98,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-24T17:30:00+03:00",
+      "zaman": "2026-10-24T17:29:54.836Z"
+    },
+    "65": {
+      "deneme": 1,
+      "mesaj_id": 99,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-25T08:30:00+03:00",
+      "zaman": "2026-10-25T09:53:47.707Z"
+    },
+    "66": {
+      "deneme": 1,
+      "mesaj_id": 101,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-25T13:00:00+03:00",
+      "zaman": "2026-10-25T14:26:36.992Z"
+    },
+    "67": {
+      "deneme": 1,
+      "mesaj_id": 106,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-26T17:30:00+03:00",
+      "zaman": "2026-10-26T17:26:40.050Z"
+    },
+    "68": {
+      "deneme": 1,
+      "mesaj_id": 184,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-11T17:30:00+03:00",
+      "zaman": "2026-11-11T20:14:18.445Z"
+    },
+    "69": {
+      "deneme": 1,
+      "mesaj_id": 185,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-12T08:30:00+03:00",
+      "zaman": "2026-11-12T13:51:30.185Z"
+    },
+    "70": {
+      "deneme": 1,
+      "mesaj_id": 186,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-12T13:00:00+03:00",
+      "zaman": "2026-11-12T13:51:31.209Z"
+    },
+    "71": {
+      "deneme": 1,
+      "mesaj_id": 188,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-12T17:30:00+03:00",
+      "zaman": "2026-11-12T21:30:12.312Z"
+    },
+    "72": {
+      "deneme": 1,
+      "mesaj_id": 189,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-13T08:30:00+03:00",
+      "zaman": "2026-11-13T13:13:20.696Z"
+    },
+    "73": {
+      "deneme": 1,
+      "mesaj_id": 190,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-13T13:00:00+03:00",
+      "zaman": "2026-11-13T13:13:21.664Z"
+    },
+    "74": {
+      "deneme": 1,
+      "mesaj_id": 191,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-13T17:30:00+03:00",
+      "zaman": "2026-11-13T20:31:29.706Z"
+    },
+    "75": {
+      "deneme": 1,
+      "mesaj_id": 192,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-14T08:30:00+03:00",
+      "zaman": "2026-11-14T12:17:27.786Z"
+    },
+    "76": {
+      "deneme": 1,
+      "mesaj_id": 193,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-14T13:00:00+03:00",
+      "zaman": "2026-11-14T12:17:28.669Z"
+    },
+    "77": {
+      "deneme": 1,
+      "mesaj_id": 195,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-14T17:30:00+03:00",
+      "zaman": "2026-11-14T18:17:50.959Z"
+    },
+    "78": {
+      "deneme": 1,
+      "mesaj_id": 103,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-26T08:30:00+03:00",
+      "zaman": "2026-10-26T11:14:31.733Z"
+    },
+    "79": {
+      "deneme": 1,
+      "mesaj_id": 196,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-15T08:30:00+03:00",
+      "zaman": "2026-11-15T12:49:33.305Z"
+    },
+    "80": {
+      "deneme": 1,
+      "mesaj_id": 197,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-15T13:00:00+03:00",
+      "zaman": "2026-11-15T12:49:34.158Z"
+    },
+    "81": {
+      "deneme": 1,
+      "mesaj_id": 199,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-15T17:30:00+03:00",
+      "zaman": "2026-11-15T19:24:22.976Z"
+    },
+    "82": {
+      "deneme": 1,
+      "mesaj_id": 200,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-16T08:30:00+03:00",
+      "zaman": "2026-11-16T13:46:33.091Z"
+    },
+    "83": {
+      "deneme": 1,
+      "mesaj_id": 201,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-16T13:00:00+03:00",
+      "zaman": "2026-11-16T13:46:33.933Z"
+    },
+    "84": {
+      "deneme": 1,
+      "mesaj_id": 203,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-16T17:30:00+03:00",
+      "zaman": "2026-11-16T23:25:47.874Z"
+    },
+    "85": {
+      "deneme": 1,
+      "mesaj_id": 204,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-17T08:30:00+03:00",
+      "zaman": "2026-11-17T14:38:09.288Z"
+    },
+    "86": {
+      "deneme": 1,
+      "mesaj_id": 205,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-17T13:00:00+03:00",
+      "zaman": "2026-11-17T14:38:10.603Z"
+    },
+    "87": {
+      "deneme": 1,
+      "mesaj_id": 206,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-17T17:30:00+03:00",
+      "zaman": "2026-11-17T14:38:12.010Z"
+    },
+    "88": {
+      "deneme": 1,
+      "mesaj_id": 208,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-18T08:30:00+03:00",
+      "zaman": "2026-11-18T14:14:19.447Z"
+    },
+    "89": {
+      "deneme": 1,
+      "mesaj_id": 209,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-18T13:00:00+03:00",
+      "zaman": "2026-11-18T14:14:20.513Z"
+    },
+    "90": {
+      "deneme": 1,
+      "mesaj_id": 211,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-18T17:30:00+03:00",
+      "zaman": "2026-11-18T22:05:36.420Z"
+    },
+    "91": {
+      "deneme": 1,
+      "mesaj_id": 212,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-19T08:30:00+03:00",
+      "zaman": "2026-11-19T14:30:18.119Z"
+    },
+    "92": {
+      "deneme": 1,
+      "mesaj_id": 213,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-19T13:00:00+03:00",
+      "zaman": "2026-11-19T14:30:19.455Z"
+    },
+    "93": {
+      "deneme": 1,
+      "mesaj_id": 214,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-19T17:30:00+03:00",
+      "zaman": "2026-11-19T14:30:25.611Z"
+    },
+    "94": {
+      "deneme": 1,
+      "mesaj_id": 217,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-20T13:00:00+03:00",
+      "zaman": "2026-11-20T14:07:57.159Z"
+    },
+    "95": {
+      "deneme": 1,
+      "mesaj_id": 219,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-20T17:30:00+03:00",
+      "zaman": "2026-11-20T21:52:18.338Z"
+    },
+    "96": {
+      "deneme": 1,
+      "mesaj_id": 220,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-21T08:30:00+03:00",
+      "zaman": "2026-11-21T13:33:22.168Z"
+    },
+    "97": {
+      "deneme": 1,
+      "mesaj_id": 221,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-21T13:00:00+03:00",
+      "zaman": "2026-11-21T13:33:23.166Z"
+    },
+    "98": {
+      "deneme": 1,
+      "mesaj_id": 224,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-22T08:30:00+03:00",
+      "zaman": "2026-11-22T13:26:19.869Z"
+    },
+    "99": {
+      "deneme": 1,
+      "mesaj_id": 225,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-22T13:00:00+03:00",
+      "zaman": "2026-11-22T13:26:20.686Z"
+    },
+    "100": {
+      "deneme": 1,
+      "mesaj_id": 227,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-22T17:30:00+03:00",
+      "zaman": "2026-11-22T20:45:24.470Z"
+    },
+    "101": {
+      "deneme": 1,
+      "mesaj_id": 107,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-27T08:30:00+03:00",
+      "zaman": "2026-10-27T10:40:48.593Z"
+    },
+    "102": {
+      "deneme": 1,
+      "mesaj_id": 108,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-27T13:00:00+03:00",
+      "zaman": "2026-10-27T10:40:50.855Z"
+    },
+    "103": {
+      "deneme": 1,
+      "mesaj_id": 110,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-27T17:30:00+03:00",
+      "zaman": "2026-10-27T16:43:35.745Z"
+    },
+    "104": {
+      "deneme": 1,
+      "mesaj_id": 111,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-28T08:30:00+03:00",
+      "zaman": "2026-10-28T11:25:31.662Z"
+    },
+    "105": {
+      "deneme": 1,
+      "mesaj_id": 112,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-28T13:00:00+03:00",
+      "zaman": "2026-10-28T11:25:32.782Z"
+    },
+    "106": {
+      "deneme": 1,
+      "mesaj_id": 114,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-28T17:30:00+03:00",
+      "zaman": "2026-10-28T18:23:16.909Z"
+    },
+    "107": {
+      "deneme": 1,
+      "mesaj_id": 115,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-29T08:30:00+03:00",
+      "zaman": "2026-10-29T11:35:56.234Z"
+    },
+    "108": {
+      "deneme": 1,
+      "mesaj_id": 116,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-29T13:00:00+03:00",
+      "zaman": "2026-10-29T11:35:57.598Z"
+    },
+    "109": {
+      "deneme": 1,
+      "mesaj_id": 118,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-29T17:30:00+03:00",
+      "zaman": "2026-10-29T18:32:32.894Z"
+    },
+    "110": {
+      "deneme": 1,
+      "mesaj_id": 119,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-30T08:30:00+03:00",
+      "zaman": "2026-10-30T11:27:44.248Z"
+    },
+    "111": {
+      "deneme": 1,
+      "mesaj_id": 120,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-30T13:00:00+03:00",
+      "zaman": "2026-10-30T11:27:45.264Z"
+    },
+    "112": {
+      "deneme": 1,
+      "mesaj_id": 122,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-30T17:30:00+03:00",
+      "zaman": "2026-10-30T18:04:32.852Z"
+    },
+    "113": {
+      "deneme": 1,
+      "mesaj_id": 123,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-31T08:30:00+03:00",
+      "zaman": "2026-10-31T10:58:44.459Z"
+    },
+    "114": {
+      "deneme": 1,
+      "mesaj_id": 124,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-31T13:00:00+03:00",
+      "zaman": "2026-10-31T10:58:45.437Z"
+    },
+    "115": {
+      "deneme": 1,
+      "mesaj_id": 126,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-31T17:30:00+03:00",
+      "zaman": "2026-10-31T16:09:55.485Z"
+    },
+    "116": {
+      "deneme": 1,
+      "mesaj_id": 139,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-01T08:30:00+03:00",
+      "zaman": "2026-11-01T11:53:43.610Z"
+    },
+    "117": {
+      "deneme": 1,
+      "mesaj_id": 140,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-01T13:00:00+03:00",
+      "zaman": "2026-11-01T11:53:44.677Z"
+    },
+    "118": {
+      "deneme": 1,
+      "mesaj_id": 142,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-01T17:30:00+03:00",
+      "zaman": "2026-11-01T17:58:15.374Z"
+    },
+    "119": {
+      "deneme": 1,
+      "mesaj_id": 143,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-02T08:30:00+03:00",
+      "zaman": "2026-11-02T13:38:08.673Z"
+    },
+    "120": {
+      "deneme": 1,
+      "mesaj_id": 144,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-02T13:00:00+03:00",
+      "zaman": "2026-11-02T13:38:09.700Z"
+    },
+    "121": {
+      "deneme": 1,
+      "mesaj_id": 146,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-02T17:30:00+03:00",
+      "zaman": "2026-11-02T22:48:31.103Z"
+    },
+    "122": {
+      "deneme": 1,
+      "mesaj_id": 147,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-03T08:30:00+03:00",
+      "zaman": "2026-11-03T12:52:02.361Z"
+    },
+    "123": {
+      "deneme": 1,
+      "mesaj_id": 148,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-03T13:00:00+03:00",
+      "zaman": "2026-11-03T12:52:03.250Z"
+    },
+    "124": {
+      "deneme": 1,
+      "mesaj_id": 150,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-03T17:30:00+03:00",
+      "zaman": "2026-11-03T20:09:50.330Z"
+    },
+    "125": {
+      "deneme": 1,
+      "mesaj_id": 151,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-04T08:30:00+03:00",
+      "zaman": "2026-11-04T13:04:35.446Z"
+    },
+    "126": {
+      "deneme": 1,
+      "mesaj_id": 152,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-04T13:00:00+03:00",
+      "zaman": "2026-11-04T13:04:36.671Z"
+    },
+    "127": {
+      "deneme": 1,
+      "mesaj_id": 154,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-04T17:30:00+03:00",
+      "zaman": "2026-11-04T20:27:34.470Z"
+    },
+    "128": {
+      "deneme": 1,
+      "mesaj_id": 155,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-05T08:30:00+03:00",
+      "zaman": "2026-11-05T13:18:30.948Z"
+    },
+    "129": {
+      "deneme": 1,
+      "mesaj_id": 156,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-05T13:00:00+03:00",
+      "zaman": "2026-11-05T13:18:31.944Z"
+    },
+    "130": {
+      "deneme": 1,
+      "mesaj_id": 158,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-05T17:30:00+03:00",
+      "zaman": "2026-11-05T20:43:47.414Z"
+    },
+    "131": {
+      "deneme": 1,
+      "mesaj_id": 159,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-06T08:30:00+03:00",
+      "zaman": "2026-11-06T13:01:34.449Z"
+    },
+    "132": {
+      "deneme": 1,
+      "mesaj_id": 160,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-06T13:00:00+03:00",
+      "zaman": "2026-11-06T13:01:35.732Z"
+    },
+    "133": {
+      "deneme": 1,
+      "mesaj_id": 162,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-06T17:30:00+03:00",
+      "zaman": "2026-11-06T19:59:00.978Z"
+    },
+    "134": {
+      "deneme": 1,
+      "mesaj_id": 163,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-07T08:30:00+03:00",
+      "zaman": "2026-11-07T11:48:02.806Z"
+    },
+    "135": {
+      "deneme": 1,
+      "mesaj_id": 164,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-07T13:00:00+03:00",
+      "zaman": "2026-11-07T11:48:03.665Z"
+    },
+    "136": {
+      "deneme": 1,
+      "mesaj_id": 166,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-07T17:30:00+03:00",
+      "zaman": "2026-11-07T17:46:32.597Z"
+    },
+    "137": {
+      "deneme": 1,
+      "mesaj_id": 167,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-08T08:30:00+03:00",
+      "zaman": "2026-11-08T11:59:26.367Z"
+    },
+    "138": {
+      "deneme": 1,
+      "mesaj_id": 168,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-08T13:00:00+03:00",
+      "zaman": "2026-11-08T11:59:27.743Z"
+    },
+    "139": {
+      "deneme": 1,
+      "mesaj_id": 170,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-08T17:30:00+03:00",
+      "zaman": "2026-11-08T17:58:33.012Z"
+    },
+    "140": {
+      "deneme": 1,
+      "mesaj_id": 173,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-09T08:30:00+03:00",
+      "zaman": "2026-11-09T14:00:37.207Z"
+    },
+    "141": {
+      "deneme": 1,
+      "mesaj_id": 228,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-23T08:30:00+03:00",
+      "zaman": "2026-11-23T16:08:11.626Z"
+    },
+    "142": {
+      "deneme": 1,
+      "mesaj_id": 229,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-23T13:00:00+03:00",
+      "zaman": "2026-11-23T16:08:12.446Z"
+    },
+    "143": {
+      "deneme": 1,
+      "mesaj_id": 230,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-23T17:30:00+03:00",
+      "zaman": "2026-11-23T16:08:13.298Z"
+    },
+    "144": {
+      "deneme": 1,
+      "mesaj_id": 232,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-24T08:30:00+03:00",
+      "zaman": "2026-11-24T15:58:36.446Z"
+    },
+    "145": {
+      "deneme": 1,
+      "mesaj_id": 233,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-24T13:00:00+03:00",
+      "zaman": "2026-11-24T15:58:37.655Z"
+    },
+    "146": {
+      "deneme": 1,
+      "mesaj_id": 234,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-24T17:30:00+03:00",
+      "zaman": "2026-11-24T15:58:38.710Z"
+    },
+    "147": {
+      "deneme": 1,
+      "mesaj_id": 236,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-25T10:00:00+03:00",
+      "zaman": "2026-11-25T15:45:53.113Z"
+    },
+    "148": {
+      "deneme": 1,
+      "mesaj_id": 238,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-25T18:00:00+03:00",
+      "zaman": "2026-11-25T15:46:04.243Z"
+    },
+    "149": {
+      "deneme": 1,
+      "mesaj_id": 241,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-26T13:30:00+03:00",
+      "zaman": "2026-11-26T15:26:49.512Z"
+    },
+    "150": {
+      "deneme": 1,
+      "mesaj_id": 242,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-26T18:00:00+03:00",
+      "zaman": "2026-11-26T15:26:50.359Z"
+    },
+    "151": {
+      "deneme": 1,
+      "mesaj_id": 246,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-27T18:00:00+03:00",
+      "zaman": "2026-11-27T15:15:36.489Z"
+    },
+    "152": {
+      "deneme": 1,
+      "mesaj_id": 251,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-28T18:00:00+03:00",
+      "zaman": "2026-11-28T21:48:29.092Z"
+    },
+    "153": {
+      "deneme": 1,
+      "mesaj_id": 255,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-29T18:00:00+03:00",
+      "zaman": "2026-11-29T22:11:19.790Z"
+    },
+    "154": {
+      "deneme": 1,
+      "mesaj_id": 258,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-30T18:00:00+03:00",
+      "zaman": "2026-11-30T17:06:00.683Z"
+    },
+    "159": {
+      "deneme": 1,
+      "mesaj_id": 266,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-04T18:00:00+03:00",
+      "zaman": "2026-12-04T16:04:04.268Z"
+    },
+    "160": {
+      "deneme": 1,
+      "mesaj_id": 270,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-05T18:00:00+03:00",
+      "zaman": "2026-12-05T22:22:29.493Z"
+    },
+    "161": {
+      "deneme": 1,
+      "mesaj_id": 271,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-06T10:00:00+03:00",
+      "zaman": "2026-12-06T14:30:25.609Z"
+    },
+    "162": {
+      "deneme": 1,
+      "mesaj_id": 274,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-06T18:00:00+03:00",
+      "zaman": "2026-12-06T22:23:59.111Z"
+    },
+    "163": {
+      "deneme": 1,
+      "mesaj_id": 277,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-07T18:00:00+03:00",
+      "zaman": "2026-12-07T17:13:28.894Z"
+    },
+    "164": {
+      "deneme": 1,
+      "mesaj_id": 281,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-08T18:00:00+03:00",
+      "zaman": "2026-12-08T18:45:54.342Z"
+    },
+    "165": {
+      "deneme": 1,
+      "mesaj_id": 284,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-09T18:00:00+03:00",
+      "zaman": "2026-12-09T19:05:49.109Z"
+    },
+    "166": {
+      "deneme": 1,
+      "mesaj_id": 286,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-10T18:00:00+03:00",
+      "zaman": "2026-12-10T20:59:43.186Z"
+    },
+    "167": {
+      "deneme": 1,
+      "mesaj_id": 288,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-11T18:00:00+03:00",
+      "zaman": "2026-12-11T22:06:18.994Z"
+    },
+    "168": {
+      "deneme": 1,
+      "mesaj_id": 290,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-12T18:00:00+03:00",
+      "zaman": "2026-12-12T20:52:33.208Z"
+    },
+    "169": {
+      "deneme": 1,
+      "mesaj_id": 293,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-13T18:00:00+03:00",
+      "zaman": "2026-12-13T20:02:14.373Z"
+    },
+    "170": {
+      "deneme": 1,
+      "mesaj_id": 295,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-14T18:00:00+03:00",
+      "zaman": "2026-12-14T22:54:17.553Z"
+    },
+    "171": {
+      "deneme": 1,
+      "mesaj_id": 296,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-15T18:00:00+03:00",
+      "zaman": "2026-12-16T01:21:06.316Z"
+    },
+    "172": {
+      "deneme": 1,
+      "mesaj_id": 299,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-16T18:00:00+03:00",
+      "zaman": "2026-12-16T16:05:24.340Z"
+    },
+    "173": {
+      "deneme": 1,
+      "mesaj_id": 304,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-17T18:00:00+03:00",
+      "zaman": "2026-12-17T17:57:31.903Z"
+    },
+    "174": {
+      "deneme": 1,
+      "mesaj_id": 308,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-18T18:00:00+03:00",
+      "zaman": "2026-12-18T17:45:52.862Z"
+    },
+    "201": {
+      "deneme": 1,
+      "mesaj_id": 97,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-24T13:00:00+03:00",
+      "zaman": "2026-10-24T14:02:30.121Z"
+    },
+    "202": {
+      "deneme": 1,
+      "mesaj_id": 102,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-25T17:30:00+03:00",
+      "zaman": "2026-10-25T18:27:09.955Z"
+    },
+    "203": {
+      "deneme": 1,
+      "mesaj_id": 104,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-10-26T13:00:00+03:00",
+      "zaman": "2026-10-26T11:14:32.784Z"
+    },
+    "401": {
+      "deneme": 1,
+      "mesaj_id": 223,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-21T17:30:00+03:00",
+      "zaman": "2026-11-21T20:35:20.425Z"
+    },
+    "402": {
+      "deneme": 1,
+      "mesaj_id": 272,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-06T13:30:00+03:00",
+      "zaman": "2026-12-06T14:30:26.562Z"
+    },
+    "409": {
+      "deneme": 1,
+      "mesaj_id": 216,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-20T08:30:00+03:00",
+      "zaman": "2026-11-20T14:07:55.836Z"
+    },
+    "501": {
+      "deneme": 1,
+      "mesaj_id": 240,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-26T10:00:00+03:00",
+      "zaman": "2026-11-26T15:26:48.624Z"
+    },
+    "502": {
+      "deneme": 1,
+      "mesaj_id": 244,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-27T10:00:00+03:00",
+      "zaman": "2026-11-27T15:15:34.561Z"
+    },
+    "503": {
+      "deneme": 1,
+      "mesaj_id": 248,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-28T10:00:00+03:00",
+      "zaman": "2026-11-28T14:19:16.351Z"
+    },
+    "504": {
+      "deneme": 1,
+      "mesaj_id": 252,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-29T10:00:00+03:00",
+      "zaman": "2026-11-29T14:22:45.105Z"
+    },
+    "505": {
+      "deneme": 1,
+      "mesaj_id": 256,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-30T10:00:00+03:00",
+      "zaman": "2026-11-30T17:05:52.496Z"
+    },
+    "506": {
+      "deneme": 1,
+      "mesaj_id": 260,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-01T10:00:00+03:00",
+      "zaman": "2026-12-01T07:46:51.457Z"
+    },
+    "508": {
+      "deneme": 1,
+      "mesaj_id": 262,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-03T10:00:00+03:00",
+      "zaman": "2026-12-03T07:48:17.119Z"
+    },
+    "509": {
+      "deneme": 1,
+      "mesaj_id": 264,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-04T10:00:00+03:00",
+      "zaman": "2026-12-04T16:03:59.951Z"
+    },
+    "510": {
+      "deneme": 1,
+      "mesaj_id": 267,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-05T10:00:00+03:00",
+      "zaman": "2026-12-05T14:29:40.603Z"
+    },
+    "511": {
+      "deneme": 1,
+      "mesaj_id": 275,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-07T10:00:00+03:00",
+      "zaman": "2026-12-07T17:13:26.690Z"
+    },
+    "512": {
+      "deneme": 1,
+      "mesaj_id": 279,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-08T10:00:00+03:00",
+      "zaman": "2026-12-08T18:45:51.719Z"
+    },
+    "520": {
+      "deneme": 1,
+      "mesaj_id": 297,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-16T10:00:00+03:00",
+      "zaman": "2026-12-16T16:05:22.067Z"
+    },
+    "521": {
+      "deneme": 1,
+      "mesaj_id": 301,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-17T10:00:00+03:00",
+      "zaman": "2026-12-17T11:46:06.931Z"
+    },
+    "522": {
+      "deneme": 1,
+      "mesaj_id": 305,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-18T10:00:00+03:00",
+      "zaman": "2026-12-18T11:27:09.154Z"
+    },
+    "701": {
+      "deneme": 1,
+      "mesaj_id": 237,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-25T13:30:00+03:00",
+      "zaman": "2026-11-25T15:46:00.201Z"
+    },
+    "702": {
+      "deneme": 1,
+      "mesaj_id": 245,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-27T13:30:00+03:00",
+      "zaman": "2026-11-27T15:15:35.714Z"
+    },
+    "703": {
+      "deneme": 1,
+      "mesaj_id": 249,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-28T13:30:00+03:00",
+      "zaman": "2026-11-28T14:19:17.702Z"
+    },
+    "704": {
+      "deneme": 1,
+      "mesaj_id": 253,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-29T13:30:00+03:00",
+      "zaman": "2026-11-29T14:22:46.249Z"
+    },
+    "705": {
+      "deneme": 1,
+      "mesaj_id": 257,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-11-30T13:30:00+03:00",
+      "zaman": "2026-11-30T17:05:58.667Z"
+    },
+    "708": {
+      "deneme": 1,
+      "mesaj_id": 265,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-04T13:30:00+03:00",
+      "zaman": "2026-12-04T16:04:02.720Z"
+    },
+    "709": {
+      "deneme": 1,
+      "mesaj_id": 268,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-05T13:30:00+03:00",
+      "zaman": "2026-12-05T14:29:42.115Z"
+    },
+    "710": {
+      "deneme": 1,
+      "mesaj_id": 276,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-07T13:30:00+03:00",
+      "zaman": "2026-12-07T17:13:27.898Z"
+    },
+    "711": {
+      "deneme": 1,
+      "mesaj_id": 280,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-08T13:30:00+03:00",
+      "zaman": "2026-12-08T18:45:53.060Z"
+    },
+    "712": {
+      "deneme": 1,
+      "mesaj_id": 283,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-09T13:30:00+03:00",
+      "zaman": "2026-12-09T19:05:47.979Z"
+    },
+    "713": {
+      "deneme": 1,
+      "mesaj_id": 285,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-10T13:30:00+03:00",
+      "zaman": "2026-12-10T20:59:42.167Z"
+    },
+    "714": {
+      "deneme": 1,
+      "mesaj_id": 287,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-11T13:30:00+03:00",
+      "zaman": "2026-12-11T22:06:18.146Z"
+    },
+    "715": {
+      "deneme": 1,
+      "mesaj_id": 289,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-12T13:30:00+03:00",
+      "zaman": "2026-12-12T20:52:32.280Z"
+    },
+    "716": {
+      "deneme": 1,
+      "mesaj_id": 292,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-13T13:30:00+03:00",
+      "zaman": "2026-12-13T20:02:12.848Z"
+    },
+    "719": {
+      "deneme": 1,
+      "mesaj_id": 298,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-16T13:30:00+03:00",
+      "zaman": "2026-12-16T16:05:23.425Z"
+    },
+    "720": {
+      "deneme": 1,
+      "mesaj_id": 302,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-17T13:30:00+03:00",
+      "zaman": "2026-12-17T11:46:08.108Z"
+    },
+    "721": {
+      "deneme": 1,
+      "mesaj_id": 306,
+      "tur": "video",
+      "tamam": true,
+      "slot": "2026-12-18T13:30:00+03:00",
+      "zaman": "2026-12-18T11:27:10.625Z"
     }
   }
 }

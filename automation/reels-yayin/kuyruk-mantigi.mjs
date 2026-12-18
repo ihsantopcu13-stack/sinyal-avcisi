@@ -2,7 +2,7 @@
 //
 // ZAMANLAMA: GitHub zamanlanmış işleri bu repoda saatlerce geç başlatıyor. Bu yüzden yayın saatini
 // GitHub değil Buffer tutar: iş akışı günde bir kez (21:00) çalışır ve önündeki yayın saatlerini
-// (bugünün kalanı + yarın; 08:30, 13:00, 17:30 İstanbul) sıradaki konularla doldurup Buffer'a TAM O
+// (bugünün kalanı + yarın; 25 Kasım 2026'dan itibaren 10:00, 13:30 ve 18:00 İstanbul) sıradaki konularla doldurup Buffer'a TAM O
 // SAAT için zamanlanmış gönderir.
 //   - Her konu bir kez bir saate atanır (durum.konular[k].slot) ve asla iki kez gönderilmez.
 //   - Çalışma kaçarsa sonraki çalışma sıradan devam eder: geçmiş boş saatler doldurulmaz (rastgele
@@ -17,9 +17,25 @@
 
 export const MAX_DENEME = 3;
 export const BUFFER_PLATFORMLARI = ["instagram", "facebook"];
-export const YT_CALISMA_BASINA = 2;
-export const SLOTLAR = ["08:30", "13:00", "17:30"]; // İstanbul saati (UTC+3, yaz saati uygulaması yok)
-export const ON_SURE_DK = 15; // Buffer'a verilen saat en az bu kadar ileride olmalı
+export const YT_CALISMA_BASINA = 3;
+// İstanbul saati (UTC+3, yaz saati uygulaması yok).
+// 25 Kasım 2026'dan itibaren günde 3 paylaşım (Metricool: kitle hafta içi 10:00 ve 18:00'de en aktif;
+// 13:30 öğle arası, 24 Kas İhsan isteği).
+// Önceki günler eski 3 saatte kalır: daha önce Buffer'a verilmiş gönderilerin günü çift dolmaz.
+export const ESKI_SLOTLAR = ["08:30", "13:00", "17:30"];
+export const SLOTLAR = ["10:00", "13:30", "18:00"];
+export const SLOT_DEGISIM_GUNU = "2026-11-25";
+export const gununSlotlari = (gun) => (gun < SLOT_DEGISIM_GUNU ? ESKI_SLOTLAR : SLOTLAR);
+export const ON_SURE_DK = 15;
+// "3 saniyede çöz" günlük videosu bu saate gider (cozum-ekle.mjs her çalışmada bir tane hazır tutar)
+export const COZUM_SAATI = "10:00";
+export const cozumMu = (o) => o?.tur === "cozum";
+// 13:30 "sinyal kelime" günlük videosu bu saate gider (sinyal-ekle.mjs her çalışmada bir tane hazır tutar; 24 Kas 2026)
+export const SINYAL_SAATI = "13:30";
+export const sinyalMu = (o) => o?.tur === "sinyal";
+// Saatin beklediği tür: 10:00 → cozum, 13:30 → sinyal, diğerleri → hazır kuyruk (tur yok)
+const ozelTur = (o) => (cozumMu(o) || sinyalMu(o) ? o.tur : null);
+const slotTuru = (slot) => (slot.includes(`T${COZUM_SAATI}:`) ? "cozum" : slot.includes(`T${SINYAL_SAATI}:`) ? "sinyal" : null);
 
 const IST_MS = 3 * 60 * 60 * 1000;
 const istanbulGunu = (t) => new Date(t + IST_MS).toISOString().slice(0, 10);
@@ -44,7 +60,7 @@ export function gelecekSlotlar(simdi, onSureDk = ON_SURE_DK) {
   const t = simdi.getTime();
   const gunler = [istanbulGunu(t), istanbulGunu(t + 24 * 60 * 60 * 1000)];
   const sinir = t + onSureDk * 60 * 1000;
-  return gunler.flatMap((g) => SLOTLAR.map((s) => `${g}T${s}:00+03:00`)).filter((z) => Date.parse(z) >= sinir);
+  return gunler.flatMap((g) => gununSlotlari(g).map((s) => `${g}T${s}:00+03:00`)).filter((z) => Date.parse(z) >= sinir);
 }
 
 // Bu çalışmada Buffer'a gönderilecekler: [{ konu, slot, dueAt, platformlar, yeni }]
@@ -65,13 +81,19 @@ export function planla(kuyruk, durum, simdi, onSureDk = ON_SURE_DK) {
     }
   }
 
-  // 2) Boş gelecek saatlere, saati hiç atanmamış sıradaki konular
+  // 2) Boş gelecek saatlere, saati hiç atanmamış sıradaki konular.
+  //    10:00 saatine önce "3 saniyede çöz" (tur: "cozum"), 13:30'a önce "sinyal kelime" (tur: "sinyal")
+  //    videosu, diğer saatlere önce hazır kuyruk.
+  //    Aranan tür yoksa diğeri kullanılır: saat boş kalmaz.
   const atanmamis = kuyruk.ogeler.filter((o) => !durum.konular[o.konu]?.slot);
-  let i = 0;
+  const kullanildi = new Set();
+  const ilkBos = (kosul) => atanmamis.find((o) => !kullanildi.has(o.konu) && kosul(o));
   for (const slot of gelecekSlotlar(simdi, onSureDk)) {
     if (doluSlotlar.has(slot)) continue;
-    const o = atanmamis[i++];
+    const hedef = slotTuru(slot);
+    const o = ilkBos((x) => ozelTur(x) === hedef) || ilkBos(() => true);
     if (!o) break;
+    kullanildi.add(o.konu);
     plan.push({ konu: o.konu, slot, dueAt: new Date(Date.parse(slot)).toISOString(), platformlar: [...BUFFER_PLATFORMLARI], yeni: true });
   }
   return plan;
@@ -116,6 +138,7 @@ const SITE_URL = "https://sinyal-avcisi.com";
 // Instagram metni ve bufferGonder etkilenmez: yalnız facebookYayinla çağırır.
 export function facebookAciklamasi(aciklama) {
   return String(aciklama ?? "")
+    .replace(/,\s*link biyografide\.?/gi, `: ${SITE_URL}`)
     .replace(/\.\s*Link biyografide\.?/g, `: ${SITE_URL}`)
     .replace(/Link biyografide\.?/g, SITE_URL);
 }
@@ -123,4 +146,55 @@ export function facebookAciklamasi(aciklama) {
 // YouTube'da "biyografi" yok; açıklamada site adresi zaten ayrı satırda var → cümle çıkarılır.
 export function youtubeAciklamasi(aciklama) {
   return String(aciklama ?? "").replace(/[ \t]*Link biyografide\.?/g, "");
+}
+
+// KAPAK: Buffer Instagram'a kapak görseli iletemiyor; Instagram ilk kareyi kapak yapar. tasarim/kapak.py
+// başına kapak karesi eklenmiş "konuXX-kapak.mp4"yi Release'e koyar. Varsa o paylaşılır, yoksa asıl video.
+export function kapakliVideoAdi(video) {
+  return String(video).replace(/\.mp4$/, "-kapak.mp4");
+}
+// TÜRKÇE ALT SATIR: tasarim/turkce.py cümlenin Türkçe anlamı eklenmiş "konuXX-tr.mp4"yi Release'e koyar
+// (konu101-nane.mp4 → konu101-tr.mp4). Varsa asıl video yerine o kullanılır; kapak da onun üstüne yapılır.
+export function turkceVideoAdi(video) {
+  return String(video).replace(/-nane\.mp4$/, ".mp4").replace(/\.mp4$/, "-tr.mp4");
+}
+export function asilVideo(video, assetler) {
+  const tr = turkceVideoAdi(video);
+  return assetler[tr] ? tr : video;
+}
+// Sıra: Türkçe+kapak > kapak > Türkçe > asıl video (profil ızgarasında kapak öncelikli)
+export function paylasilacakVideo(video, assetler) {
+  for (const ad of [kapakliVideoAdi(turkceVideoAdi(video)), kapakliVideoAdi(video), turkceVideoAdi(video)]) {
+    if (assetler[ad]) return ad;
+  }
+  return video;
+}
+
+// MERAK SATIRI: genel "Yarın yeni bir tuzak" kapanışı, kuyrukta sıradaki konunun adıyla değiştirilir
+// ("Sıradaki video: Passive Voice."). Tanıtım videoları (konu ≥ 200) sıradaki sayılmaz.
+// Satırı olmayan açıklama (konu 1-40, tanıtım) olduğu gibi kalır.
+export const GENEL_TAKIP_SATIRI = "🔔 Yarın yeni bir tuzak. Kaçırmamak için takip et.";
+const GENEL_TAKIP_SATIRI_SADE_RE = /^Yarın yeni bir tuzak\. Kaçırmamak için takip et\.$/m;
+
+export function sonrakiKonu(kuyruk, konu) {
+  const i = kuyruk.ogeler.findIndex((o) => o.konu === konu);
+  if (i < 0) return null;
+  return kuyruk.ogeler.slice(i + 1).find((o) => o.konu < 200 && o.baslik) || null;
+}
+
+// SİTEYE ÇAĞRI (8 Kas 2026): Instagram'dan siteye geçiş çok düşüktü (haftada 1 kişi).
+// "Link biyografide." cümlesine siteye gitmek için somut bir sebep eklenir. kuyruk.json değişmez.
+export const SITE_CAGRISI = "Bu sorunun benzerlerini sitede çöz, link biyografide.";
+export function siteCagrisi(aciklama) {
+  return String(aciklama ?? "").replace(/Link biyografide\./g, SITE_CAGRISI);
+}
+
+export function merakliAciklama(aciklama, sonraki) {
+  const metin = String(aciklama ?? "");
+  if (!sonraki?.baslik) return metin;
+  if (metin.includes(GENEL_TAKIP_SATIRI)) {
+    return metin.replace(GENEL_TAKIP_SATIRI, `🔔 Sıradaki video: ${sonraki.baslik}. Kaçırmamak için takip et.`);
+  }
+  // Emojisiz şablon (konu 79+): satır emojisiz yazılmıştır, sıradaki konu satırı da emojisiz kalır
+  return metin.replace(GENEL_TAKIP_SATIRI_SADE_RE, () => `Sıradaki video: ${sonraki.baslik}. Kaçırmamak için takip et.`);
 }

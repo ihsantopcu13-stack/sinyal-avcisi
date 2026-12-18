@@ -106,8 +106,15 @@ export function tekKonuSec(konuGirdi, kuyruk, reelsDurum, tg, simdi) {
 // Telegram kanalında yorum yok → "yoruma yaz" çağrısı düşünme çağrısına çevrilir.
 // Düz metin gönderilir (parse_mode yok) — kaçış hatası riski olmasın.
 export function reelsAciklamasi(aciklama) {
-  let metin = String(aciklama ?? "")
-    .replace(/Link biyografide\.?/g, `👉 ${SITE}`)
+  // Kanalın kendisine "Telegram: t.me/..." tanıtımı gereksiz: Instagram şablonundaki satır çıkarılır.
+  const ham = String(aciklama ?? "").replace(/^Telegram: t\.me\/sinyalavcisiyds[ \t]*\r?\n/gm, "");
+  // Emojisiz şablon (konu 75+): Telegram metni de emojisiz kalır. İlk satır konudan konuya değişir,
+  // bu yüzden şablonun emojisiz takip satırı da tanınır; "yoruma yaz" çağrısı cümle içinde küçük harfle de gelebilir.
+  const sade = /[Cc]evabını yoruma yaz\./.test(ham) || /^Yarın yeni bir tuzak\. Kaçırmamak için takip et\.$/m.test(ham);
+  let metin = (sade
+    ? ham.replace(/\.\s*Link biyografide\.?/g, `: ${SITE}`).replace(/Link biyografide\.?/g, SITE)
+        .replace(/([Cc])evabını yoruma yaz\./g, "$1evabını düşün, sonra izle.")
+    : ham.replace(/Link biyografide\.?/g, `👉 ${SITE}`))
     .replace(/👇 Cevabını yoruma yaz!/g, "🤔 Cevabını düşün, sonra izle.")
     .trim();
   if (metin.length > CAPTION_SINIR) metin = metin.slice(0, CAPTION_SINIR - 1).trimEnd() + "…";

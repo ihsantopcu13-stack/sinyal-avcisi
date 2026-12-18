@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HAFIZA: Ezber Tabloları — Sinyal Avcısı</title>
+  <meta name="description" content="YDS ve YÖKDİL için ezber tabloları: ipucu kelimeye göre zaman seçimi, Modal + Perfect (must, might, could, should, needn't have) ve Modal + Passive. Örnek, okunuş ve tuzak. Ücretsiz.">
+  <meta property="og:title" content="HAFIZA: Ezber Tabloları — Sinyal Avcısı">
+  <meta property="og:description" content="İpucu → Zaman tablosu, Modal + Perfect ve Modal + Passive. Örnek, okunuş ve tuzak tek sayfada.">
+  <meta property="og:image" content="https://sinyal-avcisi.com/assets/og-image.png">
+  <link rel="canonical" href="https://sinyal-avcisi.com/hafiza">
+  <link rel="icon" href="/assets/icon-192.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PM25HTL46K"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PM25HTL46K');
+  </script>
+  <script>
+    // Tema: sinyal sayfalarıyla ortak seçim. Seçilmediyse açık (Adaçayı).
+    (function(){var t=null;try{t=localStorage.getItem('sa_ss_tema');}catch(e){}
+    document.documentElement.setAttribute('data-tema',t==='koyu'?'koyu':'acik');})();
+  </script>
+  <link rel="stylesheet" href="/assets/sinyal-tema.css?v=20261109">
+  <style>
+    /* Ortak renkler ve tema: assets/sinyal-tema.css. Burada yalnız HAFIZA arayüzü. */
+    html{scroll-behavior:smooth}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    .hz-icindekiler{display:flex;flex-wrap:wrap;gap:8px}
+    .hz-icindekiler a{min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;border:1.5px solid var(--cizgi-guclu);background:var(--kart);color:var(--metin);font-size:16.5px;font-weight:700;text-decoration:none}
+    .hz-icindekiler a:hover{border-color:var(--vurgu);color:var(--vurgu)}
+    #hz-icerik{display:block}
+    .hz-panel{display:flex;flex-direction:column;gap:44px}
+    .hz-panel[hidden]{display:none!important}
+    .hz-sekmeler{position:sticky;top:65px;z-index:15;background:var(--bg);padding:8px 0;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;border-bottom:1px solid var(--cizgi);scrollbar-width:thin}
+    .hz-sekme{flex:none}
+    .hz-sekme{min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid var(--cizgi-guclu);background:var(--kart);font-size:17px;font-weight:700;cursor:pointer;color:var(--metin)}
+    .hz-sekme[aria-selected="true"]{background:var(--vurgu);border-color:var(--vurgu);color:var(--vurgu-ust)}
+    .hz-madde-ust{display:flex;align-items:flex-start;gap:12px}
+    .hz-no{flex:none;width:36px;height:36px;border-radius:50%;background:var(--vurgu);color:var(--vurgu-ust);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+    .hz-madde-baslik{font-size:22px;font-weight:800;padding-top:3px}
+    .hz-rozet{align-self:flex-start;font-size:14.5px;font-weight:700;color:var(--vurgu);background:var(--vurgu-zemin);border-radius:999px;padding:3px 12px}
+    .hz-formul-kucuk{font:600 19px var(--f-mono);color:var(--vurgu-2);background:var(--vurgu-zemin);border-radius:10px;padding:8px 12px}
+    :root[data-tema="koyu"] .hz-formul-kucuk{color:var(--vurgu)}
+    .hz-karsilastir{display:flex;flex-direction:column;gap:6px}
+    .hz-yanlis,.hz-dogru{font-size:18.5px;font-weight:600;border-radius:10px;padding:8px 12px}
+    .hz-yanlis{background:var(--yanlis-zemin);border-left:5px solid var(--yanlis)}
+    .hz-yanlis span[lang]{text-decoration:line-through;text-decoration-thickness:2px}
+    .hz-yanlis .hz-etiket{color:var(--yanlis)}
+    .hz-yanlis-not{font-size:16px;font-weight:500;color:var(--ikincil)}
+    .hz-dogru{background:var(--dogru-zemin);border-left:5px solid var(--dogru)}
+    .hz-dogru .hz-etiket{color:var(--dogru)}
+    .hz-ornek-not{font-size:17px;font-weight:700;color:var(--vurgu)}
+    .hz-sirali{list-style:decimal}
+    .hz-ac summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-size:17.5px;font-weight:700;color:var(--vurgu);border:2px solid var(--cizgi-guclu);border-radius:12px;padding:8px 14px;list-style:none}
+    .hz-ac summary::-webkit-details-marker{display:none}
+    .hz-ac summary::before{content:"+";font:700 22px var(--f-mono);margin-right:10px}
+    .hz-ac[open] summary::before{content:"–"}
+    .hz-ac[open] summary{margin-bottom:12px}
+    .hz-satir{font-size:18px}
+    .hz-eslesme{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--cizgi);border-radius:12px;overflow:hidden}
+    .hz-eslesme dt,.hz-eslesme dd{margin:0;padding:8px 12px;border-top:1px solid var(--cizgi);font-size:17.5px}
+    .hz-eslesme dt:first-of-type,.hz-eslesme dt:first-of-type + dd{border-top:0}
+    .hz-eslesme dt{font-weight:800;color:var(--vurgu);background:var(--kart-2)}
+    .hz-gloss-cumle{font-size:21px}
+    .hz-gloss-tr{font-size:18.5px;font-weight:600}
+    .hz-fiil-ust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .hz-fiil-hal{background:var(--vurgu-zemin);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+    .hz-fiil-hal b{font-size:22px;color:var(--vurgu-2)}
+    :root[data-tema="koyu"] .hz-fiil-hal b{color:var(--vurgu)}
+    .hz-fiil-okunus{font-size:15.5px;color:var(--ikincil)}
+    .hz-bolum{display:flex;flex-direction:column;gap:14px;scroll-margin-top:80px}
+    .hz-bolum h2{font-size:clamp(26px,6vw,34px);font-weight:800;letter-spacing:-.01em}
+    .hz-bolum-alt{color:var(--ikincil);font-size:18.5px}
+    .hz-kutu{background:var(--kart);border:1px solid var(--cizgi);border-radius:18px;box-shadow:var(--golge);padding:18px;display:flex;flex-direction:column;gap:10px}
+    .hz-kutu-baslik{font:700 14px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ikincil)}
+    .hz-etiket{display:inline-block;margin-right:8px;font:700 13px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ikincil)}
+    .hz-aciklama{font-size:18px;color:var(--metin)}
+
+    .hz-tablo-sar{overflow-x:auto;border-radius:12px;border:1px solid var(--cizgi)}
+    .hz-tablo{width:100%;border-collapse:collapse;font-size:19px}
+    .hz-tablo th{text-align:left;background:var(--vurgu);color:var(--vurgu-ust);font-size:16px;font-weight:700;letter-spacing:.02em;padding:12px 14px}
+    .hz-tablo td{padding:13px 14px;border-top:1px solid var(--cizgi);vertical-align:top;font-weight:600}
+    .hz-tablo tbody tr:nth-child(even) td{background:var(--kart-2)}
+    .hz-tablo td.hz-ing{color:var(--vurgu);font-weight:800}
+
+    .hz-formul{border:2px solid var(--vurgu);background:var(--vurgu-zemin)}
+    .hz-formul-metin{font:600 clamp(22px,6vw,28px) var(--f-mono);color:var(--vurgu-2)}
+    :root[data-tema="koyu"] .hz-formul-metin{color:var(--vurgu)}
+
+    .hz-liste{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:18px}
+
+    .hz-modal{border-top:6px solid var(--vurgu)}
+    .hz-modal-baslik{font-size:clamp(24px,6vw,28px);font-weight:800;color:var(--vurgu)}
+    .hz-anlam{font-size:19px;font-weight:700}
+    .hz-ornek{border-left:4px solid var(--cizgi-guclu);padding:4px 0 4px 14px;display:flex;flex-direction:column;gap:3px}
+    .hz-kutu > .hz-ornek + .hz-ornek{margin-top:8px}
+    .hz-en{font-size:20px;font-weight:600}
+    .hz-en mark{background:var(--vurgu-zemin);color:var(--vurgu-2);border-bottom:2px solid var(--vurgu);border-radius:5px;padding:0 4px;font-weight:800}
+    :root[data-tema="koyu"] .hz-en mark{color:var(--vurgu)}
+    .hz-tr{font-size:17.5px;color:var(--ikincil)}
+    .hz-okunus{font-size:17px;color:var(--metin)}
+    .hz-not{background:var(--kart-2);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+    .hz-not h4{margin:0;font:700 13.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--vurgu)}
+    .hz-not p{font-size:18px;font-weight:600}
+
+    .hz-uyari{border-left:6px solid var(--yanlis);background:var(--yanlis-zemin)}
+    .hz-uyari .hz-kutu-baslik{color:var(--yanlis)}
+    .hz-uyari-metin{font:600 22px var(--f-mono);color:var(--metin)}
+    .sonraki-adim{font-size:17px;color:var(--ikincil)}
+    .hz-kural{font-size:19px;font-weight:700;background:var(--vurgu-zemin);border-left:6px solid var(--vurgu);border-radius:12px;padding:12px 14px}
+    .hz-kural .hz-etiket{color:var(--vurgu);display:block;margin-bottom:2px}
+    .hz-adim{display:flex;flex-direction:column;gap:6px}
+    .hz-adim-no{font:700 13.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ikincil)}
+    .hz-nasil{background:var(--kart);border:1px solid var(--cizgi);border-radius:18px;padding:16px 18px}
+    .hz-nasil h2{font-size:20px;font-weight:800;margin-bottom:8px}
+    .hz-test{display:flex;flex-direction:column;gap:18px}
+    .hz-soru-metin{font-size:21px;font-weight:700}
+    .hz-siklar{display:flex;flex-direction:column;gap:8px}
+    .hz-sik{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 14px;border-radius:14px;border:2px solid var(--cizgi-guclu);background:var(--kart);font-size:18.5px;font-weight:600;text-align:left;cursor:pointer}
+    .hz-sik b{flex:none;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--kart-2);font-size:16px}
+    .hz-sik:hover:not(:disabled){border-color:var(--vurgu)}
+    .hz-sik:disabled{cursor:default}
+    .hz-sik.dogru{border-color:var(--dogru);background:var(--dogru-zemin)}
+    .hz-sik.dogru b{background:var(--dogru);color:var(--vurgu-ust)}
+    .hz-sik.yanlis{border-color:var(--yanlis);background:var(--yanlis-zemin)}
+    .hz-sik.yanlis b{background:var(--yanlis);color:#fff}
+    :root[data-tema="koyu"] .hz-sik.yanlis b{color:#0F1A15}
+    .hz-sonuc{font-size:19px;font-weight:800;min-height:0}
+    .hz-sonuc.dogru{color:var(--dogru)}
+    .hz-sonuc.yanlis{color:var(--yanlis)}
+    .hz-cozum{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--cizgi);padding-top:14px}
+    .hz-dogru-cevap{font-size:20px;font-weight:800;color:var(--dogru)}
+    .hz-nasil ol{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:4px;font-size:18px}
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <a class="nav-logo" href="/">Sinyal Avcısı</a>
+  <div class="nav-sag">
+    <button type="button" class="tema-btn" id="tema-btn" aria-pressed="false">Koyu tema</button>
+    <a class="nav-back" href="/">← Ana sayfa</a>
+  </div>
+</nav>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">Ezber tabloları</div>
+    <h1>HAFIZA</h1>
+    <p class="lead">YDS ve YÖKDİL için ezber, refleks ve tuzaklar tek yerde. Kural, örnek, okunuş, tuzak ve tıklanabilir sorular.</p>
+    <span class="ucretsiz">Ücretsiz · Üyelik yok · Her şey açık</span>
+  </header>
+
+  <section class="hz-nasil" aria-labelledby="hz-nasil-baslik">
+    <h2 id="hz-nasil-baslik">Bu sayfa nasıl okunur?</h2>
+    <ol>
+      <li>Bir sekme seç. Sınava az kaldıysa “Sınav öncesi” ile başla.</li>
+      <li>Kural kutusunu oku.</li>
+      <li>Örneği sesli oku, Türkçesine bak.</li>
+      <li>Tuzağı aklına yaz.</li>
+      <li>“Sorular” ve “Denemeler” sekmesinde kendini dene.</li>
+    </ol>
+  </section>
+
+  <div class="hz-sekmeler" id="hz-sekmeler" role="tablist" aria-label="HAFIZA bölümleri"></div>
+  <nav class="hz-icindekiler" id="hz-icindekiler" aria-label="Bu sekmede"></nav>
+
+  <div id="hz-icerik">
+    <noscript><p>Bu sayfayı görmek için tarayıcında JavaScript açık olmalı.</p></noscript>
+  </div>
+
+  <p class="sonraki-adim">Sıradaki adım: öğrendiğini soruda dene, <a href="/sinyal-soru">Sinyal kelimeli soru çözümü</a> sayfasına geç.</p>
+</main>
+
+<script src="/assets/modules/sinyal-tema.js?v=20261108"></script>
+<script src="/assets/data/hafiza.js?v=20261203b"></script>
+<script src="/assets/modules/hafiza.js?v=20261203b"></script>
+<script>window.Hafiza.baslat(window.HAFIZA);</script>
+</body>
+</html>

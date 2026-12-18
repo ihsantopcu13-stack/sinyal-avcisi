@@ -17,7 +17,8 @@
 // Instagram/Facebook: Buffer GraphQL API (upload-instagram-buffer.mjs ile
 // aynı yaklaşım). Video GitHub Release'teki herkese açık adresiyle verilir
 // (günlük video hattı da Buffer'a bu adresleri veriyor). Buffer Instagram'da
-// kapak görseli kabul etmiyor; kapak videonun ilk karesi (kanca kartı) olur.
+// kapak görseli kabul etmiyor; kapak videonun ilk karesi olur. Bu yüzden Release'te
+// "konuXX-kapak.mp4" (tasarim/kapak.py: başına kapak karesi eklenmiş) varsa o paylaşılır.
 // Instagram'ın yapay zekâ etiketi Buffer'ın isAiGenerated alanıyla işaretlenir;
 // beyan ayrıca açıklamada da yazar. Facebook Reels türü, "ilk yorum" ve
 // isAiGenerated alanları Buffer şemasından (introspection) okunur; şema
@@ -38,7 +39,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createReadStream } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { MAX_DENEME, YT_CALISMA_BASINA, durumHazirla, planla, atamaSonucu, kuyrukUyarisi, youtubeAcik, ilkYorumAcik, youtubeBekleyeneEkle, youtubeSiradakiler, youtubeTamamlandi, facebookAciklamasi, youtubeAciklamasi } from "./kuyruk-mantigi.mjs";
+import { siteCagrisi, MAX_DENEME, YT_CALISMA_BASINA, durumHazirla, planla, atamaSonucu, kuyrukUyarisi, youtubeAcik, ilkYorumAcik, youtubeBekleyeneEkle, youtubeSiradakiler, youtubeTamamlandi, facebookAciklamasi, youtubeAciklamasi, paylasilacakVideo, asilVideo, sonrakiKonu, merakliAciklama } from "./kuyruk-mantigi.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KUYRUK_YOLU = path.join(__dirname, "data", "kuyruk.json");
@@ -46,7 +47,8 @@ const DURUM_YOLU = process.env.REELS_DURUM_YOLU || path.join(__dirname, "data", 
 const INDIRME_DIZINI = path.join(__dirname, ".medya");
 
 const MOD = (process.env.REELS_MOD || "deneme").trim();
-const RELEASE_TAG = "reels-medya-v1";
+// reels-medya-v1 1000 dosya sınırında (24 Kas 2026); yeni videolar reels-medya-v2'de. Okuma ikisinden, aynı ad varsa v1.
+const RELEASE_TAGLARI = ["reels-medya-v1", "reels-medya-v2"];
 const BUFFER_URL = "https://api.buffer.com";
 
 const env = process.env;
@@ -129,10 +131,23 @@ async function ghApi(yol, secenek = {}) {
 }
 
 async function releaseAssetleri() {
-  const res = await ghApi(`/releases/tags/${RELEASE_TAG}`);
-  if (!res.ok) throw new Error(`GitHub Release "${RELEASE_TAG}" bulunamadı (${res.status}) — medya henüz yüklenmemiş`);
-  const rel = await res.json();
-  return Object.fromEntries((rel.assets || []).map((a) => [a.name, a]));
+  const sonuc = {};
+  for (const [i, etiket] of RELEASE_TAGLARI.entries()) {
+    const res = await ghApi(`/releases/tags/${etiket}`);
+    if (!res.ok) {
+      if (i === 0) throw new Error(`GitHub Release "${etiket}" bulunamadı (${res.status}) — medya henüz yüklenmemiş`);
+      continue; // v2 henüz açılmamış olabilir
+    }
+    const rel = await res.json();
+    for (let sayfa = 1; ; sayfa++) {
+      const r = await ghApi(`/releases/${rel.id}/assets?per_page=100&page=${sayfa}`);
+      if (!r.ok) throw new Error(`GitHub Release "${etiket}" dosya listesi okunamadı (${r.status})`);
+      const liste = await r.json();
+      for (const a of liste) sonuc[a.name] ??= a;
+      if (liste.length < 100) break;
+    }
+  }
+  return sonuc;
 }
 
 async function assetIndir(asset) {
@@ -227,7 +242,7 @@ async function deneme(kuyruk, durum) {
     log("\n—— Bu çalışma yayın modunda olsaydı Buffer'a şunlar ZAMANLANIRDI ——");
     for (const x of plan) log(`  Konu ${x.konu} — ${istanbulSaati(x.dueAt)} → ${x.platformlar.join(", ")}${x.yeni ? "" : " (eksik platform)"}`);
     log(`YouTube: ${ytAcik ? "bekleyen sırasıyla yüklenir" : "bekletiliyor (konular bekleyen listesine girer)"}`);
-    log("İlk konunun açıklaması:\n" + ilk.aciklama);
+    log("İlk konunun açıklaması:\n" + merakliAciklama(ilk.aciklama, sonrakiKonu(kuyruk, ilk.konu)));
     log(ilkYorumAcik(env) ? "İlk yorum:\n" + ilk.ilk_yorum : "İlk yorum Buffer'a gönderilmez (BUFFER_ILK_YORUM≠acik); mini test elle yorumlanır.");
   }
 
@@ -292,7 +307,7 @@ async function facebookYayinla(oge, videoUrl, kanallar, sema, dueAt) {
 async function youtubeYayinla(oge, assetler) {
   const { google, client } = await youtubeAuth();
   const yt = google.youtube({ version: "v3", auth: client });
-  const yerel = await assetIndir(assetler[oge.video]);
+  const yerel = await assetIndir(assetler[asilVideo(oge.video, assetler)]);  // Türkçe satırlı varsa o
   const r = await yt.videos.insert({
     part: "snippet,status",
     requestBody: {
@@ -319,12 +334,17 @@ async function yayinla(kuyruk, durum) {
     const kanallar = await bufferKanallari();
     const sema = await bufferSemasi();
     for (const x of plan) {
-      const oge = kuyruk.ogeler.find((o) => o.konu === x.konu);
+      const asil = kuyruk.ogeler.find((o) => o.konu === x.konu);
+      // Kopya: kuyruk.json'daki metin değişmez; Instagram/Facebook sıradaki konunun adını görür
+      const oge = { ...asil, aciklama: siteCagrisi(merakliAciklama(asil.aciklama, sonrakiKonu(kuyruk, asil.konu))) };
       log(`ZAMANLA: Konu ${oge.konu} — ${oge.baslik} → ${istanbulSaati(x.dueAt)} (${x.platformlar.join(", ")})`);
       const d = (durum.konular[oge.konu] ||= {});
       d.slot = x.slot;
       if (!assetler[oge.video]) { log(`✘ Release'te ${oge.video} yok`); hataVar = true; atamaSonucu(durum, oge.konu); await kaydet(); continue; }
-      const videoUrl = assetler[oge.video].browser_download_url;
+      // Instagram/Facebook kapaklı ve Türkçe satırlı videoyu alır (varsa); YouTube kapaksızını yükler
+      const paylasilan = paylasilacakVideo(oge.video, assetler);
+      const videoUrl = assetler[paylasilan].browser_download_url;
+      if (paylasilan !== oge.video) log(`  paylaşılan video: ${paylasilan}`);
       const islem = {
         instagram: () => instagramYayinla(oge, videoUrl, kanallar, sema, x.dueAt),
         facebook: () => facebookYayinla(oge, videoUrl, kanallar, sema, x.dueAt),
@@ -345,7 +365,8 @@ async function yayinla(kuyruk, durum) {
         await kaydet(); // her gönderimden sonra: aynı konu asla iki kez gönderilmesin
       }
       atamaSonucu(durum, oge.konu); // hiçbir platform gitmediyse saat bırakılır
-      if (d.slot) youtubeBekleyeneEkle(durum, oge.konu);
+      // Tekrar turu (oge.tekrar) YouTube'a gitmez: aynı ders orada zaten var. Site tanıtımı (oge.tanitim) da gitmez.
+      if (d.slot && !oge.tekrar && !oge.tanitim) youtubeBekleyeneEkle(durum, oge.konu);
       await kaydet();
     }
   }

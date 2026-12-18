@@ -10,7 +10,7 @@
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' blob:; connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://www.googletagmanager.com https://region1.google-analytics.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' blob:; connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://www.googletagmanager.com https://region1.google-analytics.com https://eu.i.posthog.com https://eu-assets.i.posthog.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
         }
       ]
     },
@@ -34,16 +34,25 @@
     }
   ],
   "crons": [
-    { "path": "/api/cron-streak-risk", "schedule": "0 18 * * *" }
+    { "path": "/api/cron-streak-risk", "schedule": "0 18 * * *" },
+    { "path": "/api/cron-streak-risk?tur=sabah", "schedule": "0 6 * * *" }
   ],
   "rewrites": [
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/ucretsiz-rehber", "destination": "/ucretsiz-rehber.html" },
     { "source": "/hedef-rota", "destination": "/hedef-rota.html" },
+    { "source": "/50-puan-programi", "destination": "/50-puan-programi.html" },
+    { "source": "/puan-hedefi", "destination": "/puan-hedefi.html" },
+    { "source": "/sinyal-soru", "destination": "/sinyal-soru.html" },
+    { "source": "/sinyal-kartlari", "destination": "/sinyal-kartlari.html" },
+    { "source": "/zitlik-baglaclari", "destination": "/zitlik-baglaclari.html" },
+    { "source": "/kelime-kartlari", "destination": "/kelime-kartlari.html" },
+    { "source": "/hafiza", "destination": "/hafiza.html" },
     { "source": "/yds-cikmis-sorular", "destination": "/yds-cikmis-sorular.html" },
     { "source": "/yokdil-sinyal-kelimeler", "destination": "/yokdil-sinyal-kelimeler.html" },
     { "source": "/yds-sinav-teknikleri", "destination": "/yds-sinav-teknikleri.html" },
+    { "source": "/yok-denklik-yds-yokdil-60-puan-rehberi", "destination": "/yok-denklik-yds-yokdil-60-puan-rehberi.html" },
     { "source": "/api/testimonial-bildirim", "destination": "/api/admin-testimonials?kaynak=webhook" }
   ],
   "redirects": [
@@ -58,6 +67,8 @@
       "has": [{ "type": "host", "value": "sinyal-avcisi-five.vercel.app" }],
       "destination": "https://sinyal-avcisi.com/:path",
       "permanent": true
-    }
+    },
+    { "source": "/ig", "destination": "/?utm_source=instagram&utm_medium=bio&utm_campaign=profil#gunun-denemesi", "permanent": false },
+    { "source": "/dm", "destination": "/?utm_source=instagram&utm_medium=dm&utm_campaign=manychat#gunun-denemesi", "permanent": false }
   ]
 }

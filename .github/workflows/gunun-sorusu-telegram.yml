@@ -1,0 +1,78 @@
+name: Günün Sorusu — Telegram'a günde bir kez
+
+# 21:00 UTC çalışması (gunun-sorusu-publish.yml) kartı ve soru verisini hedef günün release'ine
+# (gunun-sorusu-YYYY-AA-GG) koyar. Bu workflow hedef günün 09:00 UTC'sinden (12:00 TR) sonra, günde
+# BİR kez Telegram'a gönderir. GitHub cron'u geciktirebilir ya da atlayabilir; bu yüzden 08, 09, 10, 11
+# UTC'de tetiklenir ve biri yakalar. Karar kuralları: automation/video-pipeline/scripts/_telegram-karar.mjs
+#   - 09:00 UTC'den önce çıkar, release/kart/meta yoksa çıkar,
+#   - release'te telegram-gonderildi.txt varsa çıkar (tekrar gönderme),
+#   - gönderince aynı asset'i yazar.
+# KAPALI başlar: repo değişkeni GUNUN_SORUSU_TELEGRAM_AYRI=acik olmadan hiçbir adım çalışmaz.
+# Gönderim ayrıca TELEGRAM_YAYIN=acik ister; değilse yalnız deneme yapar ve işaret yazılmaz.
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+    - cron: "0 9 * * *"
+    - cron: "0 10 * * *"
+    - cron: "0 11 * * *"
+  workflow_dispatch: {}
+
+# İki tetikleme aynı anda gelirse tek kalsın; bekleyen iptal edilmez, sırayla çalışır
+# (ikincisi işareti görür ve çıkar).
+concurrency:
+  group: gunun-sorusu-telegram
+  cancel-in-progress: false
+
+jobs:
+  telegram:
+    if: vars.GUNUN_SORUSU_TELEGRAM_AYRI == 'acik'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # release'e "gönderildi" işareti yazmak için
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Gönder / çık kararı
+        id: karar
+        run: |
+          TAG="gunun-sorusu-$(date -u +%F)"
+          if ASSETS="$(gh release view "$TAG" --json assets -q '.assets[].name' 2>/dev/null)"; then
+            export TAG_VAR=1
+          else
+            export TAG_VAR=0
+            ASSETS=""
+          fi
+          export ASSETS
+          node automation/video-pipeline/scripts/_telegram-karar.mjs
+
+      - name: Kart ve soru verisini release'ten indir
+        if: steps.karar.outputs.gonder == '1'
+        run: |
+          mkdir -p telegram-out
+          gh release download "${{ steps.karar.outputs.tag }}" -p gunun-sorusu.png -p gunun-sorusu-meta.json -D telegram-out
+
+      - name: Kartı Telegram kanalına gönder
+        id: gonder
+        if: steps.karar.outputs.gonder == '1'
+        working-directory: automation/telegram-yayin
+        run: node gunun-sorusu-telegram.mjs
+        env:
+          GUNUN_SORUSU_OUT: ${{ github.workspace }}/telegram-out
+          TELEGRAM_MOD: ${{ vars.TELEGRAM_YAYIN == 'acik' && 'yayinla' || 'deneme' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+
+      # İşaret yalnız gerçek gönderimden sonra yazılır (deneme modunda yazılmaz).
+      - name: Gönderildi işaretini yaz
+        if: steps.karar.outputs.gonder == '1' && steps.gonder.outcome == 'success' && vars.TELEGRAM_YAYIN == 'acik'
+        run: |
+          echo "gonderildi $(date -u +%FT%TZ) run=${{ github.run_id }}" > telegram-gonderildi.txt
+          gh release upload "${{ steps.karar.outputs.tag }}" telegram-gonderildi.txt --clobber

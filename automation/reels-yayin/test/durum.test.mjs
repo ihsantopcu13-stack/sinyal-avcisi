@@ -1,9 +1,9 @@
 // Zamanlama ve kuyruk kuralları: tam saatte Buffer zamanlaması, aynı konu asla iki kez,
 // kaçan gün sonrası kaldığı yerden devam, YouTube bekleyen listesi.
 import {
-  durumHazirla, planla, atamaSonucu, gelecekSlotlar, youtubeAcik, ilkYorumAcik,
+  durumHazirla, planla, gununSlotlari, atamaSonucu, gelecekSlotlar, youtubeAcik, ilkYorumAcik,
   youtubeBekleyeneEkle, youtubeSiradakiler, youtubeTamamlandi, MAX_DENEME,
-  kuyrukUyarisi, KALAN_UYARI_ESIGI,
+  kuyrukUyarisi, KALAN_UYARI_ESIGI, kapakliVideoAdi, paylasilacakVideo, turkceVideoAdi, asilVideo,
 } from "../kuyruk-mantigi.mjs";
 
 let toplam = 0, hata = 0;
@@ -24,6 +24,60 @@ const isle = (d, plan, basarisiz = {}) => {
     atamaSonucu(d, p.konu);
   }
 };
+
+{
+  // 25 Kasım 2026'dan itibaren günde 3: 10:00, 13:30 ve 18:00; önceki günler eski 3 saatte kalır
+  kontrol("24 Kas eski 3 saat", gununSlotlari("2026-11-24").join() === "08:30,13:00,17:30");
+  kontrol("25 Kas yeni 3 saat", gununSlotlari("2026-11-25").join() === "10:00,13:30,18:00");
+  const g = gelecekSlotlar(ist("2026-11-23 21:00"));
+  kontrol("23 Kas 21:00: yarın (24 Kas) eski saatler", g.join() === "2026-11-24T08:30:00+03:00,2026-11-24T13:00:00+03:00,2026-11-24T17:30:00+03:00", g.join());
+  const g2 = gelecekSlotlar(ist("2026-11-24 21:00"));
+  kontrol("24 Kas 21:00: 25 Kas 10:00, 13:30 ve 18:00", g2.join() === "2026-11-25T10:00:00+03:00,2026-11-25T13:30:00+03:00,2026-11-25T18:00:00+03:00", g2.join());
+  const g3 = gelecekSlotlar(ist("2026-11-25 09:50"));
+  kontrol("25 Kas 09:50: 10:00 alınmaz (15 dk kuralı)", g3[0] === "2026-11-25T13:30:00+03:00" && g3.length === 5, g3.join());
+  // Gerçek durum: 24 Kas'ın 3 saati dolu; 23 Kas 21:00 çalışması yeni konu eklemez
+  const d = durumHazirla({ konular: { 1: { slot: "2026-11-24T08:30:00+03:00", instagram: { tamam: true }, facebook: { tamam: true } }, 2: { slot: "2026-11-24T13:00:00+03:00", instagram: { tamam: true }, facebook: { tamam: true } }, 3: { slot: "2026-11-24T17:30:00+03:00", instagram: { tamam: true }, facebook: { tamam: true } } } });
+  kontrol("24 Kas çift dolmaz", planla(kuyruk, d, ist("2026-11-23 21:00")).length === 0, ozet(planla(kuyruk, d, ist("2026-11-23 21:00"))));
+  const p2 = planla(kuyruk, d, ist("2026-11-24 21:00"));
+  kontrol("24 Kas 21:00: 25 Kas'a 3 konu", ozet(p2) === "4@11-25T10:00 5@11-25T13:30 6@11-25T18:00", ozet(p2));
+  // Gerçek durum: 25 Kas 10:00 ve 18:00 Buffer'da önceden dolu; yalnız 13:30 eklenir (çift paylaşım yok)
+  const d25 = durumHazirla({ konular: { 4: { slot: "2026-11-25T10:00:00+03:00", instagram: { tamam: true }, facebook: { tamam: true } }, 5: { slot: "2026-11-25T18:00:00+03:00", instagram: { tamam: true }, facebook: { tamam: true } } } });
+  const p25 = planla(kuyruk, d25, ist("2026-11-24 21:00"));
+  kontrol("25 Kas dolu saatler çift dolmaz, yalnız 13:30", ozet(p25) === "1@11-25T13:30", ozet(p25));
+}
+
+{
+  // "3 saniyede çöz" (tur: cozum) 10:00'a, hazır kuyruk 13:30 ve 18:00'e; aranan tür yoksa diğeri
+  const k = { ogeler: [{ konu: 1 }, { konu: 2 }, { konu: 501, tur: "cozum" }, { konu: 3 }, { konu: 502, tur: "cozum" }, { konu: 4 }, { konu: 5 }] };
+  const d = durumHazirla({});
+  const p = planla(k, d, ist("2026-11-24 21:00"));
+  kontrol("çözüm videosu 10:00'a, hazır kuyruk 18:00'e", ozet(p) === "501@11-25T10:00 1@11-25T13:30 2@11-25T18:00", ozet(p));
+  isle(d, p);
+  const p2 = planla(k, d, ist("2026-11-25 21:00"));
+  kontrol("ertesi gün sıradaki çözüm 10:00'a", ozet(p2) === "502@11-26T10:00 3@11-26T13:30 4@11-26T18:00", ozet(p2));
+  isle(d, p2);
+  const p3 = planla(k, d, ist("2026-11-26 21:00"));
+  kontrol("çözüm yoksa 10:00 hazır kuyruktan dolar", ozet(p3) === "5@11-27T10:00", ozet(p3));
+  const k2 = { ogeler: [{ konu: 503, tur: "cozum" }, { konu: 504, tur: "cozum" }] };
+  const p4 = planla(k2, durumHazirla({}), ist("2026-11-24 21:00"));
+  kontrol("hazır kuyruk bitince 13:30 çözümle dolar", ozet(p4) === "503@11-25T10:00 504@11-25T13:30", ozet(p4));
+  const p5 = planla(k, durumHazirla({}), ist("2026-11-23 21:00"));
+  kontrol("eski saatlerde (10:00 yok) çözüm videosu bekler", !p5.some((x) => x.konu > 500), ozet(p5));
+}
+
+{
+  // 13:30 sinyal (tur: sinyal): 10:00 çözüm, 13:30 sinyal, 18:00 hazır kuyruk; sinyal 18:00'e gitmez
+  const k = { ogeler: [{ konu: 1 }, { konu: 701, tur: "sinyal" }, { konu: 501, tur: "cozum" }, { konu: 2 }, { konu: 702, tur: "sinyal" }, { konu: 3 }] };
+  const d = durumHazirla({});
+  const p = planla(k, d, ist("2026-11-24 21:00"));
+  kontrol("çözüm 10:00, sinyal 13:30, hazır 18:00", ozet(p) === "501@11-25T10:00 701@11-25T13:30 1@11-25T18:00", ozet(p));
+  isle(d, p);
+  const p2 = planla(k, d, ist("2026-11-25 21:00"));
+  kontrol("çözüm yoksa 10:00 hazır kuyruktan, 13:30 sıradaki sinyal", ozet(p2) === "2@11-26T10:00 702@11-26T13:30 3@11-26T18:00", ozet(p2));
+  const k2 = { ogeler: [{ konu: 1 }, { konu: 2 }, { konu: 3 }] };
+  const p3 = planla(k2, durumHazirla({}), ist("2026-11-24 21:00"));
+  kontrol("sinyal yoksa 13:30 hazır kuyruktan dolar", ozet(p3) === "1@11-25T10:00 2@11-25T13:30 3@11-25T18:00", ozet(p3));
+}
 
 {
   const s = gelecekSlotlar(ist("2026-10-04 21:00"));
@@ -133,12 +187,12 @@ const isle = (d, plan, basarisiz = {}) => {
 
 // ---- YouTube ----
 {
-  const d = durumHazirla({ youtube_bekleyen: [1, 2, 3], konular: {} });
+  const d = durumHazirla({ youtube_bekleyen: [1, 2, 3, 4], konular: {} });
   youtubeBekleyeneEkle(d, 2);
-  kontrol("aynı konu bekleyene iki kez eklenmez", d.youtube_bekleyen.join() === "1,2,3");
-  kontrol("çalışma başına en fazla 2, eskiden yeniye", youtubeSiradakiler(d).join() === "1,2");
+  kontrol("aynı konu bekleyene iki kez eklenmez", d.youtube_bekleyen.join() === "1,2,3,4");
+  kontrol("çalışma başına en fazla 3, eskiden yeniye", youtubeSiradakiler(d).join() === "1,2,3");
   d.konular[1] = { youtube: { tamam: true } }; youtubeTamamlandi(d, 1);
-  kontrol("yüklenen konu bekleyenden çıkar", d.youtube_bekleyen.join() === "2,3");
+  kontrol("yüklenen konu bekleyenden çıkar", d.youtube_bekleyen.join() === "2,3,4");
   const d2 = durumHazirla({ konular: { 4: { youtube: { tamam: true } } } });
   youtubeBekleyeneEkle(d2, 4);
   kontrol("yüklenmiş konu bekleyene eklenmez", d2.youtube_bekleyen.length === 0);
@@ -152,6 +206,19 @@ const isle = (d, plan, basarisiz = {}) => {
   kontrol("BUFFER_ILK_YORUM yoksa ilk yorum gönderilmez", ilkYorumAcik({}) === false);
   kontrol("BUFFER_ILK_YORUM=kapali → gönderilmez", ilkYorumAcik({ BUFFER_ILK_YORUM: "kapali" }) === false);
   kontrol("BUFFER_ILK_YORUM=acik → gönderilir", ilkYorumAcik({ BUFFER_ILK_YORUM: "acik" }) === true);
+}
+
+// ---- Kapaklı video ----
+{
+  kontrol("kapaklı ad", kapakliVideoAdi("konu45.mp4") === "konu45-kapak.mp4");
+  kontrol("kapaklı varsa o paylaşılır", paylasilacakVideo("konu45.mp4", { "konu45.mp4": {}, "konu45-kapak.mp4": {} }) === "konu45-kapak.mp4");
+  kontrol("kapaklı yoksa asıl video", paylasilacakVideo("konu45.mp4", { "konu45.mp4": {} }) === "konu45.mp4");
+  kontrol("Türkçe ad", turkceVideoAdi("konu58.mp4") === "konu58-tr.mp4" && turkceVideoAdi("konu101-nane.mp4") === "konu101-tr.mp4");
+  kontrol("Türkçe+kapak önce", paylasilacakVideo("konu58.mp4", { "konu58.mp4": {}, "konu58-kapak.mp4": {}, "konu58-tr.mp4": {}, "konu58-tr-kapak.mp4": {} }) === "konu58-tr-kapak.mp4");
+  kontrol("Türkçe kapaksızsa eski kapak", paylasilacakVideo("konu58.mp4", { "konu58.mp4": {}, "konu58-kapak.mp4": {}, "konu58-tr.mp4": {} }) === "konu58-kapak.mp4");
+  kontrol("kapak yoksa Türkçe", paylasilacakVideo("konu101-nane.mp4", { "konu101-nane.mp4": {}, "konu101-tr.mp4": {} }) === "konu101-tr.mp4");
+  kontrol("YouTube Türkçe varsa onu", asilVideo("konu56.mp4", { "konu56.mp4": {}, "konu56-tr.mp4": {} }) === "konu56-tr.mp4");
+  kontrol("YouTube Türkçe yoksa asıl", asilVideo("konu56.mp4", { "konu56.mp4": {} }) === "konu56.mp4");
 }
 
 console.log(`${toplam - hata}/${toplam} kontrol geçti`);

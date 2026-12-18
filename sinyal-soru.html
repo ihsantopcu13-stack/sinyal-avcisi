@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sinyal Kelimeli Soru Çözümü — Sinyal Avcısı</title>
+  <meta name="description" content="YDS ve YÖKDİL sorularında sinyal kelimeler renkli. Kelimeye dokun, sınavdaki işlevini gör. Şıkkı seç, anında doğru ya da yanlış öğren. Ücretsiz, üyelik yok.">
+  <meta property="og:title" content="Sinyal Kelimeli Soru Çözümü — Sinyal Avcısı">
+  <meta property="og:description" content="Renkli sinyal kelimeye dokun, soruyu çöz, çözümü ve sinyal analizini gör. Tamamen ücretsiz.">
+  <meta property="og:image" content="https://sinyal-avcisi.com/assets/og-image.png">
+  <link rel="canonical" href="https://sinyal-avcisi.com/sinyal-soru">
+  <link rel="icon" href="/assets/icon-192.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <!-- GA4 — mevcut measurement ID; yalnız sayfa görüntüleme ve "sinyal_soru_cevap" (soru + doğru/yanlış) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PM25HTL46K"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PM25HTL46K');
+  </script>
+  <script>
+    // Tema: kullanıcı seçtiyse onu, seçmediyse açık temayı kullan (sitenin Adaçayı vitrini).
+    (function(){var t=null;try{t=localStorage.getItem('sa_ss_tema');}catch(e){}
+    document.documentElement.setAttribute('data-tema',t==='koyu'?'koyu':'acik');})();
+  </script>
+  <link rel="stylesheet" href="/assets/sinyal-tema.css?v=20261109">
+  <style>
+    /* Ortak renkler ve tema: assets/sinyal-tema.css. Burada yalnız soru paneli. */
+
+    /* panel */
+    .ss-kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:18px;padding:20px;box-shadow:var(--golge);display:flex;flex-direction:column;gap:14px;scroll-margin-top:72px}
+    .ss-ust{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+    .ss-sayac{font:600 15px var(--f-mono);letter-spacing:.06em;color:var(--vurgu)}
+    .ss-etiketler{display:flex;flex-wrap:wrap;gap:6px}
+    .ss-etiket{font-size:14.5px;font-weight:600;color:var(--ikincil);background:var(--kart-2);border:1px solid var(--cizgi);border-radius:999px;padding:3px 11px}
+    .ss-yonerge{font-size:17px;font-weight:600;color:var(--ikincil)}
+    .ss-metin-kutu{position:relative}
+    .ss-metin{font-size:clamp(20px,4.8vw,23px);line-height:1.85;font-weight:500;color:var(--metin)}
+    .ss-sinyal{display:inline;font-weight:700;color:var(--c);background:var(--z);border:0;border-bottom:2.5px solid var(--c);border-radius:6px 6px 2px 2px;padding:1px 5px;margin:0 1px;cursor:pointer;line-height:inherit;font-size:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+    .ss-sinyal:hover,.ss-sinyal.ss-acik{outline:2px solid var(--c);outline-offset:1px}
+    .ss-bosluk{display:inline-block;min-width:4.2em;height:1.1em;vertical-align:-.15em;border-bottom:3px solid var(--vurgu);margin:0 4px}
+    .ss-dokun{font-size:15px;color:var(--ikincil);margin-top:-6px}
+    .ss-pop{position:absolute;z-index:10;width:min(330px,100%);background:var(--kart);color:var(--metin);border:2px solid var(--c);border-radius:12px;padding:11px 13px;box-shadow:0 10px 28px rgba(0,0,0,.16);display:flex;flex-direction:column;gap:3px;font-size:16.5px;line-height:1.5}
+    .ss-pop::before{content:"";position:absolute;top:-8px;left:var(--ok,24px);width:14px;height:14px;margin-left:-7px;background:var(--kart);border-left:2px solid var(--c);border-top:2px solid var(--c);transform:rotate(45deg)}
+    .ss-pop-tip{font:700 13.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+
+    .ss-siklar{display:flex;flex-direction:column;gap:10px}
+    .ss-sik{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;text-align:left;width:100%;min-height:54px;padding:12px 14px;background:var(--kart);border:2px solid var(--cizgi);border-radius:12px;cursor:pointer;font-size:18.5px;line-height:1.45;transition:border-color .15s,background .15s}
+    .ss-sik:hover:not(:disabled){border-color:var(--vurgu);background:var(--kart-2)}
+    .ss-sik:disabled{cursor:default}
+    .ss-harf{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--kart-2);border:1.5px solid var(--cizgi-guclu);font-weight:700;font-size:16px}
+    .ss-sik-metin{flex:1 1 0;min-width:0;padding-top:2px}
+    .ss-isaret{width:100%;padding-left:44px;font-size:14.5px;font-weight:700}
+    .ss-sik.ss-dogru{border-color:var(--dogru);background:var(--dogru-zemin)}
+    .ss-sik.ss-dogru .ss-harf{background:var(--dogru);border-color:var(--dogru);color:var(--kart)}
+    .ss-sik.ss-dogru .ss-isaret{color:var(--dogru)}
+    .ss-sik.ss-yanlis{border-color:var(--yanlis);background:var(--yanlis-zemin)}
+    .ss-sik.ss-yanlis .ss-harf{background:var(--yanlis);border-color:var(--yanlis);color:var(--kart)}
+    .ss-sik.ss-yanlis .ss-isaret{color:var(--yanlis)}
+    .ss-sik:disabled:not(.ss-dogru):not(.ss-yanlis){opacity:.62}
+    .ss-geri:empty{display:none}
+    .ss-geri{font-size:19px;font-weight:700;padding:12px 14px;border-radius:12px;border-left:5px solid;scroll-margin-top:80px}
+    .ss-geri-dogru{color:var(--dogru);background:var(--dogru-zemin)}
+    .ss-geri-yanlis{color:var(--yanlis);background:var(--yanlis-zemin)}
+
+    .ss-analiz{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--cizgi);padding-top:16px;animation:ss-ac .25s ease}
+    @keyframes ss-ac{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){.ss-analiz{animation:none}}
+    .ss-analiz-baslik{font-size:22px;font-weight:800}
+    .ss-blok{background:var(--kart-2);border:1px solid var(--cizgi);border-left:5px solid var(--cizgi-guclu);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:8px}
+    .ss-blok h3{font:700 14px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ikincil)}
+    .ss-blok p{font-size:17.5px}
+    .ss-blok-cozum{border-left-color:var(--dogru)}
+    .ss-blok-tuzak{border-left-color:var(--yanlis)}
+    .ss-blok-tuzak h3{color:var(--yanlis)}
+    .ss-sinyal-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+    .ss-sinyal-liste li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+    .ss-sinyal-liste li p{width:100%;font-size:17px}
+    .ss-liste-tip{font-size:14.5px;font-weight:700;color:var(--ikincil)}
+
+    .ss-alt{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
+    .ss-btn{min-height:50px;padding:10px 20px;border-radius:12px;border:2px solid var(--cizgi-guclu);background:var(--kart);font-size:17px;font-weight:700;cursor:pointer}
+    .ss-btn:disabled{opacity:.45;cursor:default}
+    .ss-ana{background:var(--vurgu);border-color:var(--vurgu);color:var(--vurgu-ust)}
+    .ss-ana:hover{background:var(--vurgu-2);border-color:var(--vurgu-2)}
+    /* İlerleme Özetim (assets/modules/sinyal-istatistik.js) */
+    .oz{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;box-shadow:var(--golge)}
+    .oz-baslik{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:56px;padding:12px 18px;border-radius:16px}
+    .oz-baslik::-webkit-details-marker{display:none}
+    .oz-ad{font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+    .oz-ad::before{content:"";width:9px;height:9px;border-right:2.5px solid var(--vurgu);border-bottom:2.5px solid var(--vurgu);transform:rotate(-45deg);transition:transform .15s}
+    .oz[open] .oz-ad::before{transform:rotate(45deg)}
+    .oz-kisa{font:600 15px var(--f-mono);color:var(--ikincil)}
+    .oz-govde{display:flex;flex-direction:column;gap:14px;padding:4px 18px 18px;border-top:1px solid var(--cizgi);padding-top:14px}
+    .oz-bos{color:var(--ikincil);font-size:16.5px}
+    .oz-sayilar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .oz-sayi{background:var(--kart-2);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}
+    .oz-sayi b{font-size:30px;line-height:1.15;color:var(--vurgu)}
+    .oz-sayi span{font-size:15px;color:var(--ikincil);font-weight:600}
+    .oz-cubuk{height:10px;border-radius:99px;background:var(--kart-2);border:1px solid var(--cizgi);overflow:hidden}
+    .oz-cubuk span{display:block;height:100%;background:var(--dogru);border-radius:99px;transition:width .3s}
+    .oz-takil h3{font:700 13.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ikincil);margin-bottom:8px}
+    .oz-takil ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+    .oz-takil li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+    .oz-kelime{font-weight:700;color:var(--c);background:var(--z);border-bottom:2.5px solid var(--c);border-radius:6px 6px 2px 2px;padding:1px 7px;font-size:17px}
+    .oz-tur{font-size:14.5px;font-weight:600;color:var(--ikincil)}
+    .oz-yanlis{margin-left:auto;font-size:14.5px;font-weight:600;color:var(--yanlis)}
+    .oz-not{font-size:15.5px;color:var(--ikincil);margin-top:8px}
+    .oz-sil{align-self:flex-start;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--cizgi-guclu);background:transparent;font-size:15px;font-weight:600;color:var(--ikincil);cursor:pointer}
+    .oz-sil:hover{border-color:var(--yanlis);color:var(--yanlis)}
+    @media (prefers-reduced-motion:reduce){.oz-cubuk span,.oz-ad::before{transition:none}}
+    .sonraki-adim{font-size:17px;color:var(--ikincil)}
+    @media (max-width:420px){.ss-kart{padding:16px 14px}.ss-btn{padding:10px 14px}}
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <a class="nav-logo" href="/">Sinyal Avcısı</a>
+  <div class="nav-sag">
+    <button type="button" class="tema-btn" id="tema-btn" aria-pressed="false">Koyu tema</button>
+    <a class="nav-back" href="/">← Ana sayfa</a>
+  </div>
+</nav>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">Sinyal kelimeli soru çözümü</div>
+    <h1>Sinyali yakala, soruyu çöz</h1>
+    <p class="lead">YDS ve YÖKDİL sorularında ipucu veren kelimeler renkli. Kelimeye dokun, sınavda ne işe yaradığını gör. Şıkkı seç, çözümü hemen oku.</p>
+    <span class="ucretsiz">Ücretsiz · Üyelik yok · Her şey açık</span>
+  </header>
+
+  <details class="oz" id="ilerleme" aria-label="İlerleme Özetim"></details>
+
+  <section class="anahtar" id="anahtar" aria-label="Renklerin anlamı">
+    <span class="anahtar-baslik">Renklerin anlamı</span>
+  </section>
+
+  <section class="ss-kart" id="ss-panel" aria-label="Soru">Sorular yükleniyor...</section>
+
+  <div id="pdf-paylas"></div>
+
+  <p class="sonraki-adim">Sıradaki adım: sınava benzeyen daha zor sorular için <a href="/puan-hedefi">Puan Hedefi</a> sayfasına geç.</p>
+  <p class="sonraki-adim">Zıtlık bağlaçlarını tek sayfada gör: <a href="/zitlik-baglaclari">10 zıtlık bağlacı</a>.</p>
+</main>
+
+<script src="/assets/modules/sinyal-tema.js?v=20261108"></script>
+<script src="/assets/modules/sinyal-soru.js?v=20261109"></script>
+<script src="/assets/modules/sinyal-istatistik.js?v=20261109"></script>
+<script src="/assets/modules/pdf-paylas.js?v=20261109"></script>
+<script>
+(function(){
+  var S=window.SinyalSoru;
+  // Renk anahtarı
+  var anahtar=document.getElementById('anahtar');
+  Object.keys(S.SINYAL_TIPLERI).forEach(function(k){
+    var r=document.createElement('span');
+    r.className='ss-rozet ss-t-'+k;
+    r.textContent=S.SINYAL_TIPLERI[k].ad;
+    r.title=S.SINYAL_TIPLERI[k].ozet;
+    anahtar.appendChild(r);
+  });
+  // İlerleme Özetim: cevapları tarayıcıda sayar, sayfa yenilemeden güncellenir
+  window.SinyalIstatistik.baslat(document.getElementById('ilerleme'), S.SINYAL_TIPLERI, S.CEVAP_OLAYI);
+  // Sorular
+  var panel=document.getElementById('ss-panel');
+  fetch('/assets/data/sinyal-sorular.json?v=20261109').then(function(r){return r.json();})
+    .then(function(sorular){S.baslat(panel,sorular);})
+    .catch(function(){panel.textContent='Sorular yüklenemedi. Sayfayı yenile.';});
+})();
+</script>
+</body>
+</html>
