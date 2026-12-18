@@ -36,7 +36,7 @@ const DEFAULT_PALETTE = {
   option: "#eab308",
   text: "#f4f3ef",
   signal: "#eab308",
-  trap: "#dc2626",
+  trap: "#ef4444",
   good: "#22c55e",
 };
 // Sahne bileşenleri bu modül değişkenlerini okur; MasterLessonReel her

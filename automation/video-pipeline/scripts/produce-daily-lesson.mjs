@@ -212,7 +212,7 @@ export async function gunlukDersUret({ soruIndexOffset = 0, hook } = {}) {
 }
 
 // 2026-09-11 onaylı görsel standart (bkz. src/MasterLessonReel.jsx).
-const COLOR_MAP = { plain: "#f4f3ef", verb: "#eab308", trap: "#dc2626", good: "#22c55e" };
+const COLOR_MAP = { plain: "#f4f3ef", verb: "#eab308", trap: "#ef4444", good: "#22c55e" };
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   gunlukDersUret().catch((err) => {
