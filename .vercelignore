@@ -17,3 +17,4 @@
 # erişimini ETKİLEMEZ (video pipeline ve testler api/data/sorular.json'u
 # git checkout'undan okur, Vercel'in servis ettiği kopyadan değil).
 automation/
+.claude
