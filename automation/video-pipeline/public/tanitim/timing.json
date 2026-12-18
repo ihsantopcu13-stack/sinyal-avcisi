@@ -1,0 +1,42 @@
+{
+  "fps": 30,
+  "voiceLead": 3,
+  "totalFrames": 529,
+  "scenes": [
+    {
+      "audio": "tanitim/t1.mp3",
+      "text": "YDS ya da YÖKDİL'e mi hazırlanıyorsun?",
+      "voiceSec": 2.554,
+      "voiceFrames": 77,
+      "frames": 92
+    },
+    {
+      "audio": "tanitim/t2.mp3",
+      "text": "Burada soruları ezberle değil, sinyali yakalayarak çözmeyi öğreniyorsun.",
+      "voiceSec": 4.272,
+      "voiceFrames": 129,
+      "frames": 144
+    },
+    {
+      "audio": "tanitim/t3.mp3",
+      "text": "Her gün yeni bir soru, kısa bir çözüm.",
+      "voiceSec": 2.647,
+      "voiceFrames": 80,
+      "frames": 95
+    },
+    {
+      "audio": "tanitim/t4.mp3",
+      "text": "Sitede de ücretsiz çalış, kayıt bile yok. Link profilde.",
+      "voiceSec": 3.483,
+      "voiceFrames": 105,
+      "frames": 120
+    },
+    {
+      "audio": "tanitim/t5.mp3",
+      "text": "Takip et, kaçırma.",
+      "voiceSec": 1.486,
+      "voiceFrames": 45,
+      "frames": 78
+    }
+  ]
+}
