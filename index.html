@@ -1979,7 +1979,7 @@ html.yeni-ziyaretci .mobile-bottom-nav{display:none!important}
     <!-- Hero'da birincil düğme + "Yöntemi Gör" dışında bağlantı yok (Instagram → test akışı).
          Hedef Programı menüde; /hedef-rota, /50-puan-programi, /puan-hedefi altbilgideki Rehberler'de. -->
     <div class="hero-baglantilar">
-    <div id="hero-geri-sayim-satir" style="margin-top:10px;font-size:13px;color:var(--muted)">YDS/2'ye <b id="hero-geri-sayim" style="font-family:'IBM Plex Mono',monospace;color:var(--signal)">—</b> gün kaldı (22 Kasım)</div>
+    <div id="hero-geri-sayim-satir" style="margin-top:10px;font-size:13px;color:var(--muted)">🎯 Sıradaki ÖSYM sınavına hazırlan</div>
     </div>
     <style>
       .hero-adimlar{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--ink)}
@@ -1989,25 +1989,37 @@ html.yeni-ziyaretci .mobile-bottom-nav{display:none!important}
   </div>
   </div>
   <script>
-    // Hero geri sayımı — sinavPlanimVarsayilanTarih() ile AYNI hedef tarihi
-    // (22 Kasım) kullanır; bu script hero'nun hemen ardında çalıştığı için
-    // (o fonksiyon dosyanın çok ilerisinde tanımlı) kendi başına hesaplar.
-    // Hedef tarih değişirse ikisini birlikte güncelle.
+    // SINAV TAKVİMİ — tek kaynak. Hero geri sayımı ve plan formlarının varsayılan
+    // tarihi buradan beslenir. Kaynak: osym.gov.tr/Sayfa/SinavTakvimi
+    // ÖSYM takvimi güncellenirse buradan düzelt (tarihe göre sıralı kalsın).
+    window.SA_SINAVLAR=[
+      {ad:'YÖKDİL/1',ek:'e',t:'2027-02-28'},
+      {ad:'YDS/1',ek:'e',t:'2027-03-28'},
+      {ad:'YÖKDİL/2',ek:'ye',t:'2027-07-25'},
+      {ad:'YDS/2',ek:'ye',t:'2027-11-21'}
+    ];
+    // Bugünden (dahil) sonraki ilk sınav. Tablo bittiyse son kayıt + gecmis:true döner.
+    window.saSiradakiSinav=function(){
+      var n=new Date(),bugun=new Date(n.getFullYear(),n.getMonth(),n.getDate()),L=window.SA_SINAVLAR,s=L[L.length-1],gecmis=true;
+      for(var i=0;i<L.length;i++){if(new Date(L[i].t+'T00:00:00')>=bugun){s=L[i];gecmis=false;break;}}
+      var d=new Date(s.t+'T00:00:00');
+      return{ad:s.ad,ek:s.ek,t:s.t,gecmis:gecmis,gun:Math.max(0,Math.round((d-bugun)/864e5)),
+        etiket:d.getDate()+' '+['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'][d.getMonth()]};
+    };
+    // 'YYYY-MM-DD' bugünden önce mi? (kullanıcının kayıtlı tarihi için)
+    window.saGecmisMi=function(t){var n=new Date();return t<n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');};
     (function(){
-      var el=document.getElementById('hero-geri-sayim');
+      var el=document.getElementById('hero-geri-sayim-satir');
       if(!el)return;
-      var now=new Date();
-      var bugun=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-      var hedef=new Date(2026,10,22);
-      if(hedef<bugun){
-        // Sınav geçti: yanlış tarihe saymak yerine geri sayımı gizle, metni tarihsiz yap.
-        // Yeni sınav tarihi ÖSYM'den kontrol edilince buraya yazılır.
-        // Kutuda yalnız geri sayım kaldığı için boş çizgili kutu bırakmamak adına kutu da gizlenir.
+      var s=window.saSiradakiSinav();
+      if(s.gecmis){
+        // Sınav tablosu bitti (SA_SINAVLAR'daki son tarih geçti): yanlış tarihe saymak yerine geri sayımı gizle.
+        // Kutuda yalnız geri sayım olduğu için boş çizgili kutu bırakmamak adına kutu da gizlenir.
+        // Yeni takvim ÖSYM'den kontrol edilince SA_SINAVLAR'a eklenir.
         var satir=document.getElementById('hero-geri-sayim-satir');if(satir)(satir.closest('.hero-baglantilar')||satir).style.display='none';
         return;
       }
-      var gun=Math.max(0,Math.round((hedef-bugun)/(1000*60*60*24)));
-      el.textContent=gun;
+      el.innerHTML='🎯 '+s.ad+"'"+s.ek+' <b id="hero-geri-sayim" style="font-family:\'IBM Plex Mono\',monospace;color:var(--signal)">'+s.gun+'</b> gün kaldı ('+s.etiket+')';
     })();
   </script>
   <script>
@@ -2695,7 +2707,7 @@ html.yeni-ziyaretci .mobile-bottom-nav{display:none!important}
               <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:600">Hedef puan</label>
               <div class="pa-hedef-grid" id="pa-hedef-grid"></div>
             </div>
-            <div style="margin-top:10px" class="sp-field"><label>Sınav tarihi (YDS/2 varsayılan: 22 Kasım 2026)</label><input type="date" id="pa-tarih"></div>
+            <div style="margin-top:10px" class="sp-field"><label>Sınav tarihi (varsayılan: en yakın sınav)</label><input type="date" id="pa-tarih"></div>
             <button onclick="puanAnaliziOlustur()" style="margin-top:12px;width:100%;background:var(--signal);color:#031018;border:none;border-radius:8px;padding:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:IBM Plex Sans,sans-serif">Analiz Et →</button>
           </div>
           <div id="pa-icerik" style="margin-top:16px"></div>
@@ -14872,13 +14884,10 @@ const SP_MOTIVASYON=[
   "Zor günlerde bile 15 dakika çalışmak, hiç çalışmamaktan iyidir.",
   "Geçmiş sınav sonucun bir başlangıç noktası, kaderin değil."
 ];
+// Hero script'indeki tablo (SA_SINAVLAR) yüklenmediyse hata atma: yedek = tablodaki ilk tarih.
+function saSiradakiTarih(){return window.saSiradakiSinav?window.saSiradakiSinav().t:'2027-02-28';}
 function sinavPlanimVarsayilanTarih(){
-  const now=new Date();
-  let hedef=new Date(now.getFullYear(),10,22); // Kasım = ay index 10
-  if(hedef<new Date(now.getFullYear(),now.getMonth(),now.getDate()))hedef=new Date(now.getFullYear()+1,10,22);
-  const ay=String(hedef.getMonth()+1).padStart(2,'0');
-  const gun=String(hedef.getDate()).padStart(2,'0');
-  return hedef.getFullYear()+'-'+ay+'-'+gun;
+  return saSiradakiTarih(); // tek kaynak: hero script'indeki SA_SINAVLAR
 }
 function spVarsayilanAyar(){
   return{dogru:17,yanlis:63,hedefPuan:60,tarih:sinavPlanimVarsayilanTarih()};
@@ -14887,6 +14896,7 @@ function spAyarYukle(){
   try{
     const v=JSON.parse(localStorage.getItem('sa_sp_ayar'));
     if(v&&v.tarih&&/-11-26$/.test(v.tarih))v.tarih=v.tarih.replace(/-11-26$/,'-11-22'); // eski yanlış varsayılan
+    if(v&&v.tarih&&(v.tarih==='2027-11-22'||(window.saGecmisMi&&window.saGecmisMi(v.tarih))))v.tarih=saSiradakiTarih(); // geçmişte kalan seçim ya da eski kodun yıl atlatan varsayılanı (2027-11-22; gerçek sınav 21 Kasım): en yakın sınava düş
     if(v&&v.dogru!=null&&v.yanlis!=null&&v.hedefPuan!=null&&v.tarih)return v;
   }catch(e){}
   return spVarsayilanAyar();
@@ -16549,12 +16559,7 @@ const PA_TIP_ETIKET={sinyal:'SİNYAL OKUMA',kelime:'KELİME',tuzak:'TUZAK',anali
 const PA_TIP_RENK={sinyal:'#38bdf8',kelime:'#22c55e',tuzak:'#f87171',analiz:'#0284c7',strateji:'#dc2626'};
 
 function paVarsayilanTarih(){
-  const now=new Date();
-  let hedef=new Date(2026,10,22); // YDS/2 — 22 Kasım 2026
-  if(hedef<now)hedef=new Date(now.getFullYear()+1,10,22);
-  const ay=String(hedef.getMonth()+1).padStart(2,'0');
-  const gun=String(hedef.getDate()).padStart(2,'0');
-  return hedef.getFullYear()+'-'+ay+'-'+gun;
+  return saSiradakiTarih(); // tek kaynak: hero script'indeki SA_SINAVLAR
 }
 function paVarsayilanAyar(){
   return{dogru:17,yanlis:63,bolum:'sosyal',hedefPuan:60,tarih:paVarsayilanTarih()};
@@ -16563,6 +16568,7 @@ function paAyarYukle(){
   try{
     const v=JSON.parse(localStorage.getItem('sa_pa_ayar'));
     if(v&&v.tarih&&/-11-26$/.test(v.tarih))v.tarih=v.tarih.replace(/-11-26$/,'-11-22'); // eski yanlış varsayılan
+    if(v&&v.tarih&&(v.tarih==='2027-11-22'||(window.saGecmisMi&&window.saGecmisMi(v.tarih))))v.tarih=saSiradakiTarih(); // geçmişte kalan seçim ya da eski kodun yıl atlatan varsayılanı (2027-11-22; gerçek sınav 21 Kasım): en yakın sınava düş
     if(v&&v.dogru!=null&&v.yanlis!=null&&v.hedefPuan!=null&&v.tarih)return v;
   }catch(e){}
   return paVarsayilanAyar();

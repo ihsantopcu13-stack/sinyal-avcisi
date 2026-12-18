@@ -12,6 +12,7 @@ node_modules/
 client_secret*.json
 service-account*.json
 *credentials*.json
+.claude/hooks/guard.log
 
 # Python derleme önbelleği (otomatik üretilir, repoya girmemeli)
 __pycache__/
