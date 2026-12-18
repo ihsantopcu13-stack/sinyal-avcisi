@@ -82,8 +82,13 @@ function testFiles() {
 
 function checkFile(filePath) {
   if (!filePath) return;
-  const name = path.basename(filePath).toLowerCase();
+  const abs = path.resolve(PROJECT_DIR, filePath);
+  const name = path.basename(abs).toLowerCase();
   if (PROTECTED_FILES.has(name)) block(`${name} korumalı bir dosya, düzenlenemez.`);
+  const rel = path.relative(PROJECT_DIR, abs).split(path.sep).join("/").toLowerCase();
+  if (rel.startsWith(".claude/hooks/") || /^\.claude\/settings[^/]*\.json$/.test(rel)) {
+    block(`${rel} korumalı (hook/ayar dosyası), elle düzenlenir.`);
+  }
 }
 
 let raw = "";
@@ -93,6 +98,9 @@ process.stdin.on("end", () => {
   try {
     input = JSON.parse(raw || "{}");
   } catch {
+    if (/"tool_name"\s*:\s*"(?:Bash|PowerShell)"/.test(raw)) {
+      block("hook girdisi çözülemedi, komut engellendi (fail-closed).");
+    }
     process.exit(0);
   }
   const tool = input.tool_name || "";
