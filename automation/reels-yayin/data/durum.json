@@ -5219,6 +5219,14 @@
         "ilkYorum": false,
         "tamam": true,
         "gonderildi": "2026-12-22T00:23:06.924Z"
+      },
+      "youtube": {
+        "deneme": 1,
+        "id": "8LAAp_-g4gE",
+        "link": "https://youtube.com/shorts/8LAAp_-g4gE",
+        "gizlilik": "public",
+        "tamam": true,
+        "zaman": "2026-12-23T22:50:29.880Z"
       }
     },
     "180": {
@@ -5242,6 +5250,29 @@
         "ilkYorum": false,
         "tamam": true,
         "gonderildi": "2026-12-22T22:58:14.571Z"
+      }
+    },
+    "181": {
+      "slot": "2026-12-25T18:00:00+03:00",
+      "instagram": {
+        "deneme": 1,
+        "id": "6b2c502ecf4001168b3b52fa",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-25T15:00:00.000Z",
+        "ilkYorum": false,
+        "yzEtiketi": true,
+        "tamam": true,
+        "gonderildi": "2026-12-23T22:50:22.320Z"
+      },
+      "facebook": {
+        "deneme": 1,
+        "id": "6b2c502e3503cc1080d1e64b",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-25T15:00:00.000Z",
+        "tur": "reel",
+        "ilkYorum": false,
+        "tamam": true,
+        "gonderildi": "2026-12-23T22:50:23.075Z"
       }
     },
     "201": {
@@ -6233,6 +6264,14 @@
         "ilkYorum": false,
         "tamam": true,
         "gonderildi": "2026-12-22T00:23:02.726Z"
+      },
+      "youtube": {
+        "deneme": 1,
+        "id": "NvYuRXsJv7k",
+        "link": "https://youtube.com/shorts/NvYuRXsJv7k",
+        "gizlilik": "public",
+        "tamam": true,
+        "zaman": "2026-12-23T22:50:25.607Z"
       }
     },
     "528": {
@@ -6256,6 +6295,29 @@
         "ilkYorum": false,
         "tamam": true,
         "gonderildi": "2026-12-22T22:58:12.003Z"
+      }
+    },
+    "529": {
+      "slot": "2026-12-25T10:00:00+03:00",
+      "instagram": {
+        "deneme": 1,
+        "id": "6b2c502b3bd26f9f1302fa4c",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-25T07:00:00.000Z",
+        "ilkYorum": false,
+        "yzEtiketi": true,
+        "tamam": true,
+        "gonderildi": "2026-12-23T22:50:19.381Z"
+      },
+      "facebook": {
+        "deneme": 1,
+        "id": "6b2c502bee91708c6ed9e6ad",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-25T07:00:00.000Z",
+        "tur": "reel",
+        "ilkYorum": false,
+        "tamam": true,
+        "gonderildi": "2026-12-23T22:50:20.035Z"
       }
     },
     "701": {
@@ -7054,6 +7116,14 @@
         "ilkYorum": false,
         "tamam": true,
         "gonderildi": "2026-12-22T00:23:05.125Z"
+      },
+      "youtube": {
+        "deneme": 1,
+        "id": "23aAi3TNeFA",
+        "link": "https://youtube.com/shorts/23aAi3TNeFA",
+        "gizlilik": "public",
+        "tamam": true,
+        "zaman": "2026-12-23T22:50:27.985Z"
       }
     },
     "727": {
@@ -7078,14 +7148,37 @@
         "tamam": true,
         "gonderildi": "2026-12-22T22:58:13.287Z"
       }
+    },
+    "728": {
+      "slot": "2026-12-25T13:30:00+03:00",
+      "instagram": {
+        "deneme": 1,
+        "id": "6b2c502c2880381f191bb56a",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-25T10:30:00.000Z",
+        "ilkYorum": false,
+        "yzEtiketi": true,
+        "tamam": true,
+        "gonderildi": "2026-12-23T22:50:21.006Z"
+      },
+      "facebook": {
+        "deneme": 1,
+        "id": "6b2c502d2880381f191bb572",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-25T10:30:00.000Z",
+        "tur": "reel",
+        "ilkYorum": false,
+        "tamam": true,
+        "gonderildi": "2026-12-23T22:50:21.515Z"
+      }
     }
   },
   "youtube_bekleyen": [
-    527,
-    726,
-    179,
     528,
     727,
-    180
+    180,
+    529,
+    728,
+    181
   ]
 }
