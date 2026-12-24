@@ -29,9 +29,7 @@ const AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağusto
 const GUNLER=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 function tarihYaz(s,gunAdi){const d=strGun(s);return d.getDate()+' '+AYLAR[d.getMonth()]+(gunAdi?' '+GUNLER[d.getDay()]:'');}
 function varsayilanTarih(){
-  const now=new Date();let h=new Date(now.getFullYear(),10,22);
-  if(h<new Date(now.getFullYear(),now.getMonth(),now.getDate()))h=new Date(now.getFullYear()+1,10,22);
-  return gunStr(h);
+  return typeof window.saSiradakiTarih==='function'?window.saSiradakiTarih():'';
 }
 function puanDogru(p){return Math.round(p/PUAN_BASI);}
 function dogruPuan(d){return Math.round(d*PUAN_BASI*100)/100;}
@@ -180,17 +178,22 @@ function gunGorevleri(p,d){
 }
 
 // ---------- durum ----------
+// Kayıtlı sınav tarihi geçmişse sıradaki sınav gösterilir. Yalnız ekranda: kayda yazılmaz.
+function gorunenTarih(tarih){
+  return gunFarki(bugunStr(),tarih)<0?(varsayilanTarih()||tarih):tarih;
+}
 function programHesapla(p){
   const bugun=bugunStr();
-  const toplamGun=Math.max(1,gunFarki(p.baslangic,p.tarih));
+  const tarih=gorunenTarih(p.tarih);
+  const toplamGun=Math.max(1,gunFarki(p.baslangic,tarih));
   const gunNo=gunFarki(p.baslangic,bugun)+1;
-  const kalanGun=gunFarki(bugun,p.tarih);
+  const kalanGun=gunFarki(bugun,tarih);
   const mevcutDogru=puanDogru(p.sonPuan);
   const hedefDogru=Math.min(SORU_SAYISI,Math.ceil(p.hedefPuan/PUAN_BASI));
   const denemeler=(p.denemeler||[]).slice().sort((a,b)=>a.tarih<b.tarih?-1:1);
   const sonDeneme=denemeler[denemeler.length-1]||null;
   const beklenenPuan=gunNo<=0?p.sonPuan:Math.min(p.hedefPuan,Math.round((p.sonPuan+(p.hedefPuan-p.sonPuan)*Math.min(1,(gunNo-1)/toplamGun))*100)/100);
-  return Object.assign({},p,{toplamGun,gunNo,kalanGun,mevcutDogru,hedefDogru,fark:Math.max(0,hedefDogru-mevcutDogru),denemeler,sonDeneme,beklenenPuan});
+  return Object.assign({},p,{tarih,toplamGun,gunNo,kalanGun,mevcutDogru,hedefDogru,fark:Math.max(0,hedefDogru-mevcutDogru),denemeler,sonDeneme,beklenenPuan});
 }
 function tamamOku(p,tarih){return (p.tamam&&p.tamam[tarih])||{};}
 // Tek doğruluk kaynağı: bir günün "tamam" sayılması. Pill (Programa dön x/y),
@@ -410,6 +413,7 @@ let kurTaslak=null;
 let disDeger=null; // URL'den gelen ön değerler (bkz. urlIleAc); yalnız program henüz yokken kullanılır
 function kurulumHTML(p){
   kurTaslak=Object.assign({sonPuan:'',hedefPuan:60,tarih:varsayilanTarih(),sinav:'YDS',gunlukDk:120},p?{}:(disDeger||{}),p||{});
+  if(p)kurTaslak.tarih=gorunenTarih(p.tarih);
   const secim=(ad,deger,liste)=>`<div class="hp-secim" data-ad="${ad}">${liste.map(([v,l])=>`<button type="button" data-v="${v}" class="${String(kurTaslak[ad])===String(v)?'sec':''}">${l}</button>`).join('')}</div>`;
   return `
   <div class="hp-kart">
@@ -722,7 +726,7 @@ function haritaHTML(v){
 const GUN_RENK={normal:'#38bdf8',deneme:'#2563eb',tekrar:'#34d399',son:'#a78bfa'}; // deneme günü normal günden ayırt edilsin (koyu mavi)
 function planHTML(v,p){
   const bugunNo=Math.min(v.gunNo,v.toplamGun);
-  let html=`<div class="hp-kart"><div class="hp-eyebrow">${v.toplamGun} günlük program</div><div class="hp-h">${tarihYaz(p.baslangic)} → ${tarihYaz(p.tarih)} (sınav)</div>
+  let html=`<div class="hp-kart"><div class="hp-eyebrow">${v.toplamGun} günlük program</div><div class="hp-h">${tarihYaz(p.baslangic)} → ${tarihYaz(v.tarih)} (sınav)</div>
   <div class="hp-muted" style="font-size:12.5px"><span style="color:${GUN_RENK.normal}">●</span> Normal gün: 1 AHA kartı → 5 soru → 5 dk tekrar · <span style="color:${GUN_RENK.deneme}">●</span> Her 7. gün deneme · <span style="color:${GUN_RENK.tekrar}">●</span> 22 kart bitince deneme + tekrar</div></div><div class="hp-kart" style="padding:8px">`;
   for(let d=1;d<=v.toplamGun;d++){
     const t=gunEkle(p.baslangic,d-1);const gg=gunGorevleri(v,d);const ok=tamamOku(p,t);
@@ -732,7 +736,7 @@ function planHTML(v,p){
     const ozet=gg.tip==='deneme'?'📝 Deneme günü':gg.tip==='son'?'🌙 Hafif tekrar':gg.tip==='tekrar'?'🔁 Deneme + tekrar':gk?`🃏 AHA ${gk} · ${kartOku(gk).baslik}`:'🃏 AHA kartı + 5 soru + tekrar';
     html+=`<div class="hp-gun${d===bugunNo?' bugun':''}" onclick="${d===bugunNo?"hpSekme('bugun')":`hpGunGoster(${d})`}"><span class="hp-gun-no">G${d}</span><span class="hp-gun-dot" style="background:${GUN_RENK[gg.tip]}"></span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${tarihYaz(t)} · ${esc(ozet)}</span><span style="font-size:12px;color:#a8b0bf">${durum}</span></div>`;
   }
-  html+=`<div class="hp-gun" style="cursor:default"><span class="hp-gun-no">🎯</span><span class="hp-gun-dot" style="background:#f87171"></span><span style="flex:1"><b>${tarihYaz(p.tarih,true)} · SINAV</b></span></div></div>`;
+  html+=`<div class="hp-gun" style="cursor:default"><span class="hp-gun-no">🎯</span><span class="hp-gun-dot" style="background:#f87171"></span><span style="flex:1"><b>${tarihYaz(v.tarih,true)} · SINAV</b></span></div></div>`;
   return html;
 }
 window.hpGunGoster=function(d){
