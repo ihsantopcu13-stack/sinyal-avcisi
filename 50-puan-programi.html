@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>22 Kasım'a 50 Puan Programı — Sinyal Avcısı</title>
-  <meta name="description" content="22 Ekim - 22 Kasım 2026 arası, YDS/YÖKDİL'de 50 puan için gün gün çalışma programı. Her gün ne çalışacağın, sinyal ipucu ve deneme takibi. Ücretsiz, kayıt yok.">
-  <meta property="og:title" content="22 Kasım'a 50 Puan Programı — Sinyal Avcısı">
+  <title>50 Puan Programı — Sinyal Avcısı</title>
+  <meta name="description" content="YDS/YÖKDİL'de 50 puan için gün gün çalışma programı. Her gün ne çalışacağın, sinyal ipucu ve deneme takibi. Ücretsiz, kayıt yok.">
+  <meta property="og:title" content="50 Puan Programı — Sinyal Avcısı">
   <meta property="og:description" content="32 gün, gün gün plan: 40 doğru = 50 puan. Ücretsiz, kayıt yok.">
   <meta property="og:image" content="https://sinyal-avcisi.com/assets/og-image.png">
   <link rel="canonical" href="https://sinyal-avcisi.com/50-puan-programi">
@@ -47,7 +47,7 @@
     .lead{color:var(--soft);margin-top:10px;max-width:62ch}
     .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
     .uyari{border-left:4px solid var(--mint);background:var(--mint-dim);border-radius:0 10px 10px 0;padding:12px 14px;font-size:16px;color:var(--text)}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
     .stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 12px}
     .stat b{display:block;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--mint)}
     .stat span{font-size:15px;color:var(--soft)}
@@ -126,35 +126,32 @@
 
 <main class="wrap">
   <header>
-    <div class="eyebrow">22 Ekim → 22 Kasım · 32 gün</div>
-    <h1>22 Kasım'a 50 Puan Programı</h1>
+    <div class="eyebrow">32 gün</div>
+    <h1>50 Puan Programı</h1>
     <p class="lead">50 puan için 80 sorudan 40 doğru yeter. Her gün yaklaşık 2,5 saat. Her günün sonunda kısa bir sınav var: geçmeden sonraki gün açılmaz. İlerlemen sadece bu cihazda kalır.</p>
   </header>
 
-  <div class="uyari"><b>Varsayım:</b> Sınav 22 Kasım 2026, 80 soru, her doğru 1,25 puan, yanlış doğruyu götürmüyor. Tarihi ve formatı mutlaka ÖSYM'den kontrol et.</div>
+  <div class="uyari"><b>Varsayım:</b> Sınavda 80 soru var, her doğru 1,25 puan, yanlış doğruyu götürmüyor. Tarihi ve formatı mutlaka ÖSYM'den kontrol et.</div>
 
   <div class="stats">
     <div class="stat"><b id="sGun">1</b><span id="sGunAlt">/ 32. gün</span></div>
-    <div class="stat"><b id="sKalan">0</b><span>gün kaldı</span></div>
     <div class="stat"><b id="sTamam">0</b><span>gün tamamlandı</span></div>
   </div>
 
-  <div class="uyari" id="geride" hidden></div>
-
   <section class="today" aria-live="polite">
     <header>
-      <div><div class="eyebrow" id="tTarih"></div><h2 id="tBaslik">Bugün</h2></div>
+      <div><h2 id="tBaslik">Bugün</h2></div>
       <span class="faz" id="tFaz"></span>
     </header>
     <div class="kilitkutu" id="kilit" hidden><p></p><button class="ghost" type="button">O güne git →</button></div>
     <ul class="tasks" id="tasks"></ul>
     <div class="sinyal" id="sinyal" hidden></div>
     <div class="kapi" id="kapi" hidden></div>
-    <div class="navrow"><button class="ghost" id="geri" type="button">← Önceki</button><button class="ghost" id="bugun" type="button">Bugün</button><button class="ghost" id="ileri" type="button">Sonraki →</button></div>
+    <div class="navrow"><button class="ghost" id="geri" type="button">← Önceki</button><button class="ghost" id="bugun" type="button">Kaldığın gün</button><button class="ghost" id="ileri" type="button">Sonraki →</button></div>
   </section>
 
   <section class="card">
-    <h2>Takvim</h2>
+    <h2>Günler</h2>
     <div class="strip" id="strip"></div>
     <div class="legend"><span>Dolu: geçildi</span><span>Soluk: kilitli</span><span>Kesik çerçeve: tam deneme</span><span>Beyaz: sınav</span></div>
   </section>
@@ -179,11 +176,11 @@
   <section class="card">
     <h2>4 haftanın planı</h2>
     <ul class="haftalar">
-      <li><b>22-28 Ekim</b><span>Gramer sinyalleri: zamanlar, edilgen, bağlaçlar, relative clause. Pazar giriş denemesi.</span></li>
-      <li><b>29 Eki-4 Kas</b><span>Modal, koşul, cloze, cümle tamamlama, çeviri.</span></li>
-      <li><b>5-11 Kasım</b><span>Paragraf tipleri, okuma, yakın anlam. Pazar deneme.</span></li>
-      <li><b>12-18 Kasım</b><span>Haftada 3 deneme + yanlış analizi.</span></li>
-      <li><b>19-22 Kasım</b><span>Tekrar, dinlenme, sınav.</span></li>
+      <li><b>1-7. gün</b><span>Gramer sinyalleri: zamanlar, edilgen, bağlaçlar, relative clause. Pazar giriş denemesi.</span></li>
+      <li><b>8-14. gün</b><span>Modal, koşul, cloze, cümle tamamlama, çeviri.</span></li>
+      <li><b>15-21. gün</b><span>Paragraf tipleri, okuma, yakın anlam. Pazar deneme.</span></li>
+      <li><b>22-28. gün</b><span>Haftada 3 deneme + yanlış analizi.</span></li>
+      <li><b>29-32. gün</b><span>Tekrar, dinlenme, sınav.</span></li>
     </ul>
   </section>
 
@@ -203,17 +200,12 @@
 
 <script>
 (() => {
-  const BASLA = new Date(2026, 9, 22);   // 22 Ekim 2026 = 1. gün
-  const N = 32;                          // 22 Kasım 2026 = 32. gün (sınav, varsayım)
+  const N = 32;                          // 32. gün = sınav günü
   const DENEME = [4, 11, 18, 22, 25, 28];
   const store = {
     get(k, d){ try{ const v = localStorage.getItem("program50:" + k); return v === null ? d : JSON.parse(v); }catch{ return d; } },
     set(k, v){ try{ localStorage.setItem("program50:" + k, JSON.stringify(v)); }catch{} }
   };
-  const gun0 = (d) => { const x = new Date(d); x.setHours(0,0,0,0); return x; };
-  const tarih = (g) => { const d = new Date(BASLA); d.setDate(d.getDate() + g - 1); return d; };
-  const fmt = (d, o) => d.toLocaleDateString("tr-TR", o || { day:"numeric", month:"long", weekday:"long" });
-  const bugunGun = () => Math.min(N, Math.max(1, Math.round((gun0(new Date()) - BASLA) / 864e5) + 1));
 
   // Gün → [odak, Kural, Örnek, Tuzak]
   const KONU = {
@@ -425,7 +417,7 @@
   const kapiTuru = (g) => g === N ? "" : SORU[g] ? "sinav" : TEKRAR.includes(g) ? "karisik" : DENEME.includes(g) ? "deneme" : "gorev";
   const acik = (g) => g === 1 || !!gecti[g - 1];
   const ilkGecilmemis = () => { for (let g = 1; g < N; g++) if (!gecti[g]) return g; return N; };
-  const gidilecek = () => Math.min(bugunGun(), ilkGecilmemis());
+  const gidilecek = () => ilkGecilmemis();
   const gorevlerTamam = (g) => { const n = gorevler(g).length; return (isaret[g] || []).filter(Boolean).length >= n; };
   const karistir = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -551,8 +543,7 @@
 
   function ciz(){
     const g = secili, kilitli = !acik(g);
-    $("tTarih").textContent = fmt(tarih(g));
-    $("tBaslik").textContent = g === N ? "Sınav günü" : (g === bugunGun() ? "Bugün · " : "") + g + ". gün";
+    $("tBaslik").textContent = g === N ? "Sınav günü" : (g === gidilecek() ? "Sıradaki · " : "") + g + ". gün";
     $("tFaz").textContent = kilitli ? "Kilitli" : DENEME.includes(g) ? "Tam deneme günü" : faz(g);
     const kb = $("kilit"); kb.hidden = !kilitli;
     if (kilitli) {
@@ -586,22 +577,17 @@
   }
 
   function ust(){
-    const b = bugunGun();
-    $("sGun").textContent = b;
-    $("sKalan").textContent = Math.max(0, N - b);
+    $("sGun").textContent = gidilecek();
     $("sTamam").textContent = Object.keys(gecti).filter((g) => gecti[g]).length;
-    const geride = ilkGecilmemis() < b;
-    $("geride").hidden = !geride;
-    if (geride) $("geride").textContent = `Takvimde ${b}. gündesin ama ${ilkGecilmemis()}. gün henüz bitmedi. Sırayla devam et; aynı gün birden fazla günü bitirebilirsin.`;
   }
 
   function serit(){
     const el = $("strip"); el.innerHTML = "";
     for (let g = 1; g <= N; g++) {
       const b = document.createElement("button");
-      b.type = "button"; b.textContent = tarih(g).getDate();
+      b.type = "button"; b.textContent = g;
       b.className = "d " + durum(g) + (acik(g) ? "" : " kilit") + (DENEME.includes(g) ? " deneme" : "") + (g === N ? " sinav" : "") + (g === secili ? " now" : "");
-      b.setAttribute("aria-label", g + ". gün, " + fmt(tarih(g)) + (acik(g) ? "" : ", kilitli"));
+      b.setAttribute("aria-label", g + ". gün" + (acik(g) ? "" : ", kilitli"));
       b.addEventListener("click", () => { secili = g; ciz(); kaydir(); });
       el.appendChild(b);
     }
@@ -612,7 +598,7 @@
     DENEME.forEach((g) => {
       const d = document.createElement("div"); d.className = "mock";
       const lab = document.createElement("label"); lab.htmlFor = "m" + g;
-      lab.innerHTML = `<b>${fmt(tarih(g), { day:"numeric", month:"long" })}</b>${g === 4 ? " · giriş" : ""}`;
+      lab.innerHTML = `<b>${g}. gün</b>${g === 4 ? " · giriş" : ""}`;
       const inp = document.createElement("input"); inp.type = "number"; inp.id = "m" + g; inp.min = 0; inp.max = 80; inp.placeholder = "Doğru sayısı"; inp.value = deneme[g] ?? "";
       inp.disabled = !acik(g);
       const out = document.createElement("div"); out.className = "verdict";

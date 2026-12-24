@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#07090d" />
-  <meta name="description" content="YDS/YÖKDİL sorularını fotoğraftan okuyup sinyalleri yakalayan, şıkları eleyen ve sesli çözüm üreten Sinyal Avcısı uygulaması." />
+  <meta name="description" content="Örnek bir YDS/YÖKDİL sorusu üzerinde sinyalleri yakalamayı, şıkları elemeyi ve sesli çözümü gösteren Sinyal Avcısı dersi." />
   <title>Sinyal Avcısı — Soru Laboratuvarı</title>
   <style>
     :root {
@@ -47,19 +47,19 @@
   <main class="shell">
     <header class="topbar">
       <div class="brand"><div class="target"><i></i></div><div><h1>SİNYAL AVCISI</h1><p>AVCI ÖSYM DNA MOTORU · SORU LABORATUVARI</p></div></div>
-      <div class="badge">ÖRNEK DERS</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:flex-end"><a href="/" style="color:inherit">← Ana sayfa</a><span>Yalnız örnek soru çözülür</span><div class="badge">ÖRNEK DERS</div></div>
     </header>
 
     <section class="hero">
       <div class="hero-copy">
-        <div class="eyebrow">Fotoğrafı yükle · Sinyali yakala</div>
+        <div class="eyebrow">Soruyu aç · Sinyali yakala</div>
         <h2>Çevirme. <span>Yapıyı gör.</span><br/>Şıkkı avla.</h2>
-        <p>YDS/YÖKDİL sorusunu fotoğraftan alır, cümlenin iskeletini çıkarır, kritik sinyalleri gösterir, tuzak şıkları eler ve çözümü sesli derse dönüştürür.</p>
+        <p>Örnek bir YDS/YÖKDİL sorusunda cümlenin iskeletini çıkarır, kritik sinyalleri gösterir, tuzak şıkları eler ve çözümü sesli derse dönüştürür.</p>
       </div>
       <div class="hero-flow">
         <div class="flow-title"><strong>TEK SORU · 5 ÇIKTI</strong><span class="live-dot"><i></i> Sistem hazır</span></div>
         <div class="flow">
-          <div class="flow-step"><b>01</b><span>Fotoğrafı oku</span><small>OCR</small></div>
+          <div class="flow-step"><b>01</b><span>Örnek soruyu aç</span><small>SORU</small></div>
           <div class="flow-step"><b>02</b><span>Sinyalleri işaretle</span><small>S+V+O</small></div>
           <div class="flow-step"><b>03</b><span>Şıkları ele</span><small>AVCI</small></div>
           <div class="flow-step"><b>04</b><span>Sesli video hazırla</span><small>9:16</small></div>
@@ -80,14 +80,15 @@
       <article class="card left" id="uploadCard">
         <div class="card-head"><h3>SORUYU İÇERİ AL</h3><span class="num">01</span></div>
         <div class="card-body">
-          <div class="upload" id="dropZone">
+          <div class="upload" id="dropZone" hidden>
             <div class="upload-icon">⌁</div><h4>Soru fotoğrafını bırakın</h4>
             <p>JPG veya PNG · Net, düz ve iyi ışıklı fotoğraf en iyi sonucu verir.</p>
-            <div class="actions"><button class="btn primary" id="chooseBtn">Fotoğraf Seç</button><button class="btn" id="sampleBtn">Örnek Soruyu Aç</button></div>
+            <div class="actions"><button class="btn primary" id="chooseBtn">Fotoğraf Seç</button></div>
             <input id="fileInput" type="file" accept="image/png,image/jpeg" hidden />
           </div>
+          <div class="actions" style="justify-content:flex-start"><button class="btn primary" id="sampleBtn">Örnek Soruyu Aç</button></div>
           <div class="preview" id="preview"><img id="previewImg" alt="Yüklenen soru fotoğrafı" /></div>
-          <div class="ocr-label"><b>OKUNAN / DÜZENLENEBİLİR METİN</b><span>İngilizce OCR</span></div>
+          <div class="ocr-label"><b>SORU METNİ</b><span>İngilizce</span></div>
           <textarea class="ocr" id="ocrText" spellcheck="false" aria-label="Sorunun OCR metni"></textarea>
           <div class="actions" style="justify-content:flex-start;margin-top:12px"><button class="btn green" id="analyzeBtn">Sinyalleri Yakala</button><button class="btn" id="clearBtn">Temizle</button></div>
           <div class="status good" id="ocrStatus">Örnek soru hazır. “Sinyalleri Yakala”ya basın.</div>
@@ -205,7 +206,7 @@
       try{
         const out=await Tesseract.recognize(file,'eng',{logger:m=>{if(m.status==='recognizing text') setStatus('Metin okunuyor: %'+Math.round((m.progress||0)*100),false)}});
         const clean=(out.data.text||'').trim(); if(clean) ocrText.value=clean;
-        setStatus(clean?'Fotoğraftaki metin okundu. Gerekirse düzeltip analiz edin.':'Metin seçilemedi; kutuya elle yazabilirsiniz.',!!clean);
+        setStatus(clean?'Fotoğraftaki metin okundu. Yalnız örnek soru çözülür.':'Metin seçilemedi; kutuya elle yazabilirsiniz.',!!clean);
       }catch(err){setStatus('OCR tamamlanamadı. Metni elle düzenleyip analize devam edin.',false)}
     }
     fileInput.onchange=e=>readFile(e.target.files[0]);
@@ -251,7 +252,7 @@
     };
     el('revealBtn').onclick=()=>revealSolution('teacher');
     el('analyzeBtn').onclick=()=>{
-      if(ocrText.value.trim().length<20){setStatus('Önce soru metnini ekleyin.',false);status.classList.add('bad');return}
+      if(ocrText.value.trim()!==sample.trim()){el('analysisResult').classList.add('hidden');el('analysisEmpty').classList.remove('hidden');setStatus('Yalnız örnek soru çözülür. “Örnek Soruyu Aç” düğmesine basın.',false);status.classList.add('bad');return}
       resetLearningMode();el('analysisEmpty').classList.add('hidden');el('analysisResult').classList.remove('hidden');setStatus('Sinyaller bulundu. Doğru cevap siz seçene kadar gizli.',true);activate(1);el('analysisCard').scrollIntoView({behavior:'smooth',block:'start'});
     };
     function activate(i){document.querySelectorAll('.tab').forEach((b,n)=>b.classList.toggle('active',n===i))}
