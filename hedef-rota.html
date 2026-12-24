@@ -178,7 +178,11 @@
 
 <script>
 (() => {
-  const SINAV = new Date(2026, 10, 22); // 22 Kasım 2026 — YDS/2 (platform sayaçlarıyla aynı)
+  // ÖSYM 2027 takvimi. Sıradaki sınav seçilir; yıl bitince listeye 2028 eklenmeli.
+  const SINAVLAR = [["YÖKDİL/1", new Date(2027, 1, 28)], ["YDS/1", new Date(2027, 2, 28)], ["YÖKDİL/2", new Date(2027, 6, 25)], ["YDS/2", new Date(2027, 10, 21)]];
+  const simdi = new Date(); simdi.setHours(0,0,0,0);
+  const siradaki = SINAVLAR.find(([, t]) => t >= simdi);
+  const [SINAV_ADI, SINAV] = siradaki || SINAVLAR[SINAVLAR.length - 1];
   const PUAN = 1.25;
   const store = {
     get(k, d){ try{ const v = localStorage.getItem("hedefRota:" + k); return v === null ? d : JSON.parse(v); }catch{ return d; } },
@@ -404,10 +408,14 @@
   $("ileri").onclick = () => { secili = Math.min(toplamGun(), secili + 1); ciz(); };
   $("bugun").onclick = () => { secili = bugunGun(); ciz(); };
 
-  if (fark(new Date(), SINAV) < 0) {
-    document.querySelector(".lead").textContent = "YDS/2 sınavı geride kaldı. Bir sonraki sınav tarihi için rota yakında güncellenecek.";
+  const lead = document.querySelector(".lead");
+  if (!siradaki) {
+    lead.textContent = "Yeni sınav takvimi henüz eklenmedi. Rota yakında güncellenecek.";
     $("kur").hidden = true;
-  } else if (ayar) rotaGoster();
+  } else {
+    lead.textContent += ` Rota ${SINAV_ADI} sınavına (${fmt(SINAV, { day:"numeric", month:"long", year:"numeric" })}) göre hazırlanır.`;
+    if (ayar) rotaGoster();
+  }
 })();
 </script>
 </body>
