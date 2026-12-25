@@ -20638,5 +20638,31 @@ html.uyari-acik body{padding-top:var(--uyari-h,0px)}
 body.klod-odak .ydsk2-uyari{display:none}
 @media(max-width:700px){.ydsk2-uyari{font-size:13px;padding:6px 10px}}
 </style>
+<!-- SADE ANA SAYFA: ikincil bölümler kapalı başlar; bir bağlantı onlara giderse kendiliğinden açılır -->
+<style>
+html.sade #calisma-plani,html.sade #ilerleme,html.sade #ses,html.sade #medya,html.sade .ad-karsilastirma,html.sade #kimler-icin{display:none!important}
+#sade-ac{display:none;margin:28px auto;padding:14px 26px;border-radius:999px;border:1px solid currentColor;background:var(--paper);color:var(--ink);font:600 15px/1.3 inherit;cursor:pointer;max-width:90vw}
+html.sade #sade-ac{display:block}
+</style>
+<script>
+(function(){
+  var kok=document.documentElement, sec='#calisma-plani,#ilerleme,#ses,#medya,.ad-karsilastirma,#kimler-icin';
+  var ilk=document.getElementById('calisma-plani');
+  if(!ilk)return;
+  var d=document.createElement('button');
+  d.type='button';d.id='sade-ac';d.textContent='Diğer araçları ve bölümleri göster';
+  ilk.parentNode.insertBefore(d,ilk);
+  function ac(){kok.classList.remove('sade');try{localStorage.setItem('sadeAcik','1')}catch(e){}}
+  d.addEventListener('click',ac);
+  function hedefte(el){return !!(el&&el.closest&&el.closest(sec));}
+  function hashBak(){var h=location.hash.slice(1);if(h&&hedefte(document.getElementById(h))){ac();setTimeout(function(){document.getElementById(h).scrollIntoView();},60);}}
+  var eski=Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView=function(){if(hedefte(this))ac();return eski.apply(this,arguments);};
+  var acik=false;try{acik=localStorage.getItem('sadeAcik')==='1'}catch(e){}
+  if(!acik)kok.classList.add('sade');
+  window.addEventListener('hashchange',hashBak);
+  hashBak();
+})();
+</script>
 </body>
 </html>
