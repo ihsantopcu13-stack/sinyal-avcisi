@@ -5343,13 +5343,27 @@
         "ilkYorum": false,
         "tamam": true,
         "gonderildi": "2026-12-25T22:44:35.304Z"
+      },
+      "youtube": {
+        "deneme": 1,
+        "id": "NymTV98jZNs",
+        "link": "https://youtube.com/shorts/NymTV98jZNs",
+        "gizlilik": "public",
+        "tamam": true,
+        "zaman": "2026-12-27T22:04:47.882Z"
       }
     },
     "184": {
       "slot": "2026-12-28T18:00:00+03:00",
       "instagram": {
-        "deneme": 1,
-        "hata": "Buffer post oluşturulamadı: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+        "deneme": 2,
+        "id": "6b318b75da623337d25127be",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-28T15:00:00.000Z",
+        "ilkYorum": false,
+        "yzEtiketi": true,
+        "tamam": true,
+        "gonderildi": "2026-12-27T22:04:37.160Z"
       },
       "facebook": {
         "deneme": 1,
@@ -5360,6 +5374,23 @@
         "ilkYorum": false,
         "tamam": true,
         "gonderildi": "2026-12-26T21:40:57.841Z"
+      }
+    },
+    "185": {
+      "slot": "2026-12-29T18:00:00+03:00",
+      "instagram": {
+        "deneme": 1,
+        "hata": "Buffer post oluşturulamadı: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+      },
+      "facebook": {
+        "deneme": 1,
+        "id": "6b318b7a4276e63d63b9befe",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-29T15:00:00.000Z",
+        "tur": "reel",
+        "ilkYorum": false,
+        "tamam": true,
+        "gonderildi": "2026-12-27T22:04:42.149Z"
       }
     },
     "201": {
@@ -6475,13 +6506,27 @@
         "ilkYorum": false,
         "tamam": true,
         "gonderildi": "2026-12-25T22:44:32.616Z"
+      },
+      "youtube": {
+        "deneme": 1,
+        "id": "3_EsVIfndsA",
+        "link": "https://youtube.com/shorts/3_EsVIfndsA",
+        "gizlilik": "public",
+        "tamam": true,
+        "zaman": "2026-12-27T22:04:44.463Z"
       }
     },
     "532": {
       "slot": "2026-12-28T10:00:00+03:00",
       "instagram": {
-        "deneme": 1,
-        "hata": "Buffer post oluşturulamadı: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+        "deneme": 2,
+        "id": "6b318b757b4f623d92a1b9ab",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-28T07:00:00.000Z",
+        "ilkYorum": false,
+        "yzEtiketi": true,
+        "tamam": true,
+        "gonderildi": "2026-12-27T22:04:37.750Z"
       },
       "facebook": {
         "deneme": 1,
@@ -6492,6 +6537,23 @@
         "ilkYorum": false,
         "tamam": true,
         "gonderildi": "2026-12-26T21:40:55.354Z"
+      }
+    },
+    "533": {
+      "slot": "2026-12-29T10:00:00+03:00",
+      "instagram": {
+        "deneme": 1,
+        "hata": "Buffer post oluşturulamadı: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+      },
+      "facebook": {
+        "deneme": 1,
+        "id": "6b318b7731208f43e1b76ec1",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-29T07:00:00.000Z",
+        "tur": "reel",
+        "ilkYorum": false,
+        "tamam": true,
+        "gonderildi": "2026-12-27T22:04:39.632Z"
       }
     },
     "701": {
@@ -7414,13 +7476,27 @@
         "ilkYorum": false,
         "tamam": true,
         "gonderildi": "2026-12-25T22:44:33.910Z"
+      },
+      "youtube": {
+        "deneme": 1,
+        "id": "CSQeoQV_QQo",
+        "link": "https://youtube.com/shorts/CSQeoQV_QQo",
+        "gizlilik": "public",
+        "tamam": true,
+        "zaman": "2026-12-27T22:04:46.201Z"
       }
     },
     "731": {
       "slot": "2026-12-28T13:30:00+03:00",
       "instagram": {
-        "deneme": 1,
-        "hata": "Buffer post oluşturulamadı: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+        "deneme": 2,
+        "id": "6b318b76ff2c8162da92b743",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-28T10:30:00.000Z",
+        "ilkYorum": false,
+        "yzEtiketi": true,
+        "tamam": true,
+        "gonderildi": "2026-12-27T22:04:38.411Z"
       },
       "facebook": {
         "deneme": 1,
@@ -7432,14 +7508,31 @@
         "tamam": true,
         "gonderildi": "2026-12-26T21:40:56.568Z"
       }
+    },
+    "732": {
+      "slot": "2026-12-29T13:30:00+03:00",
+      "instagram": {
+        "deneme": 1,
+        "hata": "Buffer post oluşturulamadı: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+      },
+      "facebook": {
+        "deneme": 1,
+        "id": "6b318b78cd21efd262c3149e",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-29T10:30:00.000Z",
+        "tur": "reel",
+        "ilkYorum": false,
+        "tamam": true,
+        "gonderildi": "2026-12-27T22:04:40.887Z"
+      }
     }
   },
   "youtube_bekleyen": [
-    531,
-    730,
-    183,
     532,
     731,
-    184
+    184,
+    533,
+    732,
+    185
   ]
 }
