@@ -39,7 +39,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createReadStream } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { siteCagrisi, MAX_DENEME, YT_CALISMA_BASINA, durumHazirla, planla, atamaSonucu, kuyrukUyarisi, youtubeAcik, ilkYorumAcik, youtubeBekleyeneEkle, youtubeSiradakiler, youtubeTamamlandi, facebookAciklamasi, youtubeAciklamasi, paylasilacakVideo, asilVideo, sonrakiKonu, merakliAciklama } from "./kuyruk-mantigi.mjs";
+import { siteCagrisi, MAX_DENEME, YT_CALISMA_BASINA, durumHazirla, planla, atamaSonucu, kuyrukUyarisi, youtubeAcik, ilkYorumAcik, youtubeBekleyeneEkle, youtubeSiradakiler, youtubeTamamlandi, facebookAciklamasi, youtubeAciklamasi, paylasilacakVideo, asilVideo, sonrakiKonu, merakliAciklama, youtubeGizlilik } from "./kuyruk-mantigi.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KUYRUK_YOLU = path.join(__dirname, "data", "kuyruk.json");
@@ -304,7 +304,7 @@ async function facebookYayinla(oge, videoUrl, kanallar, sema, dueAt) {
   }
 }
 
-async function youtubeYayinla(oge, assetler) {
+async function youtubeYayinla(oge, assetler, slot) {
   const { google, client } = await youtubeAuth();
   const yt = google.youtube({ version: "v3", auth: client });
   const yerel = await assetIndir(assetler[asilVideo(oge.video, assetler)]);  // Türkçe satırlı varsa o
@@ -312,11 +312,11 @@ async function youtubeYayinla(oge, assetler) {
     part: "snippet,status",
     requestBody: {
       snippet: { title: oge.youtube.baslik, description: youtubeAciklamasi(oge.youtube.aciklama), categoryId: "27", defaultLanguage: "tr", defaultAudioLanguage: "tr" },
-      status: { privacyStatus: "public", selfDeclaredMadeForKids: false, containsSyntheticMedia: true },
+      status: { ...youtubeGizlilik(slot, new Date()), selfDeclaredMadeForKids: false, containsSyntheticMedia: true },
     },
     media: { body: createReadStream(yerel) },
   });
-  return { id: r.data.id, link: `https://youtube.com/shorts/${r.data.id}`, gizlilik: r.data.status?.privacyStatus };
+  return { id: r.data.id, link: `https://youtube.com/shorts/${r.data.id}`, gizlilik: r.data.status?.privacyStatus, publishAt: r.data.status?.publishAt };
 }
 
 async function yayinla(kuyruk, durum) {
@@ -387,10 +387,10 @@ async function yayinla(kuyruk, durum) {
     try {
       if (!oge) throw new Error(`Konu ${konu} kuyrukta yok`);
       if (!assetler[oge.video]) throw new Error(`Release'te ${oge.video} yok`);
-      Object.assign(kayit, await youtubeYayinla(oge, assetler), { tamam: true, zaman: new Date().toISOString() });
+      Object.assign(kayit, await youtubeYayinla(oge, assetler, durum.konular[konu].slot), { tamam: true, zaman: new Date().toISOString() });
       delete kayit.hata;
       youtubeTamamlandi(durum, konu);
-      log(`✔ youtube (Konu ${konu}): ${kayit.link} (${kayit.gizlilik})`);
+      log(`✔ youtube (Konu ${konu}): ${kayit.link} (${kayit.gizlilik}${kayit.publishAt ? `, açılış ${istanbulSaati(kayit.publishAt)}` : ""})`);
       await kaydet();
     } catch (e) {
       kayit.hata = e.message.slice(0, 500);

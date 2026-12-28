@@ -13,11 +13,17 @@
 //
 // YOUTUBE: kuyruğu BEKLETMEZ. Zamanlanan konular durum.youtube_bekleyen listesine girer ve hiçbir
 // zaman kalıcı olarak atlanmaz; yükleme yalnız REELS_YOUTUBE=acik iken, eskiden yeniye, çalışma başına
-// en fazla YT_CALISMA_BASINA kadar yapılır (YouTube kotası: videos.insert 1600 birim, günlük 10.000).
+// en fazla YT_CALISMA_BASINA kadar yapılır (YouTube kotası: videos.insert ayrı kovada, günde 100 çağrı).
 
 export const MAX_DENEME = 3;
 export const BUFFER_PLATFORMLARI = ["instagram", "facebook"];
-export const YT_CALISMA_BASINA = 3;
+export const YT_CALISMA_BASINA = 6;
+// Saati gelecekte olan konu gizli yüklenir, YouTube o saatte açar; saati geçmiş ya da yoksa hemen herkese açık.
+export function youtubeGizlilik(slot, simdi) {
+  return Date.parse(slot) > simdi.getTime()
+    ? { privacyStatus: "private", publishAt: slot }
+    : { privacyStatus: "public" };
+}
 // İstanbul saati (UTC+3, yaz saati uygulaması yok).
 // 25 Kasım 2026'dan itibaren günde 3 paylaşım (Metricool: kitle hafta içi 10:00 ve 18:00'de en aktif;
 // 13:30 öğle arası, 24 Kas İhsan isteği).

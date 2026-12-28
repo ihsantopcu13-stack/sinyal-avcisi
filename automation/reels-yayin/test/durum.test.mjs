@@ -3,7 +3,7 @@
 import {
   durumHazirla, planla, gununSlotlari, atamaSonucu, gelecekSlotlar, youtubeAcik, ilkYorumAcik,
   youtubeBekleyeneEkle, youtubeSiradakiler, youtubeTamamlandi, MAX_DENEME,
-  kuyrukUyarisi, KALAN_UYARI_ESIGI, kapakliVideoAdi, paylasilacakVideo, turkceVideoAdi, asilVideo,
+  kuyrukUyarisi, KALAN_UYARI_ESIGI, kapakliVideoAdi, paylasilacakVideo, turkceVideoAdi, asilVideo, youtubeGizlilik,
 } from "../kuyruk-mantigi.mjs";
 
 let toplam = 0, hata = 0;
@@ -187,18 +187,29 @@ const isle = (d, plan, basarisiz = {}) => {
 
 // ---- YouTube ----
 {
-  const d = durumHazirla({ youtube_bekleyen: [1, 2, 3, 4], konular: {} });
+  const d = durumHazirla({ youtube_bekleyen: [1, 2, 3, 4, 5, 6, 7], konular: {} });
   youtubeBekleyeneEkle(d, 2);
-  kontrol("aynı konu bekleyene iki kez eklenmez", d.youtube_bekleyen.join() === "1,2,3,4");
-  kontrol("çalışma başına en fazla 3, eskiden yeniye", youtubeSiradakiler(d).join() === "1,2,3");
+  kontrol("aynı konu bekleyene iki kez eklenmez", d.youtube_bekleyen.join() === "1,2,3,4,5,6,7");
+  kontrol("çalışma başına en fazla 6, eskiden yeniye", youtubeSiradakiler(d).join() === "1,2,3,4,5,6");
   d.konular[1] = { youtube: { tamam: true } }; youtubeTamamlandi(d, 1);
-  kontrol("yüklenen konu bekleyenden çıkar", d.youtube_bekleyen.join() === "2,3,4");
+  kontrol("yüklenen konu bekleyenden çıkar", d.youtube_bekleyen.join() === "2,3,4,5,6,7");
   const d2 = durumHazirla({ konular: { 4: { youtube: { tamam: true } } } });
   youtubeBekleyeneEkle(d2, 4);
   kontrol("yüklenmiş konu bekleyene eklenmez", d2.youtube_bekleyen.length === 0);
   kontrol("REELS_YOUTUBE yoksa kapalı", youtubeAcik({}) === false);
   kontrol("REELS_YOUTUBE=kapali → kapalı", youtubeAcik({ REELS_YOUTUBE: "kapali" }) === false);
   kontrol("REELS_YOUTUBE=acik → açık", youtubeAcik({ REELS_YOUTUBE: "acik" }) === true);
+}
+
+// ---- YouTube gizlilik / publishAt ----
+{
+  const simdi = ist("2026-10-04 21:00");
+  const gelecek = youtubeGizlilik("2026-10-05T08:30:00+03:00", simdi);
+  kontrol("gelecek slot: private + publishAt", gelecek.privacyStatus === "private" && gelecek.publishAt === "2026-10-05T08:30:00+03:00", JSON.stringify(gelecek));
+  const gecmis = youtubeGizlilik("2026-10-04T17:30:00+03:00", simdi);
+  kontrol("geçmiş slot: public, publishAt yok", gecmis.privacyStatus === "public" && !("publishAt" in gecmis), JSON.stringify(gecmis));
+  const yok = youtubeGizlilik(undefined, simdi);
+  kontrol("slot yoksa public", yok.privacyStatus === "public" && !("publishAt" in yok), JSON.stringify(yok));
 }
 
 // ---- Buffer ilk yorum (ücretli plan) ----
