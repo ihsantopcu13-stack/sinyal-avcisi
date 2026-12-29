@@ -391,6 +391,21 @@
       "id": "j0x9WZ4VKa0",
       "link": "https://youtube.com/shorts/j0x9WZ4VKa0",
       "gonderildi": "2026-12-28T18:51:07.017Z"
+    },
+    "52_Sinyal_Avcisi_Noun_Clause_Whether.mp4": {
+      "slot": "2026-12-29T18:00:00.000Z",
+      "durum": "zamanlandi",
+      "deneme": 1,
+      "id": "kBDMsIh99N4",
+      "link": "https://youtube.com/shorts/kBDMsIh99N4",
+      "gonderildi": "2026-12-29T16:23:06.055Z"
+    },
+    "53_Sinyal_Avcisi_Noun_Clause_If.mp4": {
+      "slot": "2026-12-30T06:00:00.000Z",
+      "durum": "reddedildi",
+      "deneme": 1,
+      "hata": "YouTube 400: The user has exceeded the number of videos they may upload.",
+      "zaman": "2026-12-29T16:23:06.671Z"
     }
   },
   "instagram": {},
