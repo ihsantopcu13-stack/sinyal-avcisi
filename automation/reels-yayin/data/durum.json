@@ -5416,6 +5416,38 @@
         "zaman": "2026-12-29T01:46:13.046Z"
       }
     },
+    "186": {
+      "slot": "2026-12-31T18:00:00+03:00",
+      "instagram": {
+        "deneme": 1,
+        "id": "6b344161131484acae392edd",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-31T15:00:00.000Z",
+        "ilkYorum": false,
+        "yzEtiketi": true,
+        "tamam": true,
+        "gonderildi": "2026-12-29T23:25:21.171Z"
+      },
+      "facebook": {
+        "deneme": 1,
+        "id": "6b344161131484acae39301c",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-31T15:00:00.000Z",
+        "tur": "reel",
+        "ilkYorum": false,
+        "tamam": true,
+        "gonderildi": "2026-12-29T23:25:21.883Z"
+      },
+      "youtube": {
+        "deneme": 1,
+        "id": "OJ5dGqo_Vn8",
+        "link": "https://youtube.com/shorts/OJ5dGqo_Vn8",
+        "gizlilik": "private",
+        "publishAt": "2026-12-31T15:00:00Z",
+        "tamam": true,
+        "zaman": "2026-12-29T23:25:34.894Z"
+      }
+    },
     "201": {
       "slot": "2026-10-24T13:00:00+03:00",
       "instagram": {
@@ -5568,6 +5600,15 @@
         "ilkYorum": false,
         "tamam": true,
         "gonderildi": "2026-12-29T01:45:57.287Z"
+      },
+      "youtube": {
+        "deneme": 1,
+        "id": "zpyqXtfBGJI",
+        "link": "https://youtube.com/shorts/zpyqXtfBGJI",
+        "gizlilik": "private",
+        "publishAt": "2026-12-30T15:00:00Z",
+        "tamam": true,
+        "zaman": "2026-12-29T23:25:28.916Z"
       }
     },
     "409": {
@@ -6646,6 +6687,47 @@
         "ilkYorum": false,
         "tamam": true,
         "gonderildi": "2026-12-29T01:45:55.182Z"
+      },
+      "youtube": {
+        "deneme": 1,
+        "id": "ac8KjHWOr8U",
+        "link": "https://youtube.com/shorts/ac8KjHWOr8U",
+        "gizlilik": "private",
+        "publishAt": "2026-12-30T07:00:00Z",
+        "tamam": true,
+        "zaman": "2026-12-29T23:25:25.073Z"
+      }
+    },
+    "535": {
+      "slot": "2026-12-31T10:00:00+03:00",
+      "instagram": {
+        "deneme": 1,
+        "id": "6b34415e816c717eb75ca374",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-31T07:00:00.000Z",
+        "ilkYorum": false,
+        "yzEtiketi": true,
+        "tamam": true,
+        "gonderildi": "2026-12-29T23:25:18.876Z"
+      },
+      "facebook": {
+        "deneme": 1,
+        "id": "6b34415f2a68e87cc693fb0d",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-31T07:00:00.000Z",
+        "tur": "reel",
+        "ilkYorum": false,
+        "tamam": true,
+        "gonderildi": "2026-12-29T23:25:19.279Z"
+      },
+      "youtube": {
+        "deneme": 1,
+        "id": "iV06O9vXaco",
+        "link": "https://youtube.com/shorts/iV06O9vXaco",
+        "gizlilik": "private",
+        "publishAt": "2026-12-31T07:00:00Z",
+        "tamam": true,
+        "zaman": "2026-12-29T23:25:30.698Z"
       }
     },
     "701": {
@@ -7662,12 +7744,49 @@
         "ilkYorum": false,
         "tamam": true,
         "gonderildi": "2026-12-29T01:45:56.354Z"
+      },
+      "youtube": {
+        "deneme": 1,
+        "id": "8spx9rBCwwk",
+        "link": "https://youtube.com/shorts/8spx9rBCwwk",
+        "gizlilik": "private",
+        "publishAt": "2026-12-30T10:30:00Z",
+        "tamam": true,
+        "zaman": "2026-12-29T23:25:26.714Z"
+      }
+    },
+    "734": {
+      "slot": "2026-12-31T13:30:00+03:00",
+      "instagram": {
+        "deneme": 1,
+        "id": "6b34416083506ddaddfb121b",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-31T10:30:00.000Z",
+        "ilkYorum": false,
+        "yzEtiketi": true,
+        "tamam": true,
+        "gonderildi": "2026-12-29T23:25:20.116Z"
+      },
+      "facebook": {
+        "deneme": 1,
+        "id": "6b344160ee76f8b08e32b07c",
+        "durum": "scheduled",
+        "zamanlandi": "2026-12-31T10:30:00.000Z",
+        "tur": "reel",
+        "ilkYorum": false,
+        "tamam": true,
+        "gonderildi": "2026-12-29T23:25:20.595Z"
+      },
+      "youtube": {
+        "deneme": 1,
+        "id": "G5qIO2lp5Xs",
+        "link": "https://youtube.com/shorts/G5qIO2lp5Xs",
+        "gizlilik": "private",
+        "publishAt": "2026-12-31T10:30:00Z",
+        "tamam": true,
+        "zaman": "2026-12-29T23:25:32.957Z"
       }
     }
   },
-  "youtube_bekleyen": [
-    534,
-    733,
-    403
-  ]
+  "youtube_bekleyen": []
 }
