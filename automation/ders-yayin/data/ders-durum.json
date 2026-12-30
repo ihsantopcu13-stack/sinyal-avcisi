@@ -401,11 +401,20 @@
       "gonderildi": "2026-12-29T16:23:06.055Z"
     },
     "53_Sinyal_Avcisi_Noun_Clause_If.mp4": {
-      "slot": "2026-12-30T06:00:00.000Z",
-      "durum": "reddedildi",
+      "slot": "2026-12-30T18:00:00.000Z",
+      "durum": "zamanlandi",
+      "deneme": 2,
+      "id": "xNIazkVdrEg",
+      "link": "https://youtube.com/shorts/xNIazkVdrEg",
+      "gonderildi": "2026-12-30T15:56:49.467Z"
+    },
+    "54_Sinyal_Avcisi_Noun_Clause_What.mp4": {
+      "slot": "2026-12-31T06:00:00.000Z",
+      "durum": "zamanlandi",
       "deneme": 1,
-      "hata": "YouTube 400: The user has exceeded the number of videos they may upload.",
-      "zaman": "2026-12-29T16:23:06.671Z"
+      "id": "I0fScScbWEg",
+      "link": "https://youtube.com/shorts/I0fScScbWEg",
+      "gonderildi": "2026-12-30T15:56:51.391Z"
     }
   },
   "instagram": {},
